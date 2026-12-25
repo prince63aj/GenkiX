@@ -1,0 +1,311 @@
+# GenkiX — AI-Powered Fatigue Prediction and Adaptive Wellness System
+
+**Development Roadmap (living document)**
+
+> Status legend: ✅ Completed · 🚧 In progress · ⏳ Planned · 🔬 Requires dataset verification
+
+---
+
+## 1. Project Overview and Objectives
+
+GenkiX is an industry-oriented, AI-powered system that analyzes wearable
+physiological and physical-activity data to:
+
+1. **Estimate** current fatigue levels (continuous score + category).
+2. **Forecast** fatigue **only** at the temporal resolution supported by the
+   ground-truth labels (no unsupported short-term claims).
+3. **Explain** which physiological/behavioural factors drive fatigue.
+4. **Recommend** personalized, adaptive wellness routines.
+
+**Primary objective:** a reproducible, well-documented, laptop-friendly research
+prototype that demonstrates an end-to-end ML pipeline on genuine labeled data.
+
+**Scope guardrails**
+
+- This is a **wellness research prototype**, **not** a medical diagnostic device.
+- Only **genuine** label data is used for training. No fabricated targets.
+- Simulated data is used **only** for pipeline/live-demo plumbing and is always
+  clearly labeled as simulated.
+- No artificial clinical thresholds are invented.
+
+---
+
+## 2. Dataset Information
+
+**Primary dataset:** *Continuous multi-sensor wearable data and daily
+subject-reported fatigue of healthy adults*
+— Zenodo record [4266157](https://zenodo.org/records/4266157), DOI
+`10.5281/zenodo.4266157` (De Luca V., Luo H., Clay I.; 2020).
+
+Verified in Phase 1 (see `docs/DATA_DICTIONARY.md` and
+`reports/phase1_dataset_profile.md`):
+
+| Attribute | Value | Status |
+|---|---|---|
+| Files | 28 `subjectID_<n>.csv` + 1 `fatiguePROs.csv` (84.9 MB) | ✅ Verified |
+| Population | Healthy adults | ✅ Verified |
+| Participants | 28 (27 with usable paired data; subject 2 has 1 sensor day) | ✅ Verified |
+| Sensor resolution | 1 minute (median gap = 1 min; 0 duplicate timestamps) | ✅ Verified |
+| Sensor rows | 1,355,475 total (621,455 with data; 734,020 empty) | ✅ Verified |
+| Recorded subject-days | 973 (matches the paper exactly) | ✅ Verified |
+| Data subject-days | 563 (≥1 real measurement) | ✅ Verified |
+| Sensor channels | 12: ActivityClass, ActivityCounts, Barometer, BloodPerfusion, BloodPulseWave, EnergyExpenditure, GalvanicSkinResponse, HR, HRV, RESP, Steps, SkinTemperature | ✅ Verified |
+| Schema drift | `ActivityClass` missing in subject 1; `SkinTemperature.Value` in subject 4 | ✅ Verified |
+| Target | Daily self-reported fatigue score, 1–10 (`PROanswer_value`, Q1) | ✅ Verified |
+| Extra targets | Better/Worse/Same; physical & mental exhaustion frequency (5 levels); sport today | ✅ Verified |
+| Fatigue coverage | 526 answers over 477 subject-days | ✅ Verified |
+| Fatigue × sensor overlap | 450 recorded days / 416 data days (lax) / **406 paper-aligned (≥20 % complete day)** vs. paper's 405 — explained, not forced | ✅ Verified |
+| Coverage reconciliation | Reproducing the paper's ≥20 %-completeness filter yields **exactly 530 data days from 27 subjects** (exact paper match) | ✅ Verified |
+| Download integrity | **29/29** CSVs match official Zenodo MD5 checksums (0 mismatches) | ✅ Verified |
+| Reference baseline | RF on engineered features: weighted precision 0.70 ± 0.05, recall 0.72 ± 0.01 | ✅ Verified (paper) |
+| Units | Verified against paper Table 1 + Everion manual; `EnergyExpenditure` & `GalvanicSkinResponse` **unverified** (marked) | ✅ Verified / ⚠️ partial |
+| License | **CC-BY-4.0** (confirmed from Zenodo record API `metadata.license`) | ✅ Verified |
+
+**Access:** retrieved with `zenodo_get 4266157 -o data/raw` (Zenodo blocks
+automated HTTP clients via an anti-bot gateway; `zenodo_get` resolves it). Raw
+data is not committed to Git.
+
+---
+
+## 3. System Architecture
+
+```
+                 ┌───────────────────────────────────────────────┐
+                 │  data/raw  (Zenodo archive, immutable)         │
+                 └───────────────┬───────────────────────────────┘
+                                 │ load + validate
+                 ┌───────────────▼───────────────────────────────┐
+                 │  data/interim  (parsed, cleaned, merged)       │
+                 └───────────────┬───────────────────────────────┘
+                                 │ feature engineering
+                 ┌───────────────▼───────────────────────────────┐
+                 │  data/processed  (day-level model-ready table) │
+                 └───────────────┬───────────────────────────────┘
+                                 │ grouped / temporal CV
+        ┌────────────────────────┼────────────────────────┐
+        ▼                        ▼                        ▼
+  Regression               Classification            SHAP explainability
+  (fatigue score)          (fatigue category)        (global + local)
+        └────────────────────────┼────────────────────────┘
+                                 ▼
+                 ┌───────────────────────────────┐
+                 │  models/  (serialized bundle)  │
+                 └───────────────┬───────────────┘
+                                 ▼
+     ┌───────────────┬───────────────────┬────────────────────┐
+     │ Personalization│ Wellness recommender│ Simulated real-time │
+     └───────────────┴─────────┬─────────┴────────────────────┘
+                               ▼
+                 ┌───────────────────────────────┐
+                 │   Streamlit dashboard (app/)   │
+                 └───────────────────────────────┘
+```
+
+Layers (src/fatigue): `data → features → models → explain → recommend →
+monitoring`, with thin orchestration in `scripts/` and presentation in `app/`.
+
+---
+
+## 4. Technology Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.13 |
+| Data | pandas, NumPy, SciPy |
+| ML | scikit-learn |
+| Visualization | Matplotlib, Seaborn (static EDA), Plotly (interactive) |
+| Explainability | SHAP |
+| App | Streamlit |
+| Serialization | joblib |
+| VCS | Git + GitHub |
+| Optional | pyarrow (caching), optuna (HPO), pytest (tests) |
+
+---
+
+## 5. Folder Structure
+
+```text
+GenkiX/
+├─ .gitignore
+├─ README.md
+├─ requirements.txt
+├─ data/
+│  ├─ raw/          # original Zenodo download (gitignored)
+│  ├─ interim/      # parsed / cleaned (gitignored)
+│  └─ processed/    # model-ready day-level table (gitignored)
+├─ docs/
+│  ├─ ROADMAP.md          # this document
+│  ├─ DATA_DICTIONARY.md  # confirmed schema (Phase 1)
+│  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 15)
+├─ notebooks/
+│  └─ 01_eda.ipynb        # exploration only; reusable logic lives in src/
+├─ src/fatigue/
+│  ├─ __init__.py
+│  ├─ config.py
+│  ├─ data/       {load, validate, preprocess}.py
+│  ├─ features/   {physiological, temporal}.py
+│  ├─ models/     {train, evaluate, tune, compare}.py
+│  ├─ explain/    shap_explain.py
+│  ├─ recommend/  wellness_rules.py
+│  ├─ monitoring/ realtime_sim.py
+│  └─ utils/      io.py
+├─ app/
+│  └─ streamlit_app.py
+├─ models/          # serialized artifacts + metadata (gitignored)
+├─ reports/figures/ # exported plots
+├─ scripts/
+│  └─ run_pipeline.py
+└─ tests/
+   └─ test_*.py
+```
+
+---
+
+## 6. Development Phases
+
+Each phase ends with **validation checks** and a **Git commit**. No phase
+proceeds without review.
+
+| Phase | Name | Deliverable |
+|---|---|---|
+| 0 | Project initialization & environment | venv, repo, scaffold, roadmap |
+| 1 | Data acquisition & validation | dataset in `raw/`, schema profile, data dictionary |
+| 2 | Cleaning & preprocessing | merged day-level table in `processed/` |
+| 3 | Exploratory data analysis | EDA notebook + figures |
+| 4 | Physiological feature engineering | physiology feature set |
+| 5 | Time-series feature engineering | temporal/rolling feature set |
+| 6 | Supervised regression | fatigue-score models + metrics |
+| 7 | Supervised classification | fatigue-category models + metrics |
+| 8 | Model comparison | consistent-protocol leaderboard |
+| 9 | Hyperparameter optimization | tuned models + trial logs |
+| 10 | Explainable AI (SHAP) | global/local explainability |
+| 11 | Personalized fatigue assessment | per-subject baselines/thresholds |
+| 12 | Adaptive wellness recommendations | rule-based recommender |
+| 13 | Simulated real-time monitoring | replay-based stream demo |
+| 14 | Interactive Streamlit dashboard | multi-tab app |
+| 15 | Model serialization | versioned bundle + model card |
+| 16 | Testing & documentation | pytest suite + docs |
+| 17 | Optional edge deployment | lightweight inference |
+
+---
+
+## 7. Implementation Milestones
+
+1. **M0 — Environment ready:** reproducible venv, git initialized, imports verified.
+2. **M1 — Data understood:** schema documented, quality report produced.
+3. **M2 — Data model-ready:** leak-free day-level table with documented features.
+4. **M3 — Baselines established:** trivial + linear baselines for both tasks.
+5. **M4 — Strong models:** tree ensembles beat baselines under grouped CV.
+6. **M5 — Explainable:** SHAP identifies top fatigue drivers.
+7. **M6 — Actionable:** personalized assessment + wellness recommendations.
+8. **M7 — Demonstrable:** dashboard + simulated live monitor working end-to-end.
+9. **M8 — Reproducible:** tests green, model card + docs complete.
+
+---
+
+## 8. Validation Criteria
+
+| Check | Criterion |
+|---|---|
+| Environment | `python --version`, all core imports succeed in venv |
+| Data integrity | Loads without error; row/subject/day counts documented and reconciled |
+| Schema | Every column typed and described in `DATA_DICTIONARY.md` |
+| Leakage | Participant-level (GroupKFold/Leave-One-Subject-Out) and temporal splits; transforms fit on train only |
+| Regression | MAE / RMSE / R² reported vs. baseline |
+| Classification | Accuracy / Precision / Recall / F1 / ROC-AUC reported vs. baseline |
+| Explainability | SHAP values stable across repeated runs |
+| App | Streamlit boots; all tabs render with real artifacts |
+| Reproducibility | Fixed `random_state`; pipeline reruns produce identical outputs |
+| Tests | `pytest` suite passes |
+
+---
+
+## 9. Modeling Strategy
+
+**Approach: regression-first, then classification — lightweight & participant-aware.**
+
+- **Primary regression target:** the genuine **Q1 fatigue score on its original
+  1–10 scale** (subject-reported). Physical (Q3) and mental (Q4) exhaustion are
+  modelled **on their own ordinal 5-level scales**, not rescaled onto 1–10.
+- **Classification targets:** use **existing ordinal questionnaire responses**
+  as genuine targets — Q3 (physical exhaustion), Q4 (mental exhaustion), Q2
+  (Better/Same/Worse). Do **not** invent clinical fatigue categories from the
+  regression score. If a fatigue-score category is ever required, cut-points are
+  **distribution-based, explicitly non-clinical**, justified for a stated purpose,
+  and their thresholds are learned on **training folds only**.
+- **Modelling unit:** the **participant-day** (or an assessment-aligned
+  observation, per the validated label policy in the data dictionary §6.5).
+- **Temporal alignment (leakage control):** PRO answers are typically evening
+  (median 20:00). Features used to estimate a day's fatigue must come from
+  **at or before the PRO timestamp**.
+- **Forecasting:** labels are **daily** only → **no minute-level / intra-day
+  forecasting is claimed**. Same-day concurrent assessment is primary; next-day
+  output is exploratory only.
+- **Given only ~406 labeled participant-days**, prioritise **lightweight
+  classical ML** (`Ridge`, `LogisticRegression`, `RandomForest`,
+  `HistGradientBoosting`) with **participant-level grouped CV** over deep
+  learning.
+
+**Pipeline**
+
+1. Day-level aggregation of 1-min sensor streams (one row per subject-day).
+2. Physiological + temporal feature engineering (past-oriented, in-fold).
+3. Baselines: `Ridge` / `LogisticRegression` (with scaling).
+4. Ensembles: `RandomForest`, `HistGradientBoosting` (fast, low-memory).
+5. HPO: `RandomizedSearchCV` (sklearn-only; Optuna optional).
+6. Evaluation with **participant-level grouped cross-validation**.
+
+**Leakage prevention**
+
+- Group splits by subject (GroupKFold / Leave-One-Subject-Out); temporal splits
+  where applicable; features aligned to **at/before the PRO timestamp**.
+- Imputers/scalers/feature-selection fit inside training folds only.
+- No target-derived features; lag features strictly past-oriented.
+
+---
+
+## 10. Technical Limitations
+
+| # | Limitation | Mitigation |
+|---|---|---|
+| L1 | Small dataset (**~406 paper-aligned paired days / 27 participants**) | Day-level modeling; grouped CV; no deep learning |
+| L2 | Limited short-term forecasting support | Frame as same-day assessment; label forward-looking output exploratory; **no minute-level forecasting claimed** |
+| L3 | Sensor = 1 min, label = daily | Aggregate to participant-day |
+| L4 | Data leakage risk | Grouped/temporal CV; in-fold transforms; features aligned to **at/before PRO timestamp** |
+| L5 | Missing data, possible class imbalance | Report missingness; justified imputation; `class_weight='balanced'` |
+| L6 | Schema drift (subject 1/4) + zero/empty handling | Documented in data dictionary; handled in Phase 2 |
+| L7 | **~8 GB RAM, 14-core laptop** | `n_jobs` capped; `float32`/`category` dtypes; column-selective reads; cached intermediates |
+| L8 | Wellness ≠ medical device | Prominent disclaimers in docs and app |
+| L9 | Simulated vs. real confusion | Explicit "SIMULATED" labeling everywhere it applies |
+| L10 | **No wear flag** in archive → non-wear periods are *presumed*, not confirmed | Per-day minimum-coverage rule; flag long empty blocks |
+| L11 | **Repeated same-day PRO answers** (45 subject-days, 28 conflicting) | Documented label-selection policy + sensitivity check (data dictionary §6.5) |
+| L12 | **Units partly unverified** (`EnergyExpenditure`, `GalvanicSkinResponse`) | Marked unverified; treat as unknown, not assumed |
+
+---
+
+## 11. Phase Completion Status
+
+| Phase | Status | Commit |
+|---|---|---|
+| 0 — Project initialization & environment | ✅ Completed | `chore: initialize GenkiX project structure and environment` |
+| 1 — Data acquisition & validation | ✅ Completed | `feat: implement dataset validation and profiling pipeline` |
+| 2 — Cleaning & preprocessing | ⏳ Planned | — |
+| 3 — Exploratory data analysis | ⏳ Planned | — |
+| 4 — Physiological feature engineering | ⏳ Planned | — |
+| 5 — Time-series feature engineering | ⏳ Planned | — |
+| 6 — Supervised regression | ⏳ Planned | — |
+| 7 — Supervised classification | ⏳ Planned | — |
+| 8 — Model comparison | ⏳ Planned | — |
+| 9 — Hyperparameter optimization | ⏳ Planned | — |
+| 10 — Explainable AI (SHAP) | ⏳ Planned | — |
+| 11 — Personalized fatigue assessment | ⏳ Planned | — |
+| 12 — Adaptive wellness recommendations | ⏳ Planned | — |
+| 13 — Simulated real-time monitoring | ⏳ Planned | — |
+| 14 — Interactive Streamlit dashboard | ⏳ Planned | — |
+| 15 — Model serialization | ⏳ Planned | — |
+| 16 — Testing & documentation | ⏳ Planned | — |
+| 17 — Optional edge deployment | ⏳ Planned | — |
+
+---
+
+*This roadmap is maintained as development progresses.*

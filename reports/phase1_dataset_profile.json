@@ -1,0 +1,5575 @@
+{
+  "summary": {
+    "n_subject_files": 28,
+    "total_sensor_rows": 1355475,
+    "total_sensor_rows_all_nan": 734020,
+    "total_sensor_rows_with_data": 621455,
+    "total_recorded_days": 973,
+    "total_data_days": 563,
+    "total_pro_rows": 2271,
+    "total_pro_subject_days": 477,
+    "fatigue_answers": 526,
+    "total_fatigue_subject_days": 477,
+    "total_fatigue_overlap_recorded": 450,
+    "total_fatigue_overlap_data": 416,
+    "total_fatigue_overlap_strict": 406,
+    "days_meeting_completeness": 530,
+    "n_schema_variants": 3,
+    "inconsistent_files": [
+      "subjectID_1.csv",
+      "subjectID_4.csv"
+    ],
+    "checksums_all_verified": true,
+    "n_checksum_mismatch": 0
+  },
+  "integrity": {
+    "n_files_checked": 29,
+    "n_match": 29,
+    "n_mismatch": 0,
+    "n_no_official": 0,
+    "all_verified": true,
+    "files": [
+      {
+        "file": "fatiguePROs.csv",
+        "size_bytes": 229666,
+        "md5_local": "c0f930f49f26ded623da7b812247e439",
+        "md5_official": "c0f930f49f26ded623da7b812247e439",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_1.csv",
+        "size_bytes": 989741,
+        "md5_local": "26c0aaf862a34f54c5e019e69483f6d6",
+        "md5_official": "26c0aaf862a34f54c5e019e69483f6d6",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_10.csv",
+        "size_bytes": 1126521,
+        "md5_local": "ef8043c42caa81856049e4cda87adbc7",
+        "md5_official": "ef8043c42caa81856049e4cda87adbc7",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_11.csv",
+        "size_bytes": 907571,
+        "md5_local": "d36cdda268a273153ebfda21c032cb76",
+        "md5_official": "d36cdda268a273153ebfda21c032cb76",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_12.csv",
+        "size_bytes": 934448,
+        "md5_local": "e9d0afaa6aa816a17b7ad5380d327802",
+        "md5_official": "e9d0afaa6aa816a17b7ad5380d327802",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_13.csv",
+        "size_bytes": 1114718,
+        "md5_local": "7abfc7c4ec379d1a6869048f6f4b490d",
+        "md5_official": "7abfc7c4ec379d1a6869048f6f4b490d",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_14.csv",
+        "size_bytes": 1129564,
+        "md5_local": "6b2b5e7bc9f75cce426ee1f9f47168ad",
+        "md5_official": "6b2b5e7bc9f75cce426ee1f9f47168ad",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_15.csv",
+        "size_bytes": 1224439,
+        "md5_local": "e27e9df8db7a9bbd7ef332ccb58aaa02",
+        "md5_official": "e27e9df8db7a9bbd7ef332ccb58aaa02",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_16.csv",
+        "size_bytes": 1017909,
+        "md5_local": "9bf2ee6080a881e28b1123518df73403",
+        "md5_official": "9bf2ee6080a881e28b1123518df73403",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_17.csv",
+        "size_bytes": 1232733,
+        "md5_local": "bdfc800bb6c82e7165d88d4d9071a87e",
+        "md5_official": "bdfc800bb6c82e7165d88d4d9071a87e",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_18.csv",
+        "size_bytes": 1048777,
+        "md5_local": "b863c7ad784d562f911c82099715b7d8",
+        "md5_official": "b863c7ad784d562f911c82099715b7d8",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_19.csv",
+        "size_bytes": 1042278,
+        "md5_local": "5a746e72fa2976741133356dc39715d4",
+        "md5_official": "5a746e72fa2976741133356dc39715d4",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_2.csv",
+        "size_bytes": 16029,
+        "md5_local": "4b9e7781e1c27c919ef970936c6d02af",
+        "md5_official": "4b9e7781e1c27c919ef970936c6d02af",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_20.csv",
+        "size_bytes": 1016537,
+        "md5_local": "e5d8ae36e1a539839733117b3e9cdb61",
+        "md5_official": "e5d8ae36e1a539839733117b3e9cdb61",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_21.csv",
+        "size_bytes": 966155,
+        "md5_local": "4ac01207286224842f715f0557d9a97b",
+        "md5_official": "4ac01207286224842f715f0557d9a97b",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_22.csv",
+        "size_bytes": 1199538,
+        "md5_local": "bcde75219a697914df35a4f5097702f7",
+        "md5_official": "bcde75219a697914df35a4f5097702f7",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_23.csv",
+        "size_bytes": 9865304,
+        "md5_local": "60c64c8a12f8f60dcba5d618fc452956",
+        "md5_official": "60c64c8a12f8f60dcba5d618fc452956",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_24.csv",
+        "size_bytes": 20732912,
+        "md5_local": "cd9a5f25a5b95c37b51dac40e8a9a089",
+        "md5_official": "cd9a5f25a5b95c37b51dac40e8a9a089",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_25.csv",
+        "size_bytes": 3804252,
+        "md5_local": "791f46a45627aa092bbb4daf6ba74d7a",
+        "md5_official": "791f46a45627aa092bbb4daf6ba74d7a",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_26.csv",
+        "size_bytes": 14756987,
+        "md5_local": "73c9c7e99913da58b94f7550a5d3a731",
+        "md5_official": "73c9c7e99913da58b94f7550a5d3a731",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_27.csv",
+        "size_bytes": 11844530,
+        "md5_local": "f70229ec0b987e805b1fef44c6d38c59",
+        "md5_official": "f70229ec0b987e805b1fef44c6d38c59",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_28.csv",
+        "size_bytes": 1756884,
+        "md5_local": "adf172739de674e978b28f6b5fbff89d",
+        "md5_official": "adf172739de674e978b28f6b5fbff89d",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_3.csv",
+        "size_bytes": 1069702,
+        "md5_local": "b0412841bbcba228e1a0266a8b88e4ea",
+        "md5_official": "b0412841bbcba228e1a0266a8b88e4ea",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_4.csv",
+        "size_bytes": 1176753,
+        "md5_local": "6e2c2774b55812a8551552fd4f4605e8",
+        "md5_official": "6e2c2774b55812a8551552fd4f4605e8",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_5.csv",
+        "size_bytes": 1121885,
+        "md5_local": "bf4587be5c8d14569058582a393d9152",
+        "md5_official": "bf4587be5c8d14569058582a393d9152",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_6.csv",
+        "size_bytes": 461527,
+        "md5_local": "6154a1c6575e2c1406015372c0565fd8",
+        "md5_official": "6154a1c6575e2c1406015372c0565fd8",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_7.csv",
+        "size_bytes": 756063,
+        "md5_local": "5fa45a7f663834257e2da67dbb5be9e6",
+        "md5_official": "5fa45a7f663834257e2da67dbb5be9e6",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_8.csv",
+        "size_bytes": 1427037,
+        "md5_local": "ec9b34a401be85294a87f214b6727b57",
+        "md5_official": "ec9b34a401be85294a87f214b6727b57",
+        "status": "match"
+      },
+      {
+        "file": "subjectID_9.csv",
+        "size_bytes": 977224,
+        "md5_local": "507ccb7db17a831d16d16345384b14cc",
+        "md5_official": "507ccb7db17a831d16d16345384b14cc",
+        "status": "match"
+      }
+    ]
+  },
+  "schema": {
+    "majority_columns": [
+      "Timestamp",
+      "ActivityClass",
+      "ActivityCounts",
+      "Barometer",
+      "BloodPerfusion",
+      "BloodPulseWave",
+      "EnergyExpenditure",
+      "GalvanicSkinResponse",
+      "HR",
+      "HRV",
+      "RESP",
+      "Steps",
+      "SkinTemperature"
+    ],
+    "majority_count": 26,
+    "variants": [
+      {
+        "columns": [
+          "Timestamp",
+          "ActivityClass",
+          "ActivityCounts",
+          "Barometer",
+          "BloodPerfusion",
+          "BloodPulseWave",
+          "EnergyExpenditure",
+          "GalvanicSkinResponse",
+          "HR",
+          "HRV",
+          "RESP",
+          "Steps",
+          "SkinTemperature"
+        ],
+        "n_files": 26
+      },
+      {
+        "columns": [
+          "Timestamp",
+          "ActivityCounts",
+          "Barometer",
+          "BloodPerfusion",
+          "BloodPulseWave",
+          "EnergyExpenditure",
+          "GalvanicSkinResponse",
+          "HR",
+          "HRV",
+          "RESP",
+          "Steps",
+          "SkinTemperature"
+        ],
+        "n_files": 1
+      },
+      {
+        "columns": [
+          "Timestamp",
+          "ActivityClass",
+          "ActivityCounts",
+          "Barometer",
+          "BloodPerfusion",
+          "BloodPulseWave",
+          "EnergyExpenditure",
+          "GalvanicSkinResponse",
+          "HR",
+          "HRV",
+          "RESP",
+          "Steps",
+          "SkinTemperature.Value"
+        ],
+        "n_files": 1
+      }
+    ]
+  },
+  "dataset_column_stats": [
+    {
+      "name": "ActivityClass",
+      "present_in_files": 27,
+      "n_missing": 825077,
+      "pct_missing": 60.87,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 12.0
+    },
+    {
+      "name": "ActivityCounts",
+      "present_in_files": 28,
+      "n_missing": 734020,
+      "pct_missing": 54.1522,
+      "min_across_subjects": 0.7843,
+      "max_across_subjects": 89.0196
+    },
+    {
+      "name": "Barometer",
+      "present_in_files": 28,
+      "n_missing": 740854,
+      "pct_missing": 54.6564,
+      "min_across_subjects": 900.0,
+      "max_across_subjects": 1044.25
+    },
+    {
+      "name": "BloodPerfusion",
+      "present_in_files": 28,
+      "n_missing": 746796,
+      "pct_missing": 55.0948,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 2.55
+    },
+    {
+      "name": "BloodPulseWave",
+      "present_in_files": 28,
+      "n_missing": 748090,
+      "pct_missing": 55.1902,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 5.0
+    },
+    {
+      "name": "EnergyExpenditure",
+      "present_in_files": 28,
+      "n_missing": 734039,
+      "pct_missing": 54.1536,
+      "min_across_subjects": 16.0,
+      "max_across_subjects": 22682.8383
+    },
+    {
+      "name": "GalvanicSkinResponse",
+      "present_in_files": 28,
+      "n_missing": 917816,
+      "pct_missing": 67.7118,
+      "min_across_subjects": 0.1047,
+      "max_across_subjects": 5.0
+    },
+    {
+      "name": "HR",
+      "present_in_files": 28,
+      "n_missing": 746798,
+      "pct_missing": 55.0949,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 186.6306
+    },
+    {
+      "name": "HRV",
+      "present_in_files": 28,
+      "n_missing": 825848,
+      "pct_missing": 60.9268,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 140.0
+    },
+    {
+      "name": "RESP",
+      "present_in_files": 28,
+      "n_missing": 759432,
+      "pct_missing": 56.027,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 40.0
+    },
+    {
+      "name": "Steps",
+      "present_in_files": 28,
+      "n_missing": 734987,
+      "pct_missing": 54.2236,
+      "min_across_subjects": 0.0,
+      "max_across_subjects": 189.0
+    },
+    {
+      "name": "SkinTemperature",
+      "present_in_files": 27,
+      "n_missing": 732225,
+      "pct_missing": 54.0198,
+      "min_across_subjects": 13.41,
+      "max_across_subjects": 51.645
+    }
+  ],
+  "zero_analysis": [
+    {
+      "name": "ActivityClass",
+      "n_nonnan": 520412,
+      "n_zero": 4545,
+      "pct_zero": 0.8733
+    },
+    {
+      "name": "ActivityCounts",
+      "n_nonnan": 621455,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "Barometer",
+      "n_nonnan": 614621,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "BloodPerfusion",
+      "n_nonnan": 608679,
+      "n_zero": 10452,
+      "pct_zero": 1.7172
+    },
+    {
+      "name": "BloodPulseWave",
+      "n_nonnan": 607385,
+      "n_zero": 13296,
+      "pct_zero": 2.1891
+    },
+    {
+      "name": "EnergyExpenditure",
+      "n_nonnan": 621436,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "GalvanicSkinResponse",
+      "n_nonnan": 437659,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "HR",
+      "n_nonnan": 608677,
+      "n_zero": 51,
+      "pct_zero": 0.0084
+    },
+    {
+      "name": "HRV",
+      "n_nonnan": 529627,
+      "n_zero": 66,
+      "pct_zero": 0.0125
+    },
+    {
+      "name": "RESP",
+      "n_nonnan": 596043,
+      "n_zero": 450,
+      "pct_zero": 0.0755
+    },
+    {
+      "name": "SkinTemperature",
+      "n_nonnan": 610348,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "SkinTemperature.Value",
+      "n_nonnan": 11092,
+      "n_zero": 0,
+      "pct_zero": 0.0
+    },
+    {
+      "name": "Steps",
+      "n_nonnan": 620488,
+      "n_zero": 557164,
+      "pct_zero": 89.7945
+    }
+  ],
+  "empty_blocks_summary": {
+    "n_blocks": 1114,
+    "total_empty_rows": 734020,
+    "min": 1,
+    "median": 35.5,
+    "p90": 326.4000000000001,
+    "max": 260799,
+    "n_blocks_ge_60min": 477
+  },
+  "coverage_reconciliation": {
+    "minutes_per_day": 1440,
+    "completeness_threshold": 0.2,
+    "strict_threshold_rows": 288,
+    "data_days_any_row": 563,
+    "days_meeting_threshold": 530,
+    "subjects_meeting_threshold": 27,
+    "overlap_lax": 416,
+    "overlap_strict": 406,
+    "subjects_overlap_lax": 28,
+    "subjects_overlap_strict": 27,
+    "n_days_dropped_by_threshold": 10,
+    "days_dropped_by_threshold_summary": {
+      "total": 10,
+      "subjects_affected": 6,
+      "coverage_bands_pct": {
+        "<1%": 1,
+        "1-5%": 3,
+        "5-10%": 3,
+        "10-20%": 3
+      }
+    },
+    "detail_location": "data/interim/phase1_participant_audit.json (local, gitignored)"
+  },
+  "subjects": [
+    {
+      "file": "subjectID_1.csv",
+      "subject_id": 1,
+      "size_bytes": 989741,
+      "n_rows": 9986,
+      "columns": [
+        "Timestamp",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 599,
+      "n_rows_with_data": 9387,
+      "pct_rows_all_nan": 5.9984,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 8,
+      "n_data_days": 8,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 7,
+        "BloodPulseWave": 8,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 3,
+        "RESP": 0,
+        "Steps": 7977,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 599,
+          "pct_missing": 5.9984,
+          "min": 0.7843,
+          "max": 71.7647,
+          "mean": 2.9996
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 599,
+          "pct_missing": 5.9984,
+          "min": 952.5,
+          "max": 1005.4,
+          "mean": 990.9089
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 642,
+          "pct_missing": 6.429,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.7975
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 642,
+          "pct_missing": 6.429,
+          "min": 0.0,
+          "max": 4.81,
+          "mean": 2.3046
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 599,
+          "pct_missing": 5.9984,
+          "min": 21.8642,
+          "max": 12562.2585,
+          "mean": 1669.8039
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 2660,
+          "pct_missing": 26.6373,
+          "min": 0.1111,
+          "max": 4.9999,
+          "mean": 2.6249
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 642,
+          "pct_missing": 6.429,
+          "min": 47.1505,
+          "max": 178.108,
+          "mean": 70.9828
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2127,
+          "pct_missing": 21.2998,
+          "min": 0.0,
+          "max": 85.3231,
+          "mean": 43.4563
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1028,
+          "pct_missing": 10.2944,
+          "min": 3.9013,
+          "max": 39.8,
+          "mean": 16.1468
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 599,
+          "pct_missing": 5.9984,
+          "min": 0.0,
+          "max": 189.0,
+          "mean": 8.071
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 599,
+          "pct_missing": 5.9984,
+          "min": 26.78,
+          "max": 40.31,
+          "mean": 34.6478
+        }
+      ]
+    },
+    {
+      "file": "subjectID_2.csv",
+      "subject_id": 2,
+      "size_bytes": 16029,
+      "n_rows": 162,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 0,
+      "n_rows_with_data": 162,
+      "pct_rows_all_nan": 0.0,
+      "median_channels_populated": 10.0,
+      "n_recorded_days": 1,
+      "n_data_days": 1,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 0,
+        "BloodPulseWave": 0,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 140,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 110,
+          "pct_missing": 67.9012,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.7843,
+          "max": 26.6667,
+          "mean": 2.5248
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 985.7,
+          "max": 988.5,
+          "mean": 986.7858
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.44,
+          "max": 1.74,
+          "mean": 1.2597
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 2.1,
+          "max": 4.64,
+          "mean": 3.137
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 776.4142,
+          "max": 9795.6879,
+          "mean": 1865.5391
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 162,
+          "pct_missing": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 59.7428,
+          "max": 163.8403,
+          "mean": 82.7532
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 14,
+          "pct_missing": 8.642,
+          "min": 13.1833,
+          "max": 56.9688,
+          "mean": 41.1771
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 7,
+          "pct_missing": 4.321,
+          "min": 9.833,
+          "max": 37.813,
+          "mean": 17.3554
+        },
+        {
+          "name": "Steps",
+          "dtype": "int64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 112.0,
+          "mean": 5.2284
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 32.97,
+          "max": 36.31,
+          "mean": 34.9245
+        }
+      ]
+    },
+    {
+      "file": "subjectID_3.csv",
+      "subject_id": 3,
+      "size_bytes": 1069702,
+      "n_rows": 10637,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 929,
+      "n_rows_with_data": 9708,
+      "pct_rows_all_nan": 8.7337,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 46,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 6,
+        "BloodPulseWave": 6,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 9093,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4812,
+          "pct_missing": 45.2383,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 2.0769
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 929,
+          "pct_missing": 8.7337,
+          "min": 0.7843,
+          "max": 54.902,
+          "mean": 1.7371
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 929,
+          "pct_missing": 8.7337,
+          "min": 944.6,
+          "max": 1002.8,
+          "mean": 988.173
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 956,
+          "pct_missing": 8.9875,
+          "min": 0.0,
+          "max": 1.42,
+          "mean": 0.5316
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 972,
+          "pct_missing": 9.1379,
+          "min": 0.0,
+          "max": 4.98,
+          "mean": 2.62
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 929,
+          "pct_missing": 8.7337,
+          "min": 22.1833,
+          "max": 11590.8177,
+          "mean": 1785.9047
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 2221,
+          "pct_missing": 20.8799,
+          "min": 0.2977,
+          "max": 5.0,
+          "mean": 1.9144
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 956,
+          "pct_missing": 8.9875,
+          "min": 0.0,
+          "max": 173.7459,
+          "mean": 80.2826
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2141,
+          "pct_missing": 20.1279,
+          "min": 12.0,
+          "max": 74.2414,
+          "mean": 35.4139
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1125,
+          "pct_missing": 10.5763,
+          "min": 4.68,
+          "max": 40.0,
+          "mean": 18.6962
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 929,
+          "pct_missing": 8.7337,
+          "min": 0.0,
+          "max": 152.0,
+          "mean": 2.2863
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 929,
+          "pct_missing": 8.7337,
+          "min": 27.88,
+          "max": 39.825,
+          "mean": 34.2638
+        }
+      ]
+    },
+    {
+      "file": "subjectID_4.csv",
+      "subject_id": 4,
+      "size_bytes": 1176753,
+      "n_rows": 12902,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature.Value"
+      ],
+      "n_rows_all_nan": 1810,
+      "n_rows_with_data": 11092,
+      "pct_rows_all_nan": 14.0288,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 10,
+      "n_data_days": 10,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 81,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 9,
+        "BloodPulseWave": 15,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 10237,
+        "SkinTemperature.Value": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5149,
+          "pct_missing": 39.9085,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.5039
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1810,
+          "pct_missing": 14.0288,
+          "min": 0.7843,
+          "max": 65.098,
+          "mean": 1.6853
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 3484,
+          "pct_missing": 27.0036,
+          "min": 900.0,
+          "max": 1003.0,
+          "mean": 975.5856
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1880,
+          "pct_missing": 14.5714,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.6204
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 3033,
+          "pct_missing": 23.508,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.8164
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1810,
+          "pct_missing": 14.0288,
+          "min": 44.3665,
+          "max": 10221.6814,
+          "mean": 1872.121
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 7444,
+          "pct_missing": 57.6965,
+          "min": 0.2071,
+          "max": 4.9993,
+          "mean": 2.831
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1880,
+          "pct_missing": 14.5714,
+          "min": 52.6833,
+          "max": 170.874,
+          "mean": 93.1335
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3722,
+          "pct_missing": 28.8482,
+          "min": 7.3938,
+          "max": 70.6842,
+          "mean": 28.2254
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 2175,
+          "pct_missing": 16.8579,
+          "min": 4.9414,
+          "max": 40.0,
+          "mean": 22.2068
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1810,
+          "pct_missing": 14.0288,
+          "min": 0.0,
+          "max": 124.0,
+          "mean": 4.0931
+        },
+        {
+          "name": "SkinTemperature.Value",
+          "dtype": "float64",
+          "n_missing": 1810,
+          "pct_missing": 14.0288,
+          "min": 25.03,
+          "max": 38.75,
+          "mean": 33.7898
+        }
+      ]
+    },
+    {
+      "file": "subjectID_5.csv",
+      "subject_id": 5,
+      "size_bytes": 1121885,
+      "n_rows": 11803,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1421,
+      "n_rows_with_data": 10382,
+      "pct_rows_all_nan": 12.0393,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 47,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 5,
+        "BloodPulseWave": 5,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 8978,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 6879,
+          "pct_missing": 58.2818,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.9167
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.0393,
+          "min": 0.7843,
+          "max": 46.2745,
+          "mean": 1.9556
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.0393,
+          "min": 951.7,
+          "max": 1004.7,
+          "mean": 982.4082
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1924,
+          "pct_missing": 16.3009,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.2814
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1939,
+          "pct_missing": 16.428,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.2936
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.0393,
+          "min": 22.1833,
+          "max": 11054.4164,
+          "mean": 1900.5573
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 3092,
+          "pct_missing": 26.1967,
+          "min": 0.3836,
+          "max": 4.9978,
+          "mean": 2.2602
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1924,
+          "pct_missing": 16.3009,
+          "min": 57.1453,
+          "max": 179.6094,
+          "mean": 91.8639
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 4303,
+          "pct_missing": 36.4568,
+          "min": 14.8333,
+          "max": 88.1333,
+          "mean": 38.9178
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1816,
+          "pct_missing": 15.3859,
+          "min": 3.375,
+          "max": 40.0,
+          "mean": 20.5961
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.0393,
+          "min": 0.0,
+          "max": 130.0,
+          "mean": 8.0655
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.0393,
+          "min": 22.56,
+          "max": 43.56,
+          "mean": 34.1601
+        }
+      ]
+    },
+    {
+      "file": "subjectID_6.csv",
+      "subject_id": 6,
+      "size_bytes": 461527,
+      "n_rows": 10512,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 8107,
+      "n_rows_with_data": 2405,
+      "pct_rows_all_nan": 77.1214,
+      "median_channels_populated": 10.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 1,
+        "BloodPulseWave": 1,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 2132,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 9319,
+          "pct_missing": 88.6511,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 1.1836
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 8107,
+          "pct_missing": 77.1214,
+          "min": 0.7843,
+          "max": 23.5294,
+          "mean": 1.8724
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 8107,
+          "pct_missing": 77.1214,
+          "min": 967.3,
+          "max": 984.0,
+          "mean": 978.1142
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 8110,
+          "pct_missing": 77.1499,
+          "min": 0.0,
+          "max": 1.3,
+          "mean": 0.3187
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 8110,
+          "pct_missing": 77.1499,
+          "min": 0.0,
+          "max": 4.55,
+          "mean": 2.5925
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 8107,
+          "pct_missing": 77.1214,
+          "min": 44.3665,
+          "max": 11154.6541,
+          "mean": 1523.9859
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 10468,
+          "pct_missing": 99.5814,
+          "min": 1.9342,
+          "max": 4.9196,
+          "mean": 3.1375
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 8110,
+          "pct_missing": 77.1499,
+          "min": 0.0,
+          "max": 170.8312,
+          "mean": 77.4508
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 8656,
+          "pct_missing": 82.344,
+          "min": 14.3023,
+          "max": 140.0,
+          "mean": 43.8907
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 8153,
+          "pct_missing": 77.559,
+          "min": 7.1951,
+          "max": 40.0,
+          "mean": 19.6539
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 8107,
+          "pct_missing": 77.1214,
+          "min": 0.0,
+          "max": 128.0,
+          "mean": 6.9098
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 8107,
+          "pct_missing": 77.1214,
+          "min": 27.38,
+          "max": 39.75,
+          "mean": 34.2827
+        }
+      ]
+    },
+    {
+      "file": "subjectID_7.csv",
+      "subject_id": 7,
+      "size_bytes": 756063,
+      "n_rows": 8485,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1377,
+      "n_rows_with_data": 7108,
+      "pct_rows_all_nan": 16.2286,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 7,
+      "n_data_days": 7,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 14,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 9,
+        "BloodPulseWave": 9,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 6579,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 3620,
+          "pct_missing": 42.6635,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.0203
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1377,
+          "pct_missing": 16.2286,
+          "min": 0.7843,
+          "max": 57.6471,
+          "mean": 1.4906
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1377,
+          "pct_missing": 16.2286,
+          "min": 965.6,
+          "max": 991.6,
+          "mean": 976.458
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1514,
+          "pct_missing": 17.8433,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.3326
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1514,
+          "pct_missing": 17.8433,
+          "min": 0.0,
+          "max": 4.72,
+          "mean": 2.5866
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1377,
+          "pct_missing": 16.2286,
+          "min": 22.1833,
+          "max": 9585.6672,
+          "mean": 1490.1531
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 6072,
+          "pct_missing": 71.5616,
+          "min": 0.3354,
+          "max": 4.999,
+          "mean": 2.6449
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1514,
+          "pct_missing": 17.8433,
+          "min": 0.0,
+          "max": 163.7229,
+          "mean": 74.4646
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2548,
+          "pct_missing": 30.0295,
+          "min": 10.0866,
+          "max": 71.0,
+          "mean": 36.4098
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1611,
+          "pct_missing": 18.9864,
+          "min": 2.0,
+          "max": 40.0,
+          "mean": 16.8424
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1377,
+          "pct_missing": 16.2286,
+          "min": 0.0,
+          "max": 142.0,
+          "mean": 3.5023
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1377,
+          "pct_missing": 16.2286,
+          "min": 22.84,
+          "max": 39.31,
+          "mean": 34.1817
+        }
+      ]
+    },
+    {
+      "file": "subjectID_8.csv",
+      "subject_id": 8,
+      "size_bytes": 1427037,
+      "n_rows": 17104,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 2765,
+      "n_rows_with_data": 14339,
+      "pct_rows_all_nan": 16.1658,
+      "median_channels_populated": 10.0,
+      "n_recorded_days": 13,
+      "n_data_days": 13,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 634,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 13,
+        "BloodPulseWave": 10,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 13196,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 7572,
+          "pct_missing": 44.2703,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 0.9693
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 2765,
+          "pct_missing": 16.1658,
+          "min": 0.7843,
+          "max": 70.1961,
+          "mean": 1.6532
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 3450,
+          "pct_missing": 20.1707,
+          "min": 900.1,
+          "max": 1022.2,
+          "mean": 982.6077
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 4306,
+          "pct_missing": 25.1754,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.4485
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 4312,
+          "pct_missing": 25.2105,
+          "min": 0.0,
+          "max": 4.98,
+          "mean": 2.3655
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 2765,
+          "pct_missing": 16.1658,
+          "min": 22.1833,
+          "max": 8071.3318,
+          "mean": 1412.3649
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 17104,
+          "pct_missing": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 4306,
+          "pct_missing": 25.1754,
+          "min": 43.2589,
+          "max": 147.6312,
+          "mean": 70.0192
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 6564,
+          "pct_missing": 38.377,
+          "min": 5.0,
+          "max": 103.6705,
+          "mean": 39.7121
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 3683,
+          "pct_missing": 21.533,
+          "min": 2.95,
+          "max": 39.8889,
+          "mean": 17.4574
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 2765,
+          "pct_missing": 16.1658,
+          "min": 0.0,
+          "max": 124.0,
+          "mean": 3.5523
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 2765,
+          "pct_missing": 16.1658,
+          "min": 21.265,
+          "max": 42.13,
+          "mean": 33.1354
+        }
+      ]
+    },
+    {
+      "file": "subjectID_9.csv",
+      "subject_id": 9,
+      "size_bytes": 977224,
+      "n_rows": 10094,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 417,
+      "n_rows_with_data": 9677,
+      "pct_rows_all_nan": 4.1312,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 8,
+      "n_data_days": 8,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 249,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 5,
+        "BloodPulseWave": 5,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 2,
+        "RESP": 1,
+        "Steps": 8533,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 3454,
+          "pct_missing": 34.2183,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.5434
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 417,
+          "pct_missing": 4.1312,
+          "min": 0.7843,
+          "max": 56.0784,
+          "mean": 2.1944
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 417,
+          "pct_missing": 4.1312,
+          "min": 963.1,
+          "max": 1002.6,
+          "mean": 983.649
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 554,
+          "pct_missing": 5.4884,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.5539
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 555,
+          "pct_missing": 5.4983,
+          "min": 0.0,
+          "max": 4.82,
+          "mean": 1.9335
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 417,
+          "pct_missing": 4.1312,
+          "min": 66.5498,
+          "max": 10659.9621,
+          "mean": 1500.8327
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 7738,
+          "pct_missing": 76.6594,
+          "min": 0.2824,
+          "max": 4.9997,
+          "mean": 3.3555
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 554,
+          "pct_missing": 5.4884,
+          "min": 0.0,
+          "max": 180.0633,
+          "mean": 62.47
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 1838,
+          "pct_missing": 18.2088,
+          "min": 0.0,
+          "max": 80.4667,
+          "mean": 29.6743
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1029,
+          "pct_missing": 10.1942,
+          "min": 0.0,
+          "max": 40.0,
+          "mean": 14.6312
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 417,
+          "pct_missing": 4.1312,
+          "min": 0.0,
+          "max": 173.0,
+          "mean": 9.0425
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 417,
+          "pct_missing": 4.1312,
+          "min": 23.59,
+          "max": 41.25,
+          "mean": 33.2364
+        }
+      ]
+    },
+    {
+      "file": "subjectID_10.csv",
+      "subject_id": 10,
+      "size_bytes": 1126521,
+      "n_rows": 11788,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 980,
+      "n_rows_with_data": 10808,
+      "pct_rows_all_nan": 8.3135,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 1,
+        "BloodPulseWave": 1,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 2,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 10099,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 3653,
+          "pct_missing": 30.9891,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 1.148
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 980,
+          "pct_missing": 8.3135,
+          "min": 0.7843,
+          "max": 60.7843,
+          "mean": 1.5692
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 980,
+          "pct_missing": 8.3135,
+          "min": 966.2,
+          "max": 1001.4,
+          "mean": 982.9631
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1222,
+          "pct_missing": 10.3665,
+          "min": 0.0,
+          "max": 2.12,
+          "mean": 0.2906
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1222,
+          "pct_missing": 10.3665,
+          "min": 0.0,
+          "max": 4.93,
+          "mean": 2.6309
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 980,
+          "pct_missing": 8.3135,
+          "min": 22.1833,
+          "max": 9530.449,
+          "mean": 1466.535
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 6583,
+          "pct_missing": 55.8449,
+          "min": 0.4698,
+          "max": 5.0,
+          "mean": 3.1904
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1222,
+          "pct_missing": 10.3665,
+          "min": 0.0,
+          "max": 166.3906,
+          "mean": 71.5815
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3236,
+          "pct_missing": 27.4516,
+          "min": 10.0,
+          "max": 78.6111,
+          "mean": 36.254
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1373,
+          "pct_missing": 11.6474,
+          "min": 2.9347,
+          "max": 40.0,
+          "mean": 15.5606
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 980,
+          "pct_missing": 8.3135,
+          "min": 0.0,
+          "max": 172.0,
+          "mean": 4.2382
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 980,
+          "pct_missing": 8.3135,
+          "min": 25.28,
+          "max": 38.66,
+          "mean": 35.9724
+        }
+      ]
+    },
+    {
+      "file": "subjectID_11.csv",
+      "subject_id": 11,
+      "size_bytes": 907571,
+      "n_rows": 9998,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 963,
+      "n_rows_with_data": 9035,
+      "pct_rows_all_nan": 9.6319,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 8,
+      "n_data_days": 8,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 10,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 2,
+        "BloodPulseWave": 2,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 8477,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4087,
+          "pct_missing": 40.8782,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 1.0805
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 963,
+          "pct_missing": 9.6319,
+          "min": 0.7843,
+          "max": 50.5882,
+          "mean": 1.6202
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 963,
+          "pct_missing": 9.6319,
+          "min": 966.8,
+          "max": 1001.5,
+          "mean": 987.447
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 998,
+          "pct_missing": 9.982,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.6299
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 999,
+          "pct_missing": 9.992,
+          "min": 0.0,
+          "max": 4.92,
+          "mean": 2.9318
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 963,
+          "pct_missing": 9.6319,
+          "min": 44.3665,
+          "max": 8101.1414,
+          "mean": 1473.6964
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 9975,
+          "pct_missing": 99.77,
+          "min": 1.7462,
+          "max": 4.8814,
+          "mean": 4.0677
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 998,
+          "pct_missing": 9.982,
+          "min": 48.2667,
+          "max": 146.2364,
+          "mean": 76.2915
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2534,
+          "pct_missing": 25.3451,
+          "min": 8.5833,
+          "max": 67.2833,
+          "mean": 31.2372
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1209,
+          "pct_missing": 12.0924,
+          "min": 2.9924,
+          "max": 40.0,
+          "mean": 17.6647
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 963,
+          "pct_missing": 9.6319,
+          "min": 0.0,
+          "max": 125.0,
+          "mean": 2.589
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 963,
+          "pct_missing": 9.6319,
+          "min": 24.595,
+          "max": 41.63,
+          "mean": 33.9348
+        }
+      ]
+    },
+    {
+      "file": "subjectID_12.csv",
+      "subject_id": 12,
+      "size_bytes": 934448,
+      "n_rows": 10599,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1519,
+      "n_rows_with_data": 9080,
+      "pct_rows_all_nan": 14.3315,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 20,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 3,
+        "BloodPulseWave": 3,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 8458,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5002,
+          "pct_missing": 47.1931,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.0568
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1519,
+          "pct_missing": 14.3315,
+          "min": 0.7843,
+          "max": 47.0588,
+          "mean": 1.788
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1519,
+          "pct_missing": 14.3315,
+          "min": 968.3,
+          "max": 1001.1,
+          "mean": 986.0756
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1856,
+          "pct_missing": 17.5111,
+          "min": 0.0,
+          "max": 2.265,
+          "mean": 0.5959
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1857,
+          "pct_missing": 17.5205,
+          "min": 0.0,
+          "max": 4.76,
+          "mean": 2.7749
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1519,
+          "pct_missing": 14.3315,
+          "min": 22.1833,
+          "max": 8843.8754,
+          "mean": 1480.6962
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 9509,
+          "pct_missing": 89.716,
+          "min": 0.2723,
+          "max": 4.9983,
+          "mean": 3.7185
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1856,
+          "pct_missing": 17.5111,
+          "min": 42.432,
+          "max": 158.0901,
+          "mean": 71.9092
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2895,
+          "pct_missing": 27.3139,
+          "min": 13.3619,
+          "max": 106.1,
+          "mean": 43.9617
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 2115,
+          "pct_missing": 19.9547,
+          "min": 4.1321,
+          "max": 40.0,
+          "mean": 15.688
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1519,
+          "pct_missing": 14.3315,
+          "min": 0.0,
+          "max": 176.0,
+          "mean": 4.8083
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1519,
+          "pct_missing": 14.3315,
+          "min": 20.88,
+          "max": 38.38,
+          "mean": 33.248
+        }
+      ]
+    },
+    {
+      "file": "subjectID_13.csv",
+      "subject_id": 13,
+      "size_bytes": 1114718,
+      "n_rows": 11684,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1190,
+      "n_rows_with_data": 10494,
+      "pct_rows_all_nan": 10.1849,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 280,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 5,
+        "BloodPulseWave": 6,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 9,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 9739,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4560,
+          "pct_missing": 39.0277,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.4615
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1190,
+          "pct_missing": 10.1849,
+          "min": 0.7843,
+          "max": 49.0196,
+          "mean": 1.6816
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1291,
+          "pct_missing": 11.0493,
+          "min": 901.7,
+          "max": 1007.5,
+          "mean": 971.5519
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1250,
+          "pct_missing": 10.6984,
+          "min": 0.0,
+          "max": 1.83,
+          "mean": 0.5163
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1286,
+          "pct_missing": 11.0065,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.1529
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1190,
+          "pct_missing": 10.1849,
+          "min": 44.3665,
+          "max": 8685.5281,
+          "mean": 1591.7611
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 6493,
+          "pct_missing": 55.5717,
+          "min": 0.403,
+          "max": 4.9987,
+          "mean": 2.5387
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1250,
+          "pct_missing": 10.6984,
+          "min": 0.0,
+          "max": 150.5837,
+          "mean": 78.6862
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2877,
+          "pct_missing": 24.6234,
+          "min": 6.4,
+          "max": 70.6667,
+          "mean": 28.5783
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1372,
+          "pct_missing": 11.7426,
+          "min": 2.9507,
+          "max": 40.0,
+          "mean": 18.5193
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1190,
+          "pct_missing": 10.1849,
+          "min": 0.0,
+          "max": 116.0,
+          "mean": 3.0367
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1190,
+          "pct_missing": 10.1849,
+          "min": 27.72,
+          "max": 40.06,
+          "mean": 33.8991
+        }
+      ]
+    },
+    {
+      "file": "subjectID_14.csv",
+      "subject_id": 14,
+      "size_bytes": 1129564,
+      "n_rows": 11583,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 903,
+      "n_rows_with_data": 10680,
+      "pct_rows_all_nan": 7.7959,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 99,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 8,
+        "BloodPulseWave": 8,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 10138,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4478,
+          "pct_missing": 38.6601,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.7728
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 903,
+          "pct_missing": 7.7959,
+          "min": 0.7843,
+          "max": 56.0784,
+          "mean": 2.324
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 903,
+          "pct_missing": 7.7959,
+          "min": 975.1,
+          "max": 991.9,
+          "mean": 983.9969
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 947,
+          "pct_missing": 8.1758,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.3148
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 947,
+          "pct_missing": 8.1758,
+          "min": 0.0,
+          "max": 4.9,
+          "mean": 2.592
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 903,
+          "pct_missing": 7.7959,
+          "min": 22.1833,
+          "max": 12013.7573,
+          "mean": 1847.1653
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 4301,
+          "pct_missing": 37.132,
+          "min": 0.1975,
+          "max": 4.9998,
+          "mean": 2.611
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 947,
+          "pct_missing": 8.1758,
+          "min": 0.0,
+          "max": 177.5484,
+          "mean": 78.1368
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3765,
+          "pct_missing": 32.5045,
+          "min": 10.0,
+          "max": 61.0667,
+          "mean": 31.5724
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1421,
+          "pct_missing": 12.268,
+          "min": 2.8592,
+          "max": 40.0,
+          "mean": 16.9716
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 903,
+          "pct_missing": 7.7959,
+          "min": 0.0,
+          "max": 125.0,
+          "mean": 2.1655
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 903,
+          "pct_missing": 7.7959,
+          "min": 23.38,
+          "max": 42.28,
+          "mean": 34.7489
+        }
+      ]
+    },
+    {
+      "file": "subjectID_15.csv",
+      "subject_id": 15,
+      "size_bytes": 1224439,
+      "n_rows": 15801,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 3822,
+      "n_rows_with_data": 11979,
+      "pct_rows_all_nan": 24.1883,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 12,
+      "n_data_days": 12,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 322,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 8,
+        "BloodPulseWave": 6,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 2,
+        "HRV": 4,
+        "RESP": 0,
+        "Steps": 11295,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 7248,
+          "pct_missing": 45.8705,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.0444
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 3822,
+          "pct_missing": 24.1883,
+          "min": 0.7843,
+          "max": 75.6863,
+          "mean": 1.8321
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 3964,
+          "pct_missing": 25.087,
+          "min": 901.2,
+          "max": 1023.25,
+          "mean": 968.3991
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 6359,
+          "pct_missing": 40.2443,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.5546
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 6359,
+          "pct_missing": 40.2443,
+          "min": 0.0,
+          "max": 4.54,
+          "mean": 2.2596
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 3822,
+          "pct_missing": 24.1883,
+          "min": 22.1833,
+          "max": 11451.2684,
+          "mean": 1418.732
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 11785,
+          "pct_missing": 74.5839,
+          "min": 0.2913,
+          "max": 5.0,
+          "mean": 3.9303
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 6359,
+          "pct_missing": 40.2443,
+          "min": 0.0,
+          "max": 186.6306,
+          "mean": 62.1948
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 8339,
+          "pct_missing": 52.7751,
+          "min": 0.0,
+          "max": 90.2833,
+          "mean": 37.7819
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 5388,
+          "pct_missing": 34.0991,
+          "min": 3.1631,
+          "max": 40.0,
+          "mean": 17.056
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 3822,
+          "pct_missing": 24.1883,
+          "min": 0.0,
+          "max": 179.0,
+          "mean": 3.2516
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 3822,
+          "pct_missing": 24.1883,
+          "min": 20.325,
+          "max": 40.41,
+          "mean": 32.8132
+        }
+      ]
+    },
+    {
+      "file": "subjectID_16.csv",
+      "subject_id": 16,
+      "size_bytes": 1017909,
+      "n_rows": 11579,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1935,
+      "n_rows_with_data": 9644,
+      "pct_rows_all_nan": 16.7113,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 314,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 2,
+        "BloodPulseWave": 2,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 8630,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5269,
+          "pct_missing": 45.5048,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.2881
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1935,
+          "pct_missing": 16.7113,
+          "min": 0.7843,
+          "max": 72.9412,
+          "mean": 2.1091
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1935,
+          "pct_missing": 16.7113,
+          "min": 954.0,
+          "max": 1000.1,
+          "mean": 972.7544
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 2219,
+          "pct_missing": 19.164,
+          "min": 0.0,
+          "max": 1.2,
+          "mean": 0.4073
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 2247,
+          "pct_missing": 19.4058,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.1178
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1935,
+          "pct_missing": 16.7113,
+          "min": 88.7331,
+          "max": 10797.2667,
+          "mean": 1672.1887
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 8423,
+          "pct_missing": 72.7438,
+          "min": 0.3534,
+          "max": 4.9987,
+          "mean": 3.6077
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 2219,
+          "pct_missing": 19.164,
+          "min": 49.9852,
+          "max": 181.9827,
+          "mean": 81.8302
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3767,
+          "pct_missing": 32.533,
+          "min": 10.0,
+          "max": 75.4333,
+          "mean": 36.0066
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 2591,
+          "pct_missing": 22.3767,
+          "min": 3.0,
+          "max": 40.0,
+          "mean": 18.9092
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1935,
+          "pct_missing": 16.7113,
+          "min": 0.0,
+          "max": 166.0,
+          "mean": 7.4149
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1935,
+          "pct_missing": 16.7113,
+          "min": 21.47,
+          "max": 41.5,
+          "mean": 33.8001
+        }
+      ]
+    },
+    {
+      "file": "subjectID_17.csv",
+      "subject_id": 17,
+      "size_bytes": 1232733,
+      "n_rows": 12994,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1405,
+      "n_rows_with_data": 11589,
+      "pct_rows_all_nan": 10.8127,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 10,
+      "n_data_days": 10,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 6,
+        "BloodPulseWave": 6,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 10796,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4587,
+          "pct_missing": 35.3009,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 1.332
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1405,
+          "pct_missing": 10.8127,
+          "min": 0.7843,
+          "max": 74.902,
+          "mean": 2.2173
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1405,
+          "pct_missing": 10.8127,
+          "min": 934.3,
+          "max": 989.9,
+          "mean": 981.2514
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1551,
+          "pct_missing": 11.9363,
+          "min": 0.0,
+          "max": 1.675,
+          "mean": 0.3188
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1551,
+          "pct_missing": 11.9363,
+          "min": 0.0,
+          "max": 4.98,
+          "mean": 2.6215
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1405,
+          "pct_missing": 10.8127,
+          "min": 22.1833,
+          "max": 11767.8318,
+          "mean": 1536.8932
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 6488,
+          "pct_missing": 49.9307,
+          "min": 0.1645,
+          "max": 4.999,
+          "mean": 2.7797
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1551,
+          "pct_missing": 11.9363,
+          "min": 55.3833,
+          "max": 176.0,
+          "mean": 74.7056
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3082,
+          "pct_missing": 23.7186,
+          "min": 6.5157,
+          "max": 73.9608,
+          "mean": 25.3462
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1957,
+          "pct_missing": 15.0608,
+          "min": 3.1449,
+          "max": 40.0,
+          "mean": 17.5439
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1405,
+          "pct_missing": 10.8127,
+          "min": 0.0,
+          "max": 165.0,
+          "mean": 3.9867
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1405,
+          "pct_missing": 10.8127,
+          "min": 21.09,
+          "max": 39.0,
+          "mean": 34.8894
+        }
+      ]
+    },
+    {
+      "file": "subjectID_18.csv",
+      "subject_id": 18,
+      "size_bytes": 1048777,
+      "n_rows": 11928,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 674,
+      "n_rows_with_data": 11254,
+      "pct_rows_all_nan": 5.6506,
+      "median_channels_populated": 10.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 142,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 3,
+        "BloodPulseWave": 3,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 1,
+        "RESP": 0,
+        "Steps": 10485,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5377,
+          "pct_missing": 45.0788,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 0.9989
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 674,
+          "pct_missing": 5.6506,
+          "min": 0.7843,
+          "max": 58.8235,
+          "mean": 1.7772
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 674,
+          "pct_missing": 5.6506,
+          "min": 955.4,
+          "max": 991.15,
+          "mean": 973.7863
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 834,
+          "pct_missing": 6.992,
+          "min": 0.0,
+          "max": 1.14,
+          "mean": 0.1363
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 834,
+          "pct_missing": 6.992,
+          "min": 0.0,
+          "max": 4.81,
+          "mean": 2.2693
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 674,
+          "pct_missing": 5.6506,
+          "min": 22.1833,
+          "max": 8304.0428,
+          "mean": 1423.8159
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 11055,
+          "pct_missing": 92.6811,
+          "min": 0.1071,
+          "max": 4.9967,
+          "mean": 1.5335
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 834,
+          "pct_missing": 6.992,
+          "min": 0.0,
+          "max": 148.0847,
+          "mean": 73.047
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 11019,
+          "pct_missing": 92.3793,
+          "min": 0.0,
+          "max": 140.0,
+          "mean": 81.8317
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 973,
+          "pct_missing": 8.1573,
+          "min": 3.4923,
+          "max": 39.1458,
+          "mean": 14.4178
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 674,
+          "pct_missing": 5.6506,
+          "min": 0.0,
+          "max": 125.0,
+          "mean": 2.4007
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 674,
+          "pct_missing": 5.6506,
+          "min": 25.905,
+          "max": 40.91,
+          "mean": 35.5389
+        }
+      ]
+    },
+    {
+      "file": "subjectID_19.csv",
+      "subject_id": 19,
+      "size_bytes": 1042278,
+      "n_rows": 11254,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1477,
+      "n_rows_with_data": 9777,
+      "pct_rows_all_nan": 13.1242,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 676,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 7,
+        "BloodPulseWave": 8,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 2,
+        "RESP": 0,
+        "Steps": 8802,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5614,
+          "pct_missing": 49.8845,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 0.9211
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1477,
+          "pct_missing": 13.1242,
+          "min": 0.7843,
+          "max": 69.4118,
+          "mean": 1.9865
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1602,
+          "pct_missing": 14.2349,
+          "min": 900.9,
+          "max": 1030.15,
+          "mean": 1000.1288
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1599,
+          "pct_missing": 14.2083,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.3488
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1599,
+          "pct_missing": 14.2083,
+          "min": 0.0,
+          "max": 4.8,
+          "mean": 2.3291
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1477,
+          "pct_missing": 13.1242,
+          "min": 22.1833,
+          "max": 9597.6316,
+          "mean": 1414.8133
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 6474,
+          "pct_missing": 57.5262,
+          "min": 0.1206,
+          "max": 4.9997,
+          "mean": 2.8905
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1599,
+          "pct_missing": 14.2083,
+          "min": 44.9655,
+          "max": 166.1864,
+          "mean": 68.5813
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 3518,
+          "pct_missing": 31.26,
+          "min": 0.0,
+          "max": 91.2667,
+          "mean": 39.1503
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1797,
+          "pct_missing": 15.9677,
+          "min": 3.0,
+          "max": 39.7479,
+          "mean": 15.2546
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1477,
+          "pct_missing": 13.1242,
+          "min": 0.0,
+          "max": 132.0,
+          "mean": 5.1529
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1477,
+          "pct_missing": 13.1242,
+          "min": 25.81,
+          "max": 41.39,
+          "mean": 34.6153
+        }
+      ]
+    },
+    {
+      "file": "subjectID_20.csv",
+      "subject_id": 20,
+      "size_bytes": 1016537,
+      "n_rows": 10887,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 1504,
+      "n_rows_with_data": 9383,
+      "pct_rows_all_nan": 13.8146,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 9,
+      "n_data_days": 9,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 115,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 9,
+        "BloodPulseWave": 9,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 6,
+        "HRV": 1,
+        "RESP": 1,
+        "Steps": 8358,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 5131,
+          "pct_missing": 47.1296,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.3944
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 1504,
+          "pct_missing": 13.8146,
+          "min": 0.7843,
+          "max": 78.4314,
+          "mean": 2.4206
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 1504,
+          "pct_missing": 13.8146,
+          "min": 975.9,
+          "max": 994.8,
+          "mean": 986.1541
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 1697,
+          "pct_missing": 15.5874,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.355
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 1697,
+          "pct_missing": 15.5874,
+          "min": 0.0,
+          "max": 4.76,
+          "mean": 2.3504
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 1504,
+          "pct_missing": 13.8146,
+          "min": 22.1833,
+          "max": 11605.9849,
+          "mean": 1591.9697
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 2622,
+          "pct_missing": 24.0838,
+          "min": 0.1287,
+          "max": 4.9953,
+          "mean": 1.3449
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 1697,
+          "pct_missing": 15.5874,
+          "min": 0.0,
+          "max": 173.9602,
+          "mean": 68.7998
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 5474,
+          "pct_missing": 50.2802,
+          "min": 0.0,
+          "max": 79.6667,
+          "mean": 35.2562
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 2140,
+          "pct_missing": 19.6565,
+          "min": 0.0,
+          "max": 40.0,
+          "mean": 14.9227
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 1504,
+          "pct_missing": 13.8146,
+          "min": 0.0,
+          "max": 157.0,
+          "mean": 6.2917
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 1504,
+          "pct_missing": 13.8146,
+          "min": 25.84,
+          "max": 43.88,
+          "mean": 35.072
+        }
+      ]
+    },
+    {
+      "file": "subjectID_21.csv",
+      "subject_id": 21,
+      "size_bytes": 966155,
+      "n_rows": 10049,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 740,
+      "n_rows_with_data": 9309,
+      "pct_rows_all_nan": 7.3639,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 8,
+      "n_data_days": 8,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 228,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 4,
+        "BloodPulseWave": 4,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 0,
+        "Steps": 8567,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 4034,
+          "pct_missing": 40.1433,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.3036
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 740,
+          "pct_missing": 7.3639,
+          "min": 0.7843,
+          "max": 69.4118,
+          "mean": 2.2566
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 740,
+          "pct_missing": 7.3639,
+          "min": 969.6,
+          "max": 992.8,
+          "mean": 981.7791
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 828,
+          "pct_missing": 8.2396,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.4284
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 829,
+          "pct_missing": 8.2496,
+          "min": 0.0,
+          "max": 4.83,
+          "mean": 2.7518
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 740,
+          "pct_missing": 7.3639,
+          "min": 22.1833,
+          "max": 9425.3027,
+          "mean": 1476.9831
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 4459,
+          "pct_missing": 44.3726,
+          "min": 0.1824,
+          "max": 4.9939,
+          "mean": 1.2615
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 828,
+          "pct_missing": 8.2396,
+          "min": 0.0,
+          "max": 162.1535,
+          "mean": 72.7479
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 2510,
+          "pct_missing": 24.9776,
+          "min": 11.9833,
+          "max": 71.8333,
+          "mean": 31.3485
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 1176,
+          "pct_missing": 11.7027,
+          "min": 2.0,
+          "max": 38.3333,
+          "mean": 17.2091
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 740,
+          "pct_missing": 7.3639,
+          "min": 0.0,
+          "max": 112.0,
+          "mean": 3.1316
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 740,
+          "pct_missing": 7.3639,
+          "min": 25.06,
+          "max": 40.41,
+          "mean": 34.6871
+        }
+      ]
+    },
+    {
+      "file": "subjectID_22.csv",
+      "subject_id": 22,
+      "size_bytes": 1199538,
+      "n_rows": 17010,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 5193,
+      "n_rows_with_data": 11817,
+      "pct_rows_all_nan": 30.5291,
+      "median_channels_populated": 10.0,
+      "n_recorded_days": 13,
+      "n_data_days": 12,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 117,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 14,
+        "BloodPulseWave": 16,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 9,
+        "HRV": 1,
+        "RESP": 0,
+        "Steps": 10712,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 8805,
+          "pct_missing": 51.7637,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 1.1172
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 5193,
+          "pct_missing": 30.5291,
+          "min": 0.7843,
+          "max": 70.9804,
+          "mean": 2.0691
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 5644,
+          "pct_missing": 33.1805,
+          "min": 901.2,
+          "max": 1044.25,
+          "mean": 1002.1022
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 8852,
+          "pct_missing": 52.04,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.3601
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 8852,
+          "pct_missing": 52.04,
+          "min": 0.0,
+          "max": 4.72,
+          "mean": 2.0102
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 5193,
+          "pct_missing": 30.5291,
+          "min": 22.1833,
+          "max": 11278.6685,
+          "mean": 1486.1351
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 12802,
+          "pct_missing": 75.2616,
+          "min": 0.1115,
+          "max": 4.998,
+          "mean": 1.8282
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 8852,
+          "pct_missing": 52.04,
+          "min": 0.0,
+          "max": 180.7971,
+          "mean": 66.0859
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 12106,
+          "pct_missing": 71.1699,
+          "min": 0.0,
+          "max": 102.6167,
+          "mean": 48.9225
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 7947,
+          "pct_missing": 46.7196,
+          "min": 2.0,
+          "max": 39.8311,
+          "mean": 18.0511
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 5193,
+          "pct_missing": 30.5291,
+          "min": 0.0,
+          "max": 169.0,
+          "mean": 4.5891
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 5193,
+          "pct_missing": 30.5291,
+          "min": 20.25,
+          "max": 42.015,
+          "mean": 31.6084
+        }
+      ]
+    },
+    {
+      "file": "subjectID_23.csv",
+      "subject_id": 23,
+      "size_bytes": 9865304,
+      "n_rows": 104218,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 13985,
+      "n_rows_with_data": 90233,
+      "pct_rows_all_nan": 13.419,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 73,
+      "n_data_days": 73,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 858,
+        "BloodPulseWave": 1462,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 57,
+        "Steps": 82877,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 15701,
+          "pct_missing": 15.0655,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 4.118
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 13985,
+          "pct_missing": 13.419,
+          "min": 0.7843,
+          "max": 81.5686,
+          "mean": 1.6754
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 14483,
+          "pct_missing": 13.8968,
+          "min": 900.1,
+          "max": 1028.1,
+          "mean": 985.2064
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 14180,
+          "pct_missing": 13.6061,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.6496
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 14187,
+          "pct_missing": 13.6128,
+          "min": 0.0,
+          "max": 4.98,
+          "mean": 2.4785
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 13985,
+          "pct_missing": 13.419,
+          "min": 20.0,
+          "max": 19741.4899,
+          "mean": 1746.288
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 18676,
+          "pct_missing": 17.9201,
+          "min": 0.1193,
+          "max": 4.9997,
+          "mean": 1.7584
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 14180,
+          "pct_missing": 13.6061,
+          "min": 0.0,
+          "max": 181.0,
+          "mean": 71.4577
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 16017,
+          "pct_missing": 15.3687,
+          "min": 2.2667,
+          "max": 138.3333,
+          "mean": 46.9737
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 15301,
+          "pct_missing": 14.6817,
+          "min": 0.0,
+          "max": 30.0,
+          "mean": 17.2974
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 13985,
+          "pct_missing": 13.419,
+          "min": 0.0,
+          "max": 170.0,
+          "mean": 4.1694
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 13985,
+          "pct_missing": 13.419,
+          "min": 18.035,
+          "max": 42.78,
+          "mean": 34.2896
+        }
+      ]
+    },
+    {
+      "file": "subjectID_24.csv",
+      "subject_id": 24,
+      "size_bytes": 20732912,
+      "n_rows": 310615,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 155224,
+      "n_rows_with_data": 155391,
+      "pct_rows_all_nan": 49.9731,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 217,
+      "n_data_days": 139,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 7412,
+        "BloodPulseWave": 8294,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 8,
+        "HRV": 51,
+        "RESP": 290,
+        "Steps": 132822,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 161239,
+          "pct_missing": 51.9096,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 4.4968
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 155224,
+          "pct_missing": 49.9731,
+          "min": 0.7843,
+          "max": 89.0196,
+          "mean": 2.4434
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 158134,
+          "pct_missing": 50.91,
+          "min": 900.0,
+          "max": 1039.75,
+          "mean": 982.6827
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 156157,
+          "pct_missing": 50.2735,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.6814
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 156163,
+          "pct_missing": 50.2754,
+          "min": 0.0,
+          "max": 4.99,
+          "mean": 1.9778
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 155239,
+          "pct_missing": 49.9779,
+          "min": 16.0,
+          "max": 19442.453,
+          "mean": 2958.9291
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 167094,
+          "pct_missing": 53.7946,
+          "min": 0.1047,
+          "max": 5.0,
+          "mean": 1.8337
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 156159,
+          "pct_missing": 50.2741,
+          "min": 0.0,
+          "max": 185.7765,
+          "mean": 67.6894
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 173687,
+          "pct_missing": 55.9171,
+          "min": 0.0,
+          "max": 137.1,
+          "mean": 50.3427
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 162567,
+          "pct_missing": 52.3371,
+          "min": 0.0,
+          "max": 40.0,
+          "mean": 14.5298
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 156191,
+          "pct_missing": 50.2844,
+          "min": 0.0,
+          "max": 177.0,
+          "mean": 8.1462
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 155239,
+          "pct_missing": 49.9779,
+          "min": 13.41,
+          "max": 44.84,
+          "mean": 33.0842
+        }
+      ]
+    },
+    {
+      "file": "subjectID_25.csv",
+      "subject_id": 25,
+      "size_bytes": 3804252,
+      "n_rows": 49738,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 18986,
+      "n_rows_with_data": 30752,
+      "pct_rows_all_nan": 38.172,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 36,
+      "n_data_days": 31,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 782,
+        "BloodPulseWave": 917,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 3,
+        "HRV": 0,
+        "RESP": 65,
+        "Steps": 26726,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 19869,
+          "pct_missing": 39.9473,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 4.3446
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 18986,
+          "pct_missing": 38.172,
+          "min": 0.7843,
+          "max": 87.451,
+          "mean": 2.3208
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 19081,
+          "pct_missing": 38.363,
+          "min": 900.0,
+          "max": 1010.6,
+          "mean": 978.2272
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 19244,
+          "pct_missing": 38.6907,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.5064
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 19244,
+          "pct_missing": 38.6907,
+          "min": 0.0,
+          "max": 4.74,
+          "mean": 2.2681
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 18990,
+          "pct_missing": 38.1801,
+          "min": 40.0,
+          "max": 22682.8383,
+          "mean": 2447.1615
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 21535,
+          "pct_missing": 43.2969,
+          "min": 0.1377,
+          "max": 4.9993,
+          "mean": 2.7539
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 19244,
+          "pct_missing": 38.6907,
+          "min": 0.0,
+          "max": 175.7536,
+          "mean": 73.9842
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 20291,
+          "pct_missing": 40.7958,
+          "min": 3.5833,
+          "max": 95.3548,
+          "mean": 33.2897
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 20059,
+          "pct_missing": 40.3293,
+          "min": 0.0,
+          "max": 30.0,
+          "mean": 16.1572
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 18986,
+          "pct_missing": 38.172,
+          "min": 0.0,
+          "max": 126.0,
+          "mean": 5.4893
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 18986,
+          "pct_missing": 38.172,
+          "min": 19.14,
+          "max": 43.16,
+          "mean": 33.6198
+        }
+      ]
+    },
+    {
+      "file": "subjectID_26.csv",
+      "subject_id": 26,
+      "size_bytes": 14756987,
+      "n_rows": 298688,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 217113,
+      "n_rows_with_data": 81575,
+      "pct_rows_all_nan": 72.6889,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 209,
+      "n_data_days": 67,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 1227,
+        "BloodPulseWave": 2441,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 0,
+        "HRV": 1,
+        "RESP": 34,
+        "Steps": 73721,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 219190,
+          "pct_missing": 73.3843,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 3.9921
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 217113,
+          "pct_missing": 72.6889,
+          "min": 0.7843,
+          "max": 73.3333,
+          "mean": 1.7882
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 217147,
+          "pct_missing": 72.7003,
+          "min": 901.9,
+          "max": 1008.5,
+          "mean": 985.1647
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 217445,
+          "pct_missing": 72.8,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.5299
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 217445,
+          "pct_missing": 72.8,
+          "min": 0.0,
+          "max": 4.92,
+          "mean": 2.0209
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 217113,
+          "pct_missing": 72.6889,
+          "min": 40.088,
+          "max": 15609.6575,
+          "mean": 1769.0708
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 227578,
+          "pct_missing": 76.1925,
+          "min": 0.1314,
+          "max": 5.0,
+          "mean": 1.9985
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 217445,
+          "pct_missing": 72.8,
+          "min": 36.0,
+          "max": 179.0,
+          "mean": 64.9571
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 221701,
+          "pct_missing": 74.2249,
+          "min": 0.0,
+          "max": 137.5,
+          "mean": 55.9626
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 218628,
+          "pct_missing": 73.1961,
+          "min": 0.0,
+          "max": 39.0,
+          "mean": 15.7104
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 217113,
+          "pct_missing": 72.6889,
+          "min": 0.0,
+          "max": 175.0,
+          "mean": 4.276
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 217113,
+          "pct_missing": 72.6889,
+          "min": 24.86,
+          "max": 51.645,
+          "mean": 35.5107
+        }
+      ]
+    },
+    {
+      "file": "subjectID_27.csv",
+      "subject_id": 27,
+      "size_bytes": 11844530,
+      "n_rows": 313583,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 271185,
+      "n_rows_with_data": 42398,
+      "pct_rows_all_nan": 86.4795,
+      "median_channels_populated": 11.0,
+      "n_recorded_days": 219,
+      "n_data_days": 39,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 1151,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 34,
+        "BloodPulseWave": 37,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 1,
+        "HRV": 0,
+        "RESP": 1,
+        "Steps": 39143,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 281938,
+          "pct_missing": 89.9086,
+          "min": 0.0,
+          "max": 12.0,
+          "mean": 3.4631
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 271185,
+          "pct_missing": 86.4795,
+          "min": 0.7843,
+          "max": 38.8235,
+          "mean": 1.8303
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 271304,
+          "pct_missing": 86.5174,
+          "min": 901.3,
+          "max": 1010.8,
+          "mean": 973.2846
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 271378,
+          "pct_missing": 86.541,
+          "min": 0.0,
+          "max": 2.18,
+          "mean": 0.3725
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 271401,
+          "pct_missing": 86.5484,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.0718
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 271185,
+          "pct_missing": 86.4795,
+          "min": 22.1833,
+          "max": 11405.4118,
+          "mean": 1526.6636
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 304998,
+          "pct_missing": 97.2623,
+          "min": 0.3317,
+          "max": 4.999,
+          "mean": 2.9028
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 271378,
+          "pct_missing": 86.541,
+          "min": 0.0,
+          "max": 154.8435,
+          "mean": 72.878
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 276477,
+          "pct_missing": 88.1671,
+          "min": 11.0,
+          "max": 134.7,
+          "mean": 46.6133
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 271908,
+          "pct_missing": 86.7101,
+          "min": 0.0,
+          "max": 39.0,
+          "mean": 16.7852
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 271185,
+          "pct_missing": 86.4795,
+          "min": 0.0,
+          "max": 138.0,
+          "mean": 4.0086
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 271185,
+          "pct_missing": 86.4795,
+          "min": 25.47,
+          "max": 46.28,
+          "mean": 34.9378
+        }
+      ]
+    },
+    {
+      "file": "subjectID_28.csv",
+      "subject_id": 28,
+      "size_bytes": 1756884,
+      "n_rows": 29794,
+      "columns": [
+        "Timestamp",
+        "ActivityClass",
+        "ActivityCounts",
+        "Barometer",
+        "BloodPerfusion",
+        "BloodPulseWave",
+        "EnergyExpenditure",
+        "GalvanicSkinResponse",
+        "HR",
+        "HRV",
+        "RESP",
+        "Steps",
+        "SkinTemperature"
+      ],
+      "n_rows_all_nan": 17797,
+      "n_rows_with_data": 11997,
+      "pct_rows_all_nan": 59.7335,
+      "median_channels_populated": 12.0,
+      "n_recorded_days": 22,
+      "n_data_days": 18,
+      "n_missing_timestamps": 0,
+      "n_duplicate_timestamps": 0,
+      "sampling": {
+        "median_min": 1.0,
+        "mode_min": 1.0,
+        "p05_min": 1.0,
+        "p95_min": 1.0
+      },
+      "zero_counts": {
+        "ActivityClass": 0,
+        "ActivityCounts": 0,
+        "Barometer": 0,
+        "BloodPerfusion": 12,
+        "BloodPulseWave": 12,
+        "EnergyExpenditure": 0,
+        "GalvanicSkinResponse": 0,
+        "HR": 3,
+        "HRV": 0,
+        "RESP": 1,
+        "Steps": 10454,
+        "SkinTemperature": 0
+      },
+      "column_stats": [
+        {
+          "name": "Timestamp",
+          "dtype": "datetime64[us]",
+          "n_missing": 0,
+          "pct_missing": 0.0
+        },
+        {
+          "name": "ActivityClass",
+          "dtype": "float64",
+          "n_missing": 18380,
+          "pct_missing": 61.6903,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 4.7301
+        },
+        {
+          "name": "ActivityCounts",
+          "dtype": "float64",
+          "n_missing": 17797,
+          "pct_missing": 59.7335,
+          "min": 0.7843,
+          "max": 69.0196,
+          "mean": 2.8657
+        },
+        {
+          "name": "Barometer",
+          "dtype": "float64",
+          "n_missing": 17797,
+          "pct_missing": 59.7335,
+          "min": 944.6,
+          "max": 996.8,
+          "mean": 986.315
+        },
+        {
+          "name": "BloodPerfusion",
+          "dtype": "float64",
+          "n_missing": 18294,
+          "pct_missing": 61.4016,
+          "min": 0.0,
+          "max": 2.55,
+          "mean": 0.479
+        },
+        {
+          "name": "BloodPulseWave",
+          "dtype": "float64",
+          "n_missing": 18294,
+          "pct_missing": 61.4016,
+          "min": 0.0,
+          "max": 4.76,
+          "mean": 2.6586
+        },
+        {
+          "name": "EnergyExpenditure",
+          "dtype": "float64",
+          "n_missing": 17797,
+          "pct_missing": 59.7335,
+          "min": 22.1833,
+          "max": 11133.5139,
+          "mean": 1844.7208
+        },
+        {
+          "name": "GalvanicSkinResponse",
+          "dtype": "float64",
+          "n_missing": 20005,
+          "pct_missing": 67.1444,
+          "min": 0.1088,
+          "max": 5.0,
+          "mean": 1.259
+        },
+        {
+          "name": "HR",
+          "dtype": "float64",
+          "n_missing": 18294,
+          "pct_missing": 61.4016,
+          "min": 0.0,
+          "max": 180.9961,
+          "mean": 80.6237
+        },
+        {
+          "name": "HRV",
+          "dtype": "float64",
+          "n_missing": 20640,
+          "pct_missing": 69.2757,
+          "min": 8.6511,
+          "max": 130.4167,
+          "mean": 43.0923
+        },
+        {
+          "name": "RESP",
+          "dtype": "float64",
+          "n_missing": 18883,
+          "pct_missing": 63.3785,
+          "min": 0.0,
+          "max": 40.0,
+          "mean": 18.5776
+        },
+        {
+          "name": "Steps",
+          "dtype": "float64",
+          "n_missing": 17797,
+          "pct_missing": 59.7335,
+          "min": 0.0,
+          "max": 121.0,
+          "mean": 5.9471
+        },
+        {
+          "name": "SkinTemperature",
+          "dtype": "float64",
+          "n_missing": 17797,
+          "pct_missing": 59.7335,
+          "min": 27.895,
+          "max": 45.56,
+          "mean": 34.9835
+        }
+      ]
+    }
+  ],
+  "pro": {
+    "columns": [
+      "SubjectID",
+      "DateTime",
+      "Timezone",
+      "PROquestion",
+      "PROanswer_value",
+      "PROanswer_choice"
+    ],
+    "n_rows": 2271,
+    "n_subjects": 28,
+    "n_unparsed_datetimes": 0,
+    "datetime_min": "2017-12-13T21:00:00",
+    "datetime_max": "2019-07-11T16:17:00",
+    "n_unique_days_union": 274,
+    "total_subject_days": 477,
+    "days_per_subject": {
+      "1": 7,
+      "2": 7,
+      "3": 8,
+      "4": 7,
+      "5": 5,
+      "6": 5,
+      "7": 2,
+      "8": 9,
+      "9": 7,
+      "10": 6,
+      "11": 7,
+      "12": 8,
+      "13": 8,
+      "14": 7,
+      "15": 9,
+      "16": 7,
+      "17": 8,
+      "18": 8,
+      "19": 7,
+      "20": 4,
+      "21": 8,
+      "22": 8,
+      "23": 71,
+      "24": 124,
+      "25": 23,
+      "26": 48,
+      "27": 54,
+      "28": 5
+    },
+    "questions": [
+      {
+        "question": "Describe fatigue on a scale of 1 to 10, where 1 means you don\u2019t feel tired at all and 10 means the worst tiredness you can imagine",
+        "n_answers": 526,
+        "numeric_stats": {
+          "n_numeric": 525,
+          "min": 1.0,
+          "max": 10.0,
+          "mean": 3.76,
+          "distribution": {
+            "1.0": 80,
+            "2.0": 90,
+            "3.0": 95,
+            "4.0": 78,
+            "5.0": 71,
+            "6.0": 53,
+            "7.0": 31,
+            "8.0": 18,
+            "9.0": 7,
+            "10.0": 2
+          }
+        },
+        "choice_counts": {}
+      },
+      {
+        "question": "Are you feeling better, worse or the same as yesterday?",
+        "n_answers": 526,
+        "numeric_stats": null,
+        "choice_counts": {
+          "Same": 196,
+          "Better": 189,
+          "Worse": 139
+        }
+      },
+      {
+        "question": "Physically, today how often did you feel exhausted?",
+        "n_answers": 526,
+        "numeric_stats": null,
+        "choice_counts": {
+          "Sometimes": 269,
+          "Never": 136,
+          "Regularly": 85,
+          "Often": 26,
+          "Always": 7
+        }
+      },
+      {
+        "question": "Mentally, today how often did you feel exhausted?",
+        "n_answers": 526,
+        "numeric_stats": null,
+        "choice_counts": {
+          "Sometimes": 219,
+          "Never": 187,
+          "Regularly": 74,
+          "Often": 37,
+          "Always": 6
+        }
+      },
+      {
+        "question": "Did you do sport today?",
+        "n_answers": 167,
+        "numeric_stats": null,
+        "choice_counts": {
+          "No": 85,
+          "Yes": 78
+        }
+      }
+    ],
+    "repeated_assessments": {
+      "answers": 526,
+      "unique_subject_days": 477,
+      "days_with_multiple": 45,
+      "days_with_conflicting_values": 28,
+      "max_answers_in_a_day": 5,
+      "answer_count_distribution": {
+        "1": 432,
+        "2": 43,
+        "3": 1,
+        "5": 1
+      }
+    },
+    "response_hour": {
+      "min": 0,
+      "median": 20.0,
+      "max": 23
+    }
+  },
+  "alignment": [
+    {
+      "subject_id": 1,
+      "recorded_days": 8,
+      "data_days": 8,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 2,
+      "recorded_days": 1,
+      "data_days": 1,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 1,
+      "fatigue_overlap_data": 1,
+      "fatigue_overlap_strict": 0,
+      "pro_days_without_sensor": 6
+    },
+    {
+      "subject_id": 3,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 4,
+      "recorded_days": 10,
+      "data_days": 10,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 5,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 5,
+      "fatigue_days": 5,
+      "fatigue_overlap_recorded": 5,
+      "fatigue_overlap_data": 5,
+      "fatigue_overlap_strict": 5,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 6,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 5,
+      "fatigue_days": 5,
+      "fatigue_overlap_recorded": 5,
+      "fatigue_overlap_data": 5,
+      "fatigue_overlap_strict": 2,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 7,
+      "recorded_days": 7,
+      "data_days": 7,
+      "pro_days": 2,
+      "fatigue_days": 2,
+      "fatigue_overlap_recorded": 2,
+      "fatigue_overlap_data": 2,
+      "fatigue_overlap_strict": 2,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 8,
+      "recorded_days": 13,
+      "data_days": 13,
+      "pro_days": 9,
+      "fatigue_days": 9,
+      "fatigue_overlap_recorded": 9,
+      "fatigue_overlap_data": 9,
+      "fatigue_overlap_strict": 9,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 9,
+      "recorded_days": 8,
+      "data_days": 8,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 10,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 6,
+      "fatigue_days": 6,
+      "fatigue_overlap_recorded": 6,
+      "fatigue_overlap_data": 6,
+      "fatigue_overlap_strict": 6,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 11,
+      "recorded_days": 8,
+      "data_days": 8,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 12,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 13,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 14,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 15,
+      "recorded_days": 12,
+      "data_days": 12,
+      "pro_days": 9,
+      "fatigue_days": 9,
+      "fatigue_overlap_recorded": 9,
+      "fatigue_overlap_data": 9,
+      "fatigue_overlap_strict": 9,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 16,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 17,
+      "recorded_days": 10,
+      "data_days": 10,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 18,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 19,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 7,
+      "fatigue_days": 7,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 20,
+      "recorded_days": 9,
+      "data_days": 9,
+      "pro_days": 4,
+      "fatigue_days": 4,
+      "fatigue_overlap_recorded": 4,
+      "fatigue_overlap_data": 4,
+      "fatigue_overlap_strict": 4,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 21,
+      "recorded_days": 8,
+      "data_days": 8,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 8,
+      "fatigue_overlap_data": 8,
+      "fatigue_overlap_strict": 8,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 22,
+      "recorded_days": 13,
+      "data_days": 12,
+      "pro_days": 8,
+      "fatigue_days": 8,
+      "fatigue_overlap_recorded": 7,
+      "fatigue_overlap_data": 7,
+      "fatigue_overlap_strict": 7,
+      "pro_days_without_sensor": 1
+    },
+    {
+      "subject_id": 23,
+      "recorded_days": 73,
+      "data_days": 73,
+      "pro_days": 71,
+      "fatigue_days": 71,
+      "fatigue_overlap_recorded": 71,
+      "fatigue_overlap_data": 71,
+      "fatigue_overlap_strict": 71,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 24,
+      "recorded_days": 217,
+      "data_days": 139,
+      "pro_days": 124,
+      "fatigue_days": 124,
+      "fatigue_overlap_recorded": 106,
+      "fatigue_overlap_data": 98,
+      "fatigue_overlap_strict": 97,
+      "pro_days_without_sensor": 18
+    },
+    {
+      "subject_id": 25,
+      "recorded_days": 36,
+      "data_days": 31,
+      "pro_days": 23,
+      "fatigue_days": 23,
+      "fatigue_overlap_recorded": 22,
+      "fatigue_overlap_data": 19,
+      "fatigue_overlap_strict": 17,
+      "pro_days_without_sensor": 1
+    },
+    {
+      "subject_id": 26,
+      "recorded_days": 209,
+      "data_days": 67,
+      "pro_days": 48,
+      "fatigue_days": 48,
+      "fatigue_overlap_recorded": 48,
+      "fatigue_overlap_data": 48,
+      "fatigue_overlap_strict": 47,
+      "pro_days_without_sensor": 0
+    },
+    {
+      "subject_id": 27,
+      "recorded_days": 219,
+      "data_days": 39,
+      "pro_days": 54,
+      "fatigue_days": 54,
+      "fatigue_overlap_recorded": 53,
+      "fatigue_overlap_data": 30,
+      "fatigue_overlap_strict": 30,
+      "pro_days_without_sensor": 1
+    },
+    {
+      "subject_id": 28,
+      "recorded_days": 22,
+      "data_days": 18,
+      "pro_days": 5,
+      "fatigue_days": 5,
+      "fatigue_overlap_recorded": 5,
+      "fatigue_overlap_data": 5,
+      "fatigue_overlap_strict": 3,
+      "pro_days_without_sensor": 0
+    }
+  ]
+}
