@@ -1,0 +1,17 @@
+# GenkiX core dependencies
+# Install: python -m pip install -r requirements.txt
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+seaborn
+plotly
+shap
+streamlit
+joblib
+
+# --- Optional extras (uncomment when the relevant phase is reached) ----------
+# pyarrow    # Phase 2: faster columnar caching of intermediate data
+# optuna     # Phase 9: alternative hyperparameter optimization backend
+# pytest     # Phase 16: test suite

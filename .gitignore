@@ -1,0 +1,35 @@
+# --- Virtual environment -----------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- Data (never commit raw or derived data) ---------------------------------
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# --- Model artifacts (large binaries) ----------------------------------------
+models/*
+!models/.gitkeep
+
+# --- Generated reports -------------------------------------------------------
+reports/figures/*
+!reports/figures/.gitkeep
+
+# --- Secrets / env -----------------------------------------------------------
+.env
+
+# --- Editor / OS -------------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
