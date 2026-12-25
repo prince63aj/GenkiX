@@ -1,0 +1,269 @@
+{
+  "summary": {
+    "n_participant_files": 28,
+    "n_subjects_with_assessments": 28,
+    "n_eligible_subjects": 27,
+    "n_eligible_assessments": 389,
+    "n_eligible_assessments_sensor_local": 399,
+    "elapsed_seconds": 37.79,
+    "traced_peak_memory_mb": 65.0,
+    "process_peak_rss_mb": 231.2
+  },
+  "before_after": {
+    "sensor_rows_raw": 1355475,
+    "sensor_rows_empty_presumed_nonwear": 734020,
+    "sensor_rows_stored": 621455,
+    "sensor_unparsed_timestamps": 0,
+    "sensor_duplicate_timestamps": 0,
+    "sensor_nonnumeric_coerced": 0,
+    "pro_rows_raw": 2271,
+    "pro_rows_classified": 2271
+  },
+  "cleaning_rules": {
+    "zero_is_invalid": [
+      "HR",
+      "HRV",
+      "RESP",
+      "BloodPerfusion",
+      "BloodPulseWave"
+    ],
+    "zero_is_valid": [
+      "Steps",
+      "ActivityClass",
+      "ActivityCounts",
+      "Barometer",
+      "EnergyExpenditure",
+      "GalvanicSkinResponse",
+      "SkinTemperature"
+    ],
+    "zeros_converted_to_nan": {
+      "HR": 51,
+      "HRV": 66,
+      "RESP": 450,
+      "BloodPerfusion": 10452,
+      "BloodPulseWave": 13296
+    },
+    "out_of_device_range_flagged": {
+      "SkinTemperature": 0,
+      "Barometer": 0,
+      "EnergyExpenditure": 0
+    },
+    "device_ranges": {
+      "SkinTemperature": {
+        "lo": 0.0,
+        "hi": 60.0,
+        "source": "Everion manual: 0-60 degC, +/-1 degC"
+      },
+      "Barometer": {
+        "lo": 860.0,
+        "hi": 1060.0,
+        "source": "Everion manual: 860-1060 mbar"
+      },
+      "EnergyExpenditure": {
+        "lo": 0.0,
+        "hi": 65535.0,
+        "source": "Everion manual: 0-65535 kCal/day"
+      }
+    },
+    "no_global_imputation": true
+  },
+  "zero_sensitivity": {
+    "zeros_masked_total": 24315,
+    "eligible_mask_zeros": 389,
+    "eligible_retain_zeros": 389,
+    "assessments_flipped_by_masking": 0,
+    "mean_pre_coverage_mask": 0.6989,
+    "mean_pre_coverage_retain": 0.6989,
+    "note": "Masking changes only per-channel feature values, never the sample set. Identical eligibility (and identical mean coverage) therefore does NOT imply identical feature distributions or model performance; feature-level and model-level sensitivity to this choice is deferred to the feature-engineering and modelling phases."
+  },
+  "schema": {
+    "canonical_channels": [
+      "ActivityClass",
+      "ActivityCounts",
+      "Barometer",
+      "BloodPerfusion",
+      "BloodPulseWave",
+      "EnergyExpenditure",
+      "GalvanicSkinResponse",
+      "HR",
+      "HRV",
+      "RESP",
+      "Steps",
+      "SkinTemperature"
+    ],
+    "columns_renamed": {
+      "SkinTemperature.Value": "SkinTemperature"
+    },
+    "columns_added_as_nan_counts": {
+      "ActivityClass": 1
+    },
+    "n_files_with_added_columns": 1
+  },
+  "pro": {
+    "n_rows": 2271,
+    "n_subjects": 28,
+    "n_unparsed_datetimes": 0,
+    "n_unclassified": 0,
+    "timezone_counts": {
+      "CET": 964,
+      "UTC": 835,
+      "CEST": 472
+    },
+    "questions": {
+      "Q1": {
+        "answers": 526,
+        "valid_numeric": 525,
+        "invalid_or_missing": 1,
+        "distribution": {
+          "1": 80,
+          "2": 90,
+          "3": 95,
+          "4": 78,
+          "5": 71,
+          "6": 53,
+          "7": 31,
+          "8": 18,
+          "9": 7,
+          "10": 2
+        }
+      },
+      "Q3": {
+        "answers": 526,
+        "valid_ordinal": 523,
+        "invalid": 3,
+        "distribution": {
+          "0": 136,
+          "1": 269,
+          "2": 85,
+          "3": 26,
+          "4": 7
+        }
+      },
+      "Q4": {
+        "answers": 526,
+        "valid_ordinal": 523,
+        "invalid": 3,
+        "distribution": {
+          "0": 187,
+          "1": 219,
+          "2": 74,
+          "3": 37,
+          "4": 6
+        }
+      },
+      "Q2": {
+        "answers": 526,
+        "valid": 524,
+        "distribution": {
+          "Same": 196,
+          "Better": 189,
+          "Worse": 139
+        }
+      },
+      "Q5": {
+        "answers": 167,
+        "valid": 163,
+        "distribution": {
+          "No": 85,
+          "Yes": 78
+        }
+      }
+    }
+  },
+  "label_policy": {
+    "primary": "last_valid_Q1_per_day",
+    "alternatives": [
+      "first",
+      "rounded_mean"
+    ],
+    "sensitivity": {
+      "n_subject_days_with_valid_q1": 476,
+      "diff_last_vs_first": 28,
+      "diff_last_vs_rounded_mean": 19,
+      "days_repeated": 45,
+      "days_conflicting": 28
+    }
+  },
+  "timezone": {
+    "pro_timezone_counts": {
+      "CET": 964,
+      "UTC": 835,
+      "CEST": 472
+    },
+    "assessments_by_tz": {
+      "CET": 221,
+      "UTC": 152,
+      "CEST": 104
+    },
+    "sensor_tz_interpretations": [
+      "utc",
+      "local"
+    ],
+    "sensor_clock_verified": false,
+    "eligible_sensor_as_utc": 389,
+    "eligible_sensor_as_local": 399,
+    "eligible_both_interpretations": 388,
+    "eligible_only_utc": 1,
+    "eligible_only_local": 11,
+    "net_difference_local_minus_utc": 10,
+    "assessments_added_if_sensor_is_local": 11,
+    "utc_is_subset_of_local": false,
+    "note": "PRO DateTime is LOCAL wall-clock; the supporting evidence is that its `Timezone` label switches CET->CEST on the 2018-03-25 EU DST boundary, which an already-normalised UTC column would not do (this is strong corroboration, not conclusive proof on its own). The cohort's PRO timezone is heterogeneous (a mix of UTC and CET/CEST). Sensor timestamps carry NO timezone, so the absolute sensor clock is UNVERIFIED and no unconditional real-world sensor<->label alignment is claimed. Each basis is leak-free because it only ever compares sensor rows to a cutoff expressed in the same clock frame, and the primary (UTC-normalised cutoff) selection is row-wise a subset of the local selection, so no post-assessment row is eligible under either frame. The two bases are NOT nested at the *assessment* level: the coverage denominator differs between them (the local window is longer by the tz offset), so the local set is not a strict superset."
+  },
+  "alignment": {
+    "rule": "eligible = same local calendar day AND naive timestamp <= UTC-normalised cutoff (no post-assessment rows)",
+    "pre_assessment_coverage_min": 0.2,
+    "paper_completeness_reference": 0.2,
+    "funnel": {
+      "q1_answers": 526,
+      "unique_subject_days": 477,
+      "with_valid_q1": 476,
+      "with_valid_q1_and_sensor_day": 449,
+      "eligible_pre_assessment_ge20": 389,
+      "excluded_no_valid_q1": 1,
+      "excluded_no_sensor_day": 27,
+      "excluded_low_pre_assessment_coverage": 60,
+      "paper_aligned_full_day_pairs": 405,
+      "paper_aligned_full_day_pairs_any_q1_answer": 406,
+      "paper_aligned_diff_from_invalid_q1": 1,
+      "unique_leaves": 1
+    }
+  },
+  "target_alignment": {
+    "Q1": {
+      "subject_days_with_answer": 477,
+      "with_sensor_day": 450,
+      "eligible_pre_assessment_ge20": 390,
+      "median_answer_hour_local": 21.0
+    },
+    "Q2": {
+      "subject_days_with_answer": 477,
+      "with_sensor_day": 450,
+      "eligible_pre_assessment_ge20": 390,
+      "median_answer_hour_local": 21.0
+    },
+    "Q3": {
+      "subject_days_with_answer": 477,
+      "with_sensor_day": 450,
+      "eligible_pre_assessment_ge20": 390,
+      "median_answer_hour_local": 21.0
+    },
+    "Q4": {
+      "subject_days_with_answer": 477,
+      "with_sensor_day": 450,
+      "eligible_pre_assessment_ge20": 390,
+      "median_answer_hour_local": 21.0
+    },
+    "Q5": {
+      "subject_days_with_answer": 152,
+      "with_sensor_day": 145,
+      "eligible_pre_assessment_ge20": 138,
+      "median_answer_hour_local": 20.0
+    }
+  },
+  "coverage": {
+    "n_subject_days": 973,
+    "n_subject_days_with_data": 563,
+    "days_meeting_paper_completeness": 530
+  }
+}

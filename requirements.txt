@@ -10,8 +10,8 @@ plotly
 shap
 streamlit
 joblib
+pyarrow    # Phase 2: parquet engine for intermediate/output caching (to_parquet/read_parquet)
 
 # --- Optional extras (uncomment when the relevant phase is reached) ----------
-# pyarrow    # Phase 2: faster columnar caching of intermediate data
 # optuna     # Phase 9: alternative hyperparameter optimization backend
-# pytest     # Phase 16: test suite
+# pytest     # Phase 16: test suite (Phase 2 tests use the stdlib `unittest` runner)

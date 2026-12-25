@@ -54,8 +54,13 @@ Verified in Phase 1 (see `docs/DATA_DICTIONARY.md` and
 | Target | Daily self-reported fatigue score, 1–10 (`PROanswer_value`, Q1) | ✅ Verified |
 | Extra targets | Better/Worse/Same; physical & mental exhaustion frequency (5 levels); sport today | ✅ Verified |
 | Fatigue coverage | 526 answers over 477 subject-days | ✅ Verified |
-| Fatigue × sensor overlap | 450 recorded days / 416 data days (lax) / **406 paper-aligned (≥20 % complete day)** vs. paper's 405 — explained, not forced | ✅ Verified |
+| Fatigue × sensor overlap | 450 recorded days / 416 data days (lax) / **406 paper-aligned (≥20 % complete day, any Q1 answer)** / **405 paper-aligned with a valid Q1** — the 1-day gap is a single out-of-range Q1, explained, not forced | ✅ Verified |
 | Coverage reconciliation | Reproducing the paper's ≥20 %-completeness filter yields **exactly 530 data days from 27 subjects** (exact paper match) | ✅ Verified |
+| Phase 2 leak-free eligible set | **389 participant-days / 27 subjects** (≥20 % coverage *before* the assessment cutoff) | ✅ Verified |
+| PRO timezone | **Heterogeneous**: `UTC` (subjects 1–22), `CET`/`CEST` (subjects 23–28) | ✅ Verified |
+| PRO `DateTime` semantics | **Local wall-clock** (its `Timezone` label flips CET→CEST exactly on the 2018-03-25 EU DST boundary — UTC would not) | ✅ Verified |
+| Sensor clock timezone | **Unlabelled in the archive → absolute alignment UNVERIFIED**; eligibility is 389 (sensor=UTC) vs 399 (sensor=local) — both leak-free | ⚠️ Unverified |
+| Zero-value masking | 24,315 impossible zeros → NaN; **no effect on eligibility** (389 vs 389, mean coverage identical). Unchanged eligibility ≠ unchanged feature distributions/model performance — feature/model sensitivity deferred | ✅ Verified |
 | Download integrity | **29/29** CSVs match official Zenodo MD5 checksums (0 mismatches) | ✅ Verified |
 | Reference baseline | RF on engineered features: weighted precision 0.70 ± 0.05, recall 0.72 ± 0.01 | ✅ Verified (paper) |
 | Units | Verified against paper Table 1 + Everion manual; `EnergyExpenditure` & `GalvanicSkinResponse` **unverified** (marked) | ✅ Verified / ⚠️ partial |
@@ -111,14 +116,14 @@ monitoring`, with thin orchestration in `scripts/` and presentation in `app/`.
 | Area | Tools |
 |---|---|
 | Language | Python 3.13 |
-| Data | pandas, NumPy, SciPy |
+| Data | pandas, NumPy, SciPy, **pyarrow** (Parquet engine) |
 | ML | scikit-learn |
 | Visualization | Matplotlib, Seaborn (static EDA), Plotly (interactive) |
 | Explainability | SHAP |
 | App | Streamlit |
 | Serialization | joblib |
 | VCS | Git + GitHub |
-| Optional | pyarrow (caching), optuna (HPO), pytest (tests) |
+| Optional | optuna (HPO), pytest (tests; Phase 2 uses the stdlib `unittest` runner) |
 
 ---
 
@@ -237,14 +242,27 @@ proceeds without review.
   observation, per the validated label policy in the data dictionary §6.5).
 - **Temporal alignment (leakage control):** PRO answers are typically evening
   (median 20:00). Features used to estimate a day's fatigue must come from
-  **at or before the PRO timestamp**.
+  **at or before the PRO timestamp** — implemented in Phase 2 via an explicit
+  UTC-normalised **assessment cutoff**; the leak-free eligible modelling set is
+  **389 participant-days from 27 subjects** (see §11 and the data dictionary §10).
+- **Timezone uncertainty (preserved):** the PRO `DateTime` column is **local
+  wall-clock** (its `Timezone` label flipping CET→CEST on the EU DST boundary is
+  *supporting evidence*, not conclusive proof), but the sensor stream ships **no
+  timezone**, so *absolute* sensor↔label alignment is **UNVERIFIED**. The primary
+  UTC-normalised cutoff is leak-free under **both** plausible interpretations;
+  treating the sensor clock as subject-local yields **399** eligible assessments
+  vs **389** under UTC (net **+10**). The two eligible sets are reconciled in the
+  data dictionary §10.4 and are **not nested** (they share 388; 1 is UTC-only,
+  11 local-only) because the coverage denominator differs between bases.
+- **Target-specific alignment:** each questionnaire target (Q1–Q5) is aligned
+  with **its own** answer timestamp; Q2–Q5 do **not** inherit the Q1 cutoff.
 - **Forecasting:** labels are **daily** only → **no minute-level / intra-day
   forecasting is claimed**. Same-day concurrent assessment is primary; next-day
   output is exploratory only.
-- **Given only ~406 labeled participant-days**, prioritise **lightweight
-  classical ML** (`Ridge`, `LogisticRegression`, `RandomForest`,
-  `HistGradientBoosting`) with **participant-level grouped CV** over deep
-  learning.
+- **Given only ~389 leak-free eligible participant-days** (406 paper-aligned,
+  full-day), prioritise **lightweight classical ML** (`Ridge`,
+  `LogisticRegression`, `RandomForest`, `HistGradientBoosting`) with
+  **participant-level grouped CV** over deep learning.
 
 **Pipeline**
 
@@ -268,18 +286,19 @@ proceeds without review.
 
 | # | Limitation | Mitigation |
 |---|---|---|
-| L1 | Small dataset (**~406 paper-aligned paired days / 27 participants**) | Day-level modeling; grouped CV; no deep learning |
+| L1 | Small dataset (**389 leak-free eligible / 406 paper-aligned paired days; 27 participants**) | Day-level modeling; grouped CV; no deep learning |
 | L2 | Limited short-term forecasting support | Frame as same-day assessment; label forward-looking output exploratory; **no minute-level forecasting claimed** |
 | L3 | Sensor = 1 min, label = daily | Aggregate to participant-day |
 | L4 | Data leakage risk | Grouped/temporal CV; in-fold transforms; features aligned to **at/before PRO timestamp** |
 | L5 | Missing data, possible class imbalance | Report missingness; justified imputation; `class_weight='balanced'` |
-| L6 | Schema drift (subject 1/4) + zero/empty handling | Documented in data dictionary; handled in Phase 2 |
+| L6 | Schema drift (subject 1/4) + zero/empty handling | ✅ Harmonised & handled in Phase 2 (data dictionary §10.1–10.2) |
 | L7 | **~8 GB RAM, 14-core laptop** | `n_jobs` capped; `float32`/`category` dtypes; column-selective reads; cached intermediates |
 | L8 | Wellness ≠ medical device | Prominent disclaimers in docs and app |
 | L9 | Simulated vs. real confusion | Explicit "SIMULATED" labeling everywhere it applies |
 | L10 | **No wear flag** in archive → non-wear periods are *presumed*, not confirmed | Per-day minimum-coverage rule; flag long empty blocks |
 | L11 | **Repeated same-day PRO answers** (45 subject-days, 28 conflicting) | Documented label-selection policy + sensitivity check (data dictionary §6.5) |
 | L12 | **Units partly unverified** (`EnergyExpenditure`, `GalvanicSkinResponse`) | Marked unverified; treat as unknown, not assumed |
+| L13 | **Sensor timestamps carry no timezone** → absolute sensor↔label alignment UNVERIFIED | Primary UTC-normalised cutoff is leak-free under **both** interpretations (the observations it keeps are pre-assessment in either frame); report the local-clock sensitivity count (399 vs 389; net **+10**, sets **not nested**) and keep the caveat in docs |
 
 ---
 
@@ -289,7 +308,7 @@ proceeds without review.
 |---|---|---|
 | 0 — Project initialization & environment | ✅ Completed | `chore: initialize GenkiX project structure and environment` |
 | 1 — Data acquisition & validation | ✅ Completed | `feat: implement dataset validation and profiling pipeline` |
-| 2 — Cleaning & preprocessing | ⏳ Planned | — |
+| 2 — Cleaning & preprocessing | ✅ Completed | `feat: implement leak-free data cleaning and preprocessing pipeline` |
 | 3 — Exploratory data analysis | ⏳ Planned | — |
 | 4 — Physiological feature engineering | ⏳ Planned | — |
 | 5 — Time-series feature engineering | ⏳ Planned | — |

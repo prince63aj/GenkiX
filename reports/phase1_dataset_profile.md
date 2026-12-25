@@ -24,38 +24,18 @@ never modified. No cleaning or feature engineering is performed.
 | Distinct schema variants | 3 |
 | Zenodo MD5 checksums verified | YES (mismatches: 0) |
 
-## 2. Participant file inventory
+## 2. Participant inventory (aggregate)
 
-| Subject | Rows | Empty rows | Empty % | Rows w/ data | Recorded days | Data days | Dup ts | Median gap (min) |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 9,986 | 599 | 5.9984 | 9,387 | 8 | 8 | 0 | 1 |
-| 2 | 162 | 0 | 0 | 162 | 1 | 1 | 0 | 1 |
-| 3 | 10,637 | 929 | 8.7337 | 9,708 | 9 | 9 | 0 | 1 |
-| 4 | 12,902 | 1,810 | 14.0288 | 11,092 | 10 | 10 | 0 | 1 |
-| 5 | 11,803 | 1,421 | 12.0393 | 10,382 | 9 | 9 | 0 | 1 |
-| 6 | 10,512 | 8,107 | 77.1214 | 2,405 | 9 | 9 | 0 | 1 |
-| 7 | 8,485 | 1,377 | 16.2286 | 7,108 | 7 | 7 | 0 | 1 |
-| 8 | 17,104 | 2,765 | 16.1658 | 14,339 | 13 | 13 | 0 | 1 |
-| 9 | 10,094 | 417 | 4.1312 | 9,677 | 8 | 8 | 0 | 1 |
-| 10 | 11,788 | 980 | 8.3135 | 10,808 | 9 | 9 | 0 | 1 |
-| 11 | 9,998 | 963 | 9.6319 | 9,035 | 8 | 8 | 0 | 1 |
-| 12 | 10,599 | 1,519 | 14.3315 | 9,080 | 9 | 9 | 0 | 1 |
-| 13 | 11,684 | 1,190 | 10.1849 | 10,494 | 9 | 9 | 0 | 1 |
-| 14 | 11,583 | 903 | 7.7959 | 10,680 | 9 | 9 | 0 | 1 |
-| 15 | 15,801 | 3,822 | 24.1883 | 11,979 | 12 | 12 | 0 | 1 |
-| 16 | 11,579 | 1,935 | 16.7113 | 9,644 | 9 | 9 | 0 | 1 |
-| 17 | 12,994 | 1,405 | 10.8127 | 11,589 | 10 | 10 | 0 | 1 |
-| 18 | 11,928 | 674 | 5.6506 | 11,254 | 9 | 9 | 0 | 1 |
-| 19 | 11,254 | 1,477 | 13.1242 | 9,777 | 9 | 9 | 0 | 1 |
-| 20 | 10,887 | 1,504 | 13.8146 | 9,383 | 9 | 9 | 0 | 1 |
-| 21 | 10,049 | 740 | 7.3639 | 9,309 | 8 | 8 | 0 | 1 |
-| 22 | 17,010 | 5,193 | 30.5291 | 11,817 | 13 | 12 | 0 | 1 |
-| 23 | 104,218 | 13,985 | 13.419 | 90,233 | 73 | 73 | 0 | 1 |
-| 24 | 310,615 | 155,224 | 49.9731 | 155,391 | 217 | 139 | 0 | 1 |
-| 25 | 49,738 | 18,986 | 38.172 | 30,752 | 36 | 31 | 0 | 1 |
-| 26 | 298,688 | 217,113 | 72.6889 | 81,575 | 209 | 67 | 0 | 1 |
-| 27 | 313,583 | 271,185 | 86.4795 | 42,398 | 219 | 39 | 0 | 1 |
-| 28 | 29,794 | 17,797 | 59.7335 | 11,997 | 22 | 18 | 0 | 1 |
+> Per-participant details (pseudonymous ids, exact days, per-file rows) are deliberately **excluded** from this public report and kept only in the local, gitignored audit `data/interim/phase1_participant_audit.json`.
+
+| Quantity | Value |
+|---|---:|
+| Participant files | 28 |
+| Total sensor rows | 1,355,475 |
+| ... empty rows (all NaN except Timestamp) | 734,020 |
+| ... rows with real data | 621,455 |
+| Recorded subject-days (any timestamp) | 973 |
+| Data subject-days (>=1 real measurement) | 563 |
 
 ## 3. Schema
 
@@ -71,7 +51,7 @@ Schema variants detected:
 - 1 file(s): `Timestamp, ActivityCounts, Barometer, BloodPerfusion, BloodPulseWave, EnergyExpenditure, GalvanicSkinResponse, HR, HRV, RESP, Steps, SkinTemperature`
 - 1 file(s): `Timestamp, ActivityClass, ActivityCounts, Barometer, BloodPerfusion, BloodPulseWave, EnergyExpenditure, GalvanicSkinResponse, HR, HRV, RESP, Steps, SkinTemperature.Value`
 
-Inconsistent files: subjectID_1.csv, subjectID_4.csv
+Files deviating from the majority schema: **2** (participant-specific filenames are kept in the local audit, not here).
 
 ## 4. Dataset-level column statistics (sensor)
 
@@ -94,7 +74,7 @@ Inconsistent files: subjectID_1.csv, subjectID_4.csv
 
 - Rows: 2,271
 - Participants: 28
-- Date range: 2017-12-13T21:00:00 -> 2019-07-11T16:17:00
+- Date range (month): 2017-12 -> 2019-07
 - Unique calendar days (union): 274
 - Total subject-days: 477
 - Unparsed datetimes: 0
@@ -107,38 +87,19 @@ Inconsistent files: subjectID_1.csv, subjectID_4.csv
 | Mentally, today how often did you feel exhausted? | 526 | - | {'Sometimes': 219, 'Never': 187, 'Regularly': 74, 'Often': 37, 'Always': 6} |
 | Did you do sport today? | 167 | - | {'No': 85, 'Yes': 78} |
 
-## 6. Sensor/PRO day alignment
+## 6. Sensor/PRO day alignment (aggregate)
 
-| Subject | Recorded days | Data days | PRO days | Fatigue days | Fatigue x recorded | Fatigue x data | Fatigue x >=20% |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 8 | 8 | 7 | 7 | 7 | 7 | 7 |
-| 2 | 1 | 1 | 7 | 7 | 1 | 1 | 0 |
-| 3 | 9 | 9 | 8 | 8 | 8 | 8 | 8 |
-| 4 | 10 | 10 | 7 | 7 | 7 | 7 | 7 |
-| 5 | 9 | 9 | 5 | 5 | 5 | 5 | 5 |
-| 6 | 9 | 9 | 5 | 5 | 5 | 5 | 2 |
-| 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 |
-| 8 | 13 | 13 | 9 | 9 | 9 | 9 | 9 |
-| 9 | 8 | 8 | 7 | 7 | 7 | 7 | 7 |
-| 10 | 9 | 9 | 6 | 6 | 6 | 6 | 6 |
-| 11 | 8 | 8 | 7 | 7 | 7 | 7 | 7 |
-| 12 | 9 | 9 | 8 | 8 | 8 | 8 | 8 |
-| 13 | 9 | 9 | 8 | 8 | 8 | 8 | 8 |
-| 14 | 9 | 9 | 7 | 7 | 7 | 7 | 7 |
-| 15 | 12 | 12 | 9 | 9 | 9 | 9 | 9 |
-| 16 | 9 | 9 | 7 | 7 | 7 | 7 | 7 |
-| 17 | 10 | 10 | 8 | 8 | 8 | 8 | 8 |
-| 18 | 9 | 9 | 8 | 8 | 8 | 8 | 8 |
-| 19 | 9 | 9 | 7 | 7 | 7 | 7 | 7 |
-| 20 | 9 | 9 | 4 | 4 | 4 | 4 | 4 |
-| 21 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
-| 22 | 13 | 12 | 8 | 8 | 7 | 7 | 7 |
-| 23 | 73 | 73 | 71 | 71 | 71 | 71 | 71 |
-| 24 | 217 | 139 | 124 | 124 | 106 | 98 | 97 |
-| 25 | 36 | 31 | 23 | 23 | 22 | 19 | 17 |
-| 26 | 209 | 67 | 48 | 48 | 48 | 48 | 47 |
-| 27 | 219 | 39 | 54 | 54 | 53 | 30 | 30 |
-| 28 | 22 | 18 | 5 | 5 | 5 | 5 | 3 |
+> Per-subject rows are deliberately excluded from this public report; the per-subject alignment table is kept in the local, gitignored audit (`data/interim/phase1_participant_audit.json`).
+
+| Quantity | Value |
+|---|---:|
+| Recorded subject-days (any timestamp) | 973 |
+| Data subject-days (>=1 real measurement) | 563 |
+| PRO subject-days (any question) | 477 |
+| Fatigue-score subject-days | 477 |
+| Fatigue x recorded overlap | 450 |
+| Fatigue x data overlap (lax) | 416 |
+| Fatigue x >=20% overlap (paper-aligned) | 406 |
 
 ## 7. Download integrity (Zenodo MD5)
 

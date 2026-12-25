@@ -121,11 +121,19 @@ def verify_checksums(raw_dir: Path = RAW_DIR) -> dict[str, Any]:
     }
 
 
-def _write_local_audit(subjects: list[dict[str, Any]], recon: dict[str, Any]) -> Path | None:
+def _write_local_audit(
+    subjects: list[dict[str, Any]],
+    recon: dict[str, Any],
+    integrity: dict[str, Any],
+    alignment: list[dict[str, Any]],
+    pro_days_by_subject: dict[int, int],
+) -> Path | None:
     """Persist the per-participant exact-day audit LOCALLY (never committed).
 
-    The shared reports publish only aggregate statistics; the detailed
-    participant-level day lists stay in ``data/interim`` (gitignored).
+    The shared reports publish only aggregate statistics; every particle of
+    participant-level detail (pseudonymous ids, filenames, per-subject day
+    statistics, the per-file integrity list and per-subject day counts) is kept
+    here in ``data/interim`` (gitignored) and never enters the public reports.
     """
     try:
         INTERIM_DIR.mkdir(parents=True, exist_ok=True)
@@ -147,6 +155,9 @@ def _write_local_audit(subjects: list[dict[str, Any]], recon: dict[str, Any]) ->
                 }
                 for s in subjects
             ],
+            "integrity_files": integrity.get("files", []),
+            "alignment_by_subject": alignment,
+            "pro_days_per_subject": {str(k): int(v) for k, v in pro_days_by_subject.items()},
             "days_dropped_by_threshold": recon.get("days_dropped_by_threshold", []),
             "n_days_dropped_by_threshold": recon.get("n_days_dropped_by_threshold", 0),
         }
@@ -526,23 +537,11 @@ def profile_dataset(raw_dir: Path = RAW_DIR) -> dict[str, Any]:
     integrity = verify_checksums(raw_dir)
 
     # --- privacy: keep participant-level detail local, publish aggregates ---
-    _write_local_audit(subjects, recon)
-    subjects_public = [
-        {
-            k: v
-            for k, v in s.items()
-            if k
-            not in (
-                "recorded_days",
-                "data_days",
-                "day_stats",
-                "empty_blocks",
-                "timestamp_min",
-                "timestamp_max",
-            )
-        }
-        for s in subjects
-    ]
+    _write_local_audit(subjects, recon, integrity, alignment, pro["days_per_subject"])
+    # Public integrity view: aggregate counts only (no per-file md5/filenames).
+    integrity_public = {k: v for k, v in integrity.items() if k != "files"}
+    # Public PRO view: drop the per-subject day counts.
+    pro_public = {k: v for k, v in pro.items() if k != "days_per_subject"}
     dropped = recon.pop("days_dropped_by_threshold")
     bands = {"<1%": 0, "1-5%": 0, "5-10%": 0, "10-20%": 0}
     for d in dropped:
@@ -580,14 +579,16 @@ def profile_dataset(raw_dir: Path = RAW_DIR) -> dict[str, Any]:
         "total_fatigue_overlap_strict": sum(a["fatigue_overlap_strict"] for a in alignment),
         "days_meeting_completeness": recon["days_meeting_threshold"],
         "n_schema_variants": len(schema_variants),
-        "inconsistent_files": inconsistent_files,
+        # Aggregate only: number of files deviating from the majority schema
+        # (per-file names are participant-specific and stay in the local audit).
+        "n_inconsistent_files": len(inconsistent_files),
         "checksums_all_verified": integrity["all_verified"],
         "n_checksum_mismatch": integrity["n_mismatch"],
     }
 
     return {
         "summary": summary,
-        "integrity": integrity,
+        "integrity": integrity_public,
         "schema": {
             "majority_columns": list(majority_columns),
             "majority_count": majority_count,
@@ -597,9 +598,7 @@ def profile_dataset(raw_dir: Path = RAW_DIR) -> dict[str, Any]:
         "zero_analysis": zero_analysis,
         "empty_blocks_summary": empty_blocks_summary,
         "coverage_reconciliation": recon,
-        "subjects": subjects_public,
-        "pro": pro,
-        "alignment": alignment,
+        "pro": pro_public,
     }
 
 
@@ -656,20 +655,20 @@ def render_markdown(profile: dict[str, Any]) -> str:
     )
     add("")
 
-    add("## 2. Participant file inventory")
+    add("## 2. Participant inventory (aggregate)")
     add("")
-    add(
-        "| Subject | Rows | Empty rows | Empty % | Rows w/ data | Recorded days | "
-        "Data days | Dup ts | Median gap (min) |"
-    )
-    add("|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
-    for sub in profile["subjects"]:
-        add(
-            f"| {sub['subject_id']} | {sub['n_rows']:,} | {sub['n_rows_all_nan']:,} | "
-            f"{_fmt(sub['pct_rows_all_nan'])} | {sub['n_rows_with_data']:,} | "
-            f"{sub['n_recorded_days']} | {sub['n_data_days']} | "
-            f"{sub['n_duplicate_timestamps']} | {_fmt(sub['sampling']['median_min'])} |"
-        )
+    add("> Per-participant details (pseudonymous ids, exact days, per-file rows) are "
+        "deliberately **excluded** from this public report and kept only in the "
+        "local, gitignored audit `data/interim/phase1_participant_audit.json`.")
+    add("")
+    add("| Quantity | Value |")
+    add("|---|---:|")
+    add(f"| Participant files | {s['n_subject_files']} |")
+    add(f"| Total sensor rows | {s['total_sensor_rows']:,} |")
+    add(f"| ... empty rows (all NaN except Timestamp) | {s['total_sensor_rows_all_nan']:,} |")
+    add(f"| ... rows with real data | {s['total_sensor_rows_with_data']:,} |")
+    add(f"| Recorded subject-days (any timestamp) | {s['total_recorded_days']:,} |")
+    add(f"| Data subject-days (>=1 real measurement) | {s['total_data_days']:,} |")
     add("")
 
     add("## 3. Schema")
@@ -686,7 +685,8 @@ def render_markdown(profile: dict[str, Any]) -> str:
         for v in profile["schema"]["variants"]:
             add(f"- {v['n_files']} file(s): `{', '.join(v['columns'])}`")
         add("")
-        add(f"Inconsistent files: {', '.join(s['inconsistent_files'])}")
+        add(f"Files deviating from the majority schema: **{s['n_inconsistent_files']}** "
+            "(participant-specific filenames are kept in the local audit, not here).")
     else:
         add("All participant files share an identical schema.")
     add("")
@@ -708,7 +708,8 @@ def render_markdown(profile: dict[str, Any]) -> str:
     pro = profile["pro"]
     add(f"- Rows: {pro['n_rows']:,}")
     add(f"- Participants: {pro['n_subjects']}")
-    add(f"- Date range: {_fmt(pro['datetime_min'])} -> {_fmt(pro['datetime_max'])}")
+    add(f"- Date range (month): {(pro['datetime_min'] or '')[:7]} -> "
+        f"{(pro['datetime_max'] or '')[:7]}")
     add(f"- Unique calendar days (union): {pro['n_unique_days_union']}")
     add(f"- Total subject-days: {pro['total_subject_days']}")
     add(f"- Unparsed datetimes: {pro['n_unparsed_datetimes']}")
@@ -726,19 +727,21 @@ def render_markdown(profile: dict[str, Any]) -> str:
         add(f"| {q['question'][:60]} | {q['n_answers']} | {rng} | {detail} |")
     add("")
 
-    add("## 6. Sensor/PRO day alignment")
+    add("## 6. Sensor/PRO day alignment (aggregate)")
     add("")
-    add(
-        "| Subject | Recorded days | Data days | PRO days | Fatigue days | "
-        "Fatigue x recorded | Fatigue x data | Fatigue x >=20% |"
-    )
-    add("|---:|---:|---:|---:|---:|---:|---:|---:|")
-    for a in profile["alignment"]:
-        add(
-            f"| {a['subject_id']} | {a['recorded_days']} | {a['data_days']} | "
-            f"{a['pro_days']} | {a['fatigue_days']} | {a['fatigue_overlap_recorded']} | "
-            f"{a['fatigue_overlap_data']} | {a['fatigue_overlap_strict']} |"
-        )
+    add("> Per-subject rows are deliberately excluded from this public report; the "
+        "per-subject alignment table is kept in the local, gitignored audit "
+        "(`data/interim/phase1_participant_audit.json`).")
+    add("")
+    add("| Quantity | Value |")
+    add("|---|---:|")
+    add(f"| Recorded subject-days (any timestamp) | {s['total_recorded_days']:,} |")
+    add(f"| Data subject-days (>=1 real measurement) | {s['total_data_days']:,} |")
+    add(f"| PRO subject-days (any question) | {s['total_pro_subject_days']:,} |")
+    add(f"| Fatigue-score subject-days | {s['total_fatigue_subject_days']:,} |")
+    add(f"| Fatigue x recorded overlap | {s['total_fatigue_overlap_recorded']:,} |")
+    add(f"| Fatigue x data overlap (lax) | {s['total_fatigue_overlap_data']:,} |")
+    add(f"| Fatigue x >=20% overlap (paper-aligned) | {s['total_fatigue_overlap_strict']:,} |")
     add("")
 
     add("## 7. Download integrity (Zenodo MD5)")

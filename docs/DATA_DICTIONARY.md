@@ -85,11 +85,17 @@ SkinTemperature`
 | Column | Description |
 |---|---|
 | `SubjectID` | Participant id (1–28) |
-| `DateTime` | Response timestamp (`dd.MM.yy HH:MM`) |
-| `Timezone` | Always `UTC` |
+| `DateTime` | Response timestamp (`dd.MM.yy HH:MM`), **local wall-clock** |
+| `Timezone` | Response timezone — **not uniform** (corrected in Phase 2): `UTC` for subjects 1–22; `CET`/`CEST` for subjects 23–28 (DST-consistent; `CET` on/before 2018-03-24, `CEST` from 2018-03-26). Counts: UTC 835, CET 964, CEST 472. |
 | `PROquestion` | Question text |
 | `PROanswer_value` | Numeric answer (only for the fatigue-scale question) |
 | `PROanswer_choice` | Categorical answer (for the other questions) |
+
+> **⚠️ Correction to a Phase 1 assumption.** Phase 1 recorded `Timezone` as
+> "always UTC". Phase 2 verified this is **false**: 22 of 28 subjects logged
+> responses in `UTC`, while subjects 23–28 logged `CET`/`CEST`, switching on the
+> EU DST boundary (~2018-03-25). This is why temporal alignment must normalise
+> local PRO time to UTC before comparing with sensor timestamps (§10.4, §10.5).
 
 Rows: **2,271** · Participants: **28** · Date range: **2017-12-13 → 2019-07-11**
 · Unique calendar days (union): **274** · Subject-days: **477** · Unparsed
@@ -145,6 +151,16 @@ This drives the Phase 2 decisions on class cut-points and `class_weight`.
 | **Fatigue × sensor overlap (recorded days)** | **450** |
 | **Fatigue × sensor overlap (data days, lax ≥1 row)** | **416** (28 subjects) |
 | **Fatigue × sensor overlap (≥20% complete day, paper-aligned)** | **406** (27 subjects) |
+| **Phase 2 eligible assessments (≥20% coverage *before* the assessment cutoff)** | **389** (27 subjects) — the leak-free modelling set (§10) |
+
+**Why the Phase 2 eligible set is 389, not 406.** The paper-aligned 406 counts
+pairs whose *whole* day (including the evening, *after* the questionnaire) is
+≥20 % complete. That would leak post-assessment sensor information. Phase 2
+therefore requires ≥20 % coverage over the **pre-assessment window only**
+(midnight → the UTC-normalised cutoff). This stricter, leak-free rule yields
+**389 eligible assessments from 27 subjects**; the 60-day reduction is
+concentrated on days whose usable coverage arrives *after* the PRO answer. The
+count is reported as computed and is **never forced** to 405/406.
 
 **Why 416 vs the paper's 405.** The dataset's own Zenodo description states
 "27 subjects and 405 recording days" when sensor and PRO data are matched; the
@@ -215,14 +231,17 @@ have *some* but < 20 % sensor coverage:
    and **28 of those days contain conflicting values**. Response time is
    overwhelmingly evening (median hour = 20:00, range 0–23).
 
-   **Proposed label-selection policy (for Phase 2):**
+   **Label-selection policy — implemented in Phase 2 (§10.3):**
    - Reduce each (subject, day) to **one** label.
-   - Default: **last (latest-timestamp) answer of the day**, consistent with the
-     evening PRO convention and with "today's" cumulative fatigue.
-   - **Sensitivity check:** also build a version using the **mean** (rounded) and
-     the **first** answer, and verify that headline model metrics are stable to
-     the choice. Days with conflicting answers are flagged so this can be audited.
-   - Record both the chosen value and a `n_answers`/`value_range` audit field.
+   - Default/primary: **last (latest-timestamp) valid answer of the day**,
+     consistent with the evening PRO convention and with "today's" cumulative
+     fatigue.
+   - **Sensitivity check:** a version using the **first** answer and a version
+     using the **rounded mean** are also produced, and headline model metrics
+     must be shown to be stable to the choice. Days with conflicting answers are
+     flagged so this can be audited.
+   - Record the chosen value plus `n_Q1_answers`, `Q1_first`, `Q1_mean` and a
+     `Q1_conflict` audit field; full per-day detail is kept locally (gitignored).
 6. **Timestamp semantics:** sensor and PRO timestamps share the same calendar
    date; PRO responses typically occur in the evening (median 20:00). Sensor
    features used to estimate a day's fatigue must therefore be drawn from
@@ -236,7 +255,7 @@ have *some* but < 20 % sensor coverage:
   modelling unit is therefore the **participant-day** (one feature vector
   aggregated from that day's minute-level data), or an **assessment-aligned
   observation** when a day has multiple PRO answers and the chosen label policy
-  keeps more than one — see §6.5. Either way the row is keyed by
+  keeps more than one — see §6 item 5 / §10.3. Either way the row is keyed by
   `(SubjectID, date)` / `(SubjectID, DateTime)`.
 - **Primary regression target:** the genuine **Q1 fatigue score on its original
   1–10 scale** (subject-reported). Physical (Q3) and mental (Q4) exhaustion are
@@ -272,15 +291,255 @@ have *some* but < 20 % sensor coverage:
 
 ---
 
-## 9. Open questions for Phase 2
+## 9. Open questions from Phase 1 — resolution status
 
-- Determine the per-day **coverage threshold** (e.g. minimum valid hours) for a
-  "usable" day, beyond the paper-aligned ≥20 % rule.
-- Decide **per-channel** handling of zero-encoded physiology values and extreme
-  spikes (§6.2–6.3); Steps=0 and ActivityClass=0 are valid (keep).
-- Finalise the **label-selection policy** for repeated same-day answers (§6.5)
-  and the sensitivity check.
-- Confirm whether sensor timestamps are UTC or local time (both sources are
-  labelled `UTC`; underlying device timezone unverified).
-- Define the data-driven, **non-clinical** fatigue-score cut-points (if used) and
-  their training-fold-only derivation.
+| Question | Status | Resolution |
+|---|---|---|
+| Per-day coverage threshold | ✅ Resolved | Paper-aligned ≥20 %/channel for the reference; **≥20 % pre-assessment coverage** for eligibility (§10.5) |
+| Per-channel zero handling & spikes | ✅ Resolved | Documented per-channel rule (§10.2); zeros never blanket-replaced; device-range values flagged, not modified; confirmed vs suspected-artifact zeros distinguished; rule is configurable |
+| Label-selection policy | ✅ Resolved | Last valid Q1 per day, with first/mean sensitivity (§10.3) |
+| Sensor timestamp timezone | ⚠️ Partially resolved | PRO timezone found **non-uniform** (§3); sensor timestamps carry **no timezone** → residual uncertainty documented + sensitivity (389 vs 399) (§10.4) |
+| Non-clinical fatigue cut-points | ⏳ Deferred | Only needed if a single fatigue category is required; learned on training folds only (Phase 7) |
+
+---
+
+## 10. Phase 2 — cleaning & preprocessing outcomes
+
+Implemented in `src/fatigue/data/preprocess.py`, run via
+`scripts/preprocess_dataset.py`. Aggregate report:
+`reports/phase2_preprocessing_report.md`. Raw files are **never modified**.
+
+### 10.1 Schema harmonisation
+- `SkinTemperature.Value` → `SkinTemperature` (subject 4).
+- `ActivityClass` added as **all-NaN** for subject 1 — **never fabricated**.
+- All 28 files reduced to the canonical 12-channel schema + `Timestamp` +
+  `SubjectID`. Numeric dtypes: `float32` channels, `Int16` `ActivityClass`,
+  `int16` `SubjectID` (memory-efficient on the ~8 GB target laptop).
+
+### 10.2 Missing-value and zero-value handling
+- **No global statistical imputation.** Missing values remain `NaN`; any
+  imputation belongs inside training folds in later phases.
+- **Presumed non-wear** = fully-empty rows (all channels `NaN`) — **734,020**
+  rows (54.1 %). Preserved in the day-coverage table *before* removal, then
+  dropped from the stored stream (raw integrity documented, coverage retained).
+- **Channel-specific zero rule** (zeros counted among non-NaN entries),
+  separating **confirmed-impossible** from **suspected-artifact** zeros:
+
+  | Channel | Zeros | Rule | Justification |
+  |---|---:|---|---|
+  | `HR` | 51 | → `NaN` | *confirmed impossible* — a worn device on a living subject cannot report a heart rate of 0 |
+  | `RESP` | 450 | → `NaN` | *confirmed impossible* — 0 respiration rate is incompatible with a worn, living subject |
+  | `HRV` | 66 | → `NaN` | *suspected artifact* — HRV (a variability metric) is undefined/zero on loss of a stable beat-to-beat signal |
+  | `BloodPerfusion` | 10,452 | → `NaN` | *suspected artifact* — a zero optical-perfusion signal indicates sensor dropout/contact loss, not a real reading |
+  | `BloodPulseWave` | 13,296 | → `NaN` | *suspected artifact* — zero pulse-wave amplitude indicates no usable optical signal (dropout) |
+  | `Steps` | large (valid) | **preserved** | 0 steps/min is a legitimate measurement |
+  | `ActivityClass` | valid | **preserved** | 0 is a valid category code (undefined) |
+  | `ActivityCounts`,`Barometer`,`EnergyExpenditure`,`GalvanicSkinResponse`,`SkinTemperature` | valid | **preserved** | 0 is a legitimate value/code |
+
+- **Uncertainty is explicit, not hidden.** The `HR`/`RESP` zeros are
+  physiologically impossible for a worn device (high confidence). The
+  `HRV`/`BloodPerfusion`/`BloodPulseWave` zeros are treated as **suspected**
+  dropouts: the archive documents no explicit "0 = no signal" sentinel, so this
+  is a **documented modelling assumption** rather than a datasheet fact. Because
+  it is uncertain the rule is **configurable** (`ZERO_MASKING_ENABLED`,
+  `ZERO_IS_INVALID`) and the retain-vs-mask sensitivity shows it is
+  **immaterial** to eligibility (§10.6a). Original zeros remain in the immutable
+  raw files.
+- **Out-of-device-range values are flagged, not modified** (SkinTemperature,
+  Barometer, EnergyExpenditure) using documented manufacturer bounds. **No
+  arbitrary physiological thresholds** are applied.
+
+### 10.3 Questionnaire preprocessing
+- All five question types validated and preserved on their original scales:
+  Q1 numeric 1–10 (526 answers, 525 valid), Q3/Q4 ordinal 0–4, Q2 (Better/Same/
+  Worse), Q5 (No/Yes, 167 responses). Out-of-range Q1 → missing (1 value).
+- **Primary label = last valid Q1 per day.** Sensitivity alternatives recorded
+  (`Q1_first`, `Q1_mean`): last vs first differ on **28** days; last vs rounded
+  mean differ on **19** days (45 repeated days, 28 conflicting). The primary
+  policy is never silently replaced.
+
+### 10.4 Temporal alignment (leak-free)
+- PRO `DateTime` is **local wall-clock**. **Supporting evidence** (not conclusive
+  proof on its own): its `Timezone` label switches CET→CEST **exactly on the
+  2018-03-25 EU DST boundary** (`CET` last day 2018-03-24, `CEST` first day
+  2018-03-26), which an already-normalised UTC column would not do. It is
+  normalised to UTC via the subject's `Timezone` offset before comparison — this
+  also prevents accidental **double** conversion (the raw value is treated as
+  local, once).
+- Sensor timestamps carry **no timezone** (documented uncertainty); the archive
+  ships no sensor clock label. **Absolute** sensor↔label alignment therefore
+  remains **UNVERIFIED**, and **no unconditional real-world leakage prevention is
+  claimed**.
+- **Assessment cutoff** = the chosen Q1 answer's timestamp, expressed in UTC
+  (`cutoff_utc`). Only sensor rows on the **same local day** **at or before** the
+  cutoff are eligible → **no post-assessment sensor observation ever enters the
+  inputs** (see the assumptions below).
+- **Timezone sensitivity** — two interpretations of the *unlabelled* sensor clock
+  are evaluated; **both are leak-free** because each only ever compares sensor
+  rows to a cutoff expressed in the **same** clock frame:
+  - **Sensor = UTC (primary):** cutoff = `cutoff_utc` → **389** eligible
+    assessments (27 subjects).
+  - **Sensor = subject-local (sensitivity):** cutoff = `cutoff_local` → **399**
+    eligible assessments.
+- **Reconciled exactly (the two eligible sets are NOT nested):**
+
+  | Subset | Count |
+  |---|---:|
+  | Eligible under **both** interpretations | **388** |
+  | Eligible **only** under the UTC interpretation | **1** |
+  | Eligible **only** under the local interpretation | **11** |
+  | **Net difference (local − UTC)** | **+10** |
+
+  The UTC set is **not** a strict subset of the local set. Cause: eligibility is
+  the **ratio** `n_eligible_valid_rows / pre_window_minutes`, and that
+  **denominator differs between bases** — the local window is longer by the tz
+  offset. The extra offset-hours (1–2 h for CET/CEST subjects) can carry few
+  valid rows, pushing an assessment that passed the 20 % threshold under UTC
+  *below* it under local (subject 28: UTC coverage 0.204 vs local 0.185). This is
+  an arithmetic consequence of the ratio, **not** an alignment error.
+- **Why the primary cut is still conservative under *both* interpretations
+  (verified, not merely a lower count):** `cutoff_utc = cutoff_local − offset`
+  with `offset ≥ 0`, and both bases select on the **same** local-day mask, so
+  every row the UTC basis keeps satisfies `ts ≤ cutoff_utc ≤ cutoff_local`. The
+  primary selection is therefore **row-wise a subset** of the local selection:
+  the sensor observations the primary cut keeps are pre-assessment under **both**
+  clock frames — asserted on the real outputs by
+  `TestTimezoneReconciliation.test_sets_not_nested_but_rowwise_contained` — not
+  merely fewer in number.
+- **Assumptions under which the cutoff prevents temporal leakage:** (i) PRO
+  timestamps are the local wall-clock time of the day the questionnaire refers
+  to; (ii) the sensor stream's own clock is expressed in one fixed frame (UTC or
+  subject-local); (iii) each cutoff is compared against sensor rows in the *same*
+  assumed frame. Under these assumptions no post-assessment observation is ever
+  eligible. Passing the timestamp-comparison unit tests verifies the **rule**, not
+  real-world absolute alignment, which stays UNVERIFIED.
+- Other questionnaire responses (**not** used as predictive features).
+
+### 10.4a Target-specific alignment
+- Q2–Q5 do **not** inherit the Q1 cutoff: each question is aligned with **its
+  own** last-answer timestamp (built by `build_target_day_table`).
+- Alignment feasibility per target (own-timestamp, ≥20 % pre-assessment
+  coverage, *before* any label-value filter): Q1–Q4 ≈ **390** subject-days;
+  Q5 (sparse) **138** (obs. median answer hour 21:00 local; Q5 20:00).
+- Q1 remains the **primary regression target**; Q3/Q4 remain genuine **5-level
+  ordinal** classification targets; Q2 (Better/Same/Worse) and Q5 (No/Yes) keep
+  their original scales. **No fabricated fatigue categories.**
+
+### 10.5 Coverage criteria and eligibility
+- **Reference (paper-aligned):** a full day is kept if **≥1 channel has
+  ≥288 (20 % of 1,440) non-missing** samples — reproduces the paper's 530 days.
+- **Pre-assessment coverage (exact formula):**
+  `coverage = n_eligible_valid_rows / pre_window_minutes`, where the
+  **numerator** counts in-window sensor rows (same local day, `ts ≤ UTC cutoff`)
+  with **≥1 non-missing continuous channel**, and the **denominator**
+  `pre_window_minutes` is the minutes from local midnight to the cutoff.
+  **Threshold = 0.20** (mirrors the paper's 20 % rule). The window only ever
+  looks **backwards** from the assessment → eligibility does **not** depend on
+  any future sensor measurement.
+- **Consistent definitions under each interpretation.** The rule is identical in
+  both bases; only the cutoff frame changes:
+  - *Sensor-day boundary*: a row belongs to the naive calendar date of its own
+    `Timestamp` (`Timestamp.date()`), compared to the assessment's local date
+    (identical in both bases; under UTC this is conservative near local
+    midnight).
+  - *Coverage numerator*: in-window rows (same local day, `ts ≤ cutoff`) with
+    ≥1 non-missing continuous channel.
+  - *Coverage denominator*: `pre_window_minutes` = minutes from local midnight to
+    the cutoff **in the same frame** (UTC basis: `cutoff_utc`; local basis:
+    `cutoff_local`) — hence it differs between bases, which is why the eligible
+    sets are not nested (§10.4).
+  - *Inclusive minute boundary*: the comparison is `ts ≤ cutoff`, so the cutoff
+    minute itself is included ("at or before the assessment"); the denominator is
+    the elapsed minute count, so the ratio can exceed 1 sample/minute by at most
+    one row.
+  - *DST transitions*: CET/CEST offsets come from the per-row `Timezone` label
+    (`CET`=+1, `CEST`=+2); no offset is inferred from the date, so the 2018-03-25
+    EU switch is handled by the data, not by a calendar rule.
+- **Eligibility (leak-free):** `Q1_valid` **and** a sensor day present **and**
+  **≥20 % pre-assessment coverage**. Final **389 eligible assessments from 27
+  subjects** (never forced to 405/406).
+- **Exclusion funnel:** 526 Q1 answers → 477 subject-days → 476 valid Q1 →
+  449 with a sensor day → **389 eligible** (exclusions: 1 no-valid-Q1,
+  27 no-sensor-day, 60 low pre-assessment coverage).
+- **Phase 1 (406) vs Phase 2 (405) reconciliation:** Phase 1 counted a
+  paper-aligned full-day pair with **any** Q1 answer (**406**); Phase 2's
+  paper-aligned reference requires a **valid numeric** Q1 (**405**). The gap of
+  **1** is a single paper-aligned subject-day whose only Q1 answer is out of
+  range — i.e. **label validity**, not zero handling or timezone handling. The
+  two figures are different quantities, not a contradiction. (The exact
+  subject/day is retained only in the local, gitignored audit.)
+
+### 10.6a Zero-value retain-vs-mask sensitivity
+- Zeros masked in total: **24,315** (HR 51, HRV 66, RESP 450, BloodPerfusion
+  10,452, BloodPulseWave 13,296).
+- Eligibility is **unchanged** by masking: **389** (masked) vs **389**
+  (retained); **0** assessments flip; mean pre-assessment coverage identical
+  (**0.6989** both). Masking alters per-channel *feature values* only, never the
+  sample. Original zeros remain in the immutable raw files; the rule is a single
+  configurable constant (`ZERO_MASKING_ENABLED` / `ZERO_IS_INVALID`).
+- **Caveat (important):** unchanged eligibility — and even unchanged mean
+  coverage — does **not** establish that per-channel **feature distributions** or
+  downstream **model performance** are unchanged; masking does change feature
+  values. Feature-level and model-level sensitivity to this choice is therefore
+  **deferred to the feature-engineering (§10.2/Phases 4–5) and modelling
+  (Phases 6–7) phases**, and the rule remains a single configurable constant so
+  the experiment can be rerun there.
+
+### 10.6 Before / after dimensions
+
+| Quantity | Before (raw) | After (cleaned) |
+|---|---:|---:|
+| Sensor rows | 1,355,475 | 621,455 (734,020 non-wear dropped) |
+| Duplicate timestamps | 0 | 0 |
+| PRO rows | 2,271 | 2,271 classified (525 valid Q1) |
+| Subject-days (assessments) | — | 477 |
+| **Eligible assessments** | — | **389** |
+
+### 10.7 Outputs (participant-level artefacts are gitignored)
+| Path | Content |
+|---|---|
+| `data/interim/sensor_clean/subjectID_<n>.parquet` | cleaned per-subject stream (28 files) |
+| `data/interim/pro_clean.parquet` | normalised long-format questionnaire |
+| `data/interim/day_coverage.parquet` | per-subject-day coverage (pre-filter) |
+| `data/processed/participant_day.parquet` | **model-ready** participant-day / assessment-alignment table |
+| `data/interim/phase2_local_audit/repeated_assessments.json` | local audit of repeated same-day Q1 |
+| `data/interim/phase2_local_audit/subject_audit.json` | local per-subject audit (pseudonymous ids, filenames, per-subject stats) |
+| `reports/phase2_preprocessing_report.md` / `.json` | aggregate, privacy-reviewed report |
+
+**Privacy policy (both phases).** Public reports under `reports/` are
+**aggregate-only**: they contain no participant ids, no participant-specific
+filenames and no per-subject statistics. Every particle of participant-level
+detail (per-subject statistics, per-file integrity lists, per-subject
+timezone/day counts, per-file added columns) is written **only** to gitignored
+`data/interim/` audit files (`phase1_participant_audit.json`,
+`phase2_local_audit/subject_audit.json`) and is never published. The
+report-generation code enforces this **by construction** (participant fields are
+dropped before the public dicts are built), so reruns cannot reintroduce the
+detail. All aggregate statistics and scientific findings are preserved.
+
+### 10.8 Runtime & memory
+Full pipeline: **~38–41 s wall-clock** on the Intel Core Ultra 5 125H / ~8 GB
+RAM laptop (participant-by-participant; includes the extra Q1–Q5
+target-alignment passes). Memory is reported two ways:
+- **Peak *traced* Python memory (`tracemalloc`): ~65 MB** — a lower bound that
+  counts only Python allocations tracked by `tracemalloc`.
+- **Peak *process* RSS (OS working set): ~234 MB** — the whole process
+  (interpreter + pandas/pyarrow + buffers), read via stdlib `ctypes`
+  (`K32GetProcessMemoryInfo`); no third-party monitoring dependency is added.
+The participant-by-participant strategy is preserved (one file in memory at a
+time; `del` between files).
+
+### 10.9 Remaining limitations
+- **Timezone uncertainty:** sensor timestamps are unlabelled; PRO offsets are
+  inferred from the `Timezone` column (the CET/CEST boundary shift is *supporting
+  evidence*, not conclusive proof). Each basis is leak-free because each cutoff is
+  compared against sensor rows in the **same** assumed frame, and the primary
+  (UTC) cut is **row-wise contained** in the local cut — so the observations it
+  keeps are pre-assessment under **both** interpretations (389 as UTC vs 399 as
+  local, net **+10**; sets reconciled in §10.4). The **absolute** UTC alignment
+  remains **unverified**, so no unconditional real-world leakage prevention is
+  claimed.
+- **Presumed (not confirmed) non-wear:** no wear flag exists in the archive.
+- **Q5 sparsity:** only 167 "sport today" responses → limited as a feature/target.
+- **Eligibility < paper count (389 vs 406)** by design (leak-free rule); not an error.
+- **`EnergyExpenditure` / `GalvanicSkinResponse` units remain unverified.**
