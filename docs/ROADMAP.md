@@ -141,7 +141,7 @@ GenkiX/
 ├─ docs/
 │  ├─ ROADMAP.md          # this document
 │  ├─ DATA_DICTIONARY.md  # confirmed schema (Phase 1)
-│  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 15)
+│  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 16)
 ├─ notebooks/
 │  └─ 01_exploratory_data_analysis.ipynb  # thin companion; reusable logic lives in src/
 ├─ src/fatigue/
@@ -149,7 +149,7 @@ GenkiX/
 │  ├─ config.py
 │  ├─ data/       {load, validate, preprocess, eda, features}.py
 │  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
-│  ├─ models/     {train, evaluate, tune, compare}.py
+│  ├─ models/     {preprocessing, train, evaluate, tune, compare}.py  # Phase 5 = preprocessing+splits
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
 │  ├─ monitoring/ realtime_sim.py
@@ -162,7 +162,8 @@ GenkiX/
 │  ├─ profile_dataset.py     # Phase 1 validation
 │  ├─ preprocess_dataset.py  # Phase 2 cleaning/preprocessing
 │  ├─ run_eda.py             # Phase 3 EDA
-│  └─ build_features.py      # Phase 4 feature engineering
+│  ├─ build_features.py      # Phase 4 feature engineering
+│  └─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
 └─ tests/
    └─ test_*.py
 ```
@@ -181,19 +182,20 @@ proceeds without review.
 | 2 | Cleaning & preprocessing | merged day-level table in `processed/` |
 | 3 | Exploratory data analysis | EDA notebook + figures |
 | 4 | Physiological feature engineering | physiology feature set |
-| 5 | Time-series feature engineering | temporal/rolling feature set |
-| 6 | Supervised regression | fatigue-score models + metrics |
-| 7 | Supervised classification | fatigue-category models + metrics |
-| 8 | Model comparison | consistent-protocol leaderboard |
-| 9 | Hyperparameter optimization | tuned models + trial logs |
-| 10 | Explainable AI (SHAP) | global/local explainability |
-| 11 | Personalized fatigue assessment | per-subject baselines/thresholds |
-| 12 | Adaptive wellness recommendations | rule-based recommender |
-| 13 | Simulated real-time monitoring | replay-based stream demo |
-| 14 | Interactive Streamlit dashboard | multi-tab app |
-| 15 | Model serialization | versioned bundle + model card |
-| 16 | Testing & documentation | pytest suite + docs |
-| 17 | Optional edge deployment | lightweight inference |
+| 5 | ML preprocessing & grouped validation | leakage-safe sklearn pipelines + participant-disjoint splits |
+| 6 | Time-series feature engineering | temporal/rolling feature set |
+| 7 | Supervised regression | fatigue-score models + metrics |
+| 8 | Supervised classification | fatigue-category models + metrics |
+| 9 | Model comparison | consistent-protocol leaderboard |
+| 10 | Hyperparameter optimization | tuned models + trial logs |
+| 11 | Explainable AI (SHAP) | global/local explainability |
+| 12 | Personalized fatigue assessment | per-subject baselines/thresholds |
+| 13 | Adaptive wellness recommendations | rule-based recommender |
+| 14 | Simulated real-time monitoring | replay-based stream demo |
+| 15 | Interactive Streamlit dashboard | multi-tab app |
+| 16 | Model serialization | versioned bundle + model card |
+| 17 | Testing & documentation | pytest suite + docs |
+| 18 | Optional edge deployment | lightweight inference |
 
 ---
 
@@ -313,20 +315,31 @@ proceeds without review.
 | 1 — Data acquisition & validation | ✅ Completed | `feat: implement dataset validation and profiling pipeline` |
 | 2 — Cleaning & preprocessing | ✅ Completed | `feat: implement leak-free data cleaning and preprocessing pipeline` |
 | 3 — Exploratory data analysis | ✅ Completed | `feat: implement comprehensive exploratory data analysis pipeline` |
-| 4 — Physiological feature engineering | 🚧 Awaiting review | — |
-| 5 — Time-series feature engineering | ⏳ Planned | — |
-| 6 — Supervised regression | ⏳ Planned | — |
-| 7 — Supervised classification | ⏳ Planned | — |
-| 8 — Model comparison | ⏳ Planned | — |
-| 9 — Hyperparameter optimization | ⏳ Planned | — |
-| 10 — Explainable AI (SHAP) | ⏳ Planned | — |
-| 11 — Personalized fatigue assessment | ⏳ Planned | — |
-| 12 — Adaptive wellness recommendations | ⏳ Planned | — |
-| 13 — Simulated real-time monitoring | ⏳ Planned | — |
-| 14 — Interactive Streamlit dashboard | ⏳ Planned | — |
-| 15 — Model serialization | ⏳ Planned | — |
-| 16 — Testing & documentation | ⏳ Planned | — |
-| 17 — Optional edge deployment | ⏳ Planned | — |
+| 4 — Physiological feature engineering | ✅ Completed | `feat: implement assessment-level fatigue feature engineering pipeline` |
+| 5 — ML preprocessing & grouped validation | 🚧 Awaiting review | — |
+| 6 — Time-series feature engineering | ⏳ Planned | — |
+| 7 — Supervised regression | ⏳ Planned | — |
+| 8 — Supervised classification | ⏳ Planned | — |
+| 9 — Model comparison | ⏳ Planned | — |
+| 10 — Hyperparameter optimization | ⏳ Planned | — |
+| 11 — Explainable AI (SHAP) | ⏳ Planned | — |
+| 12 — Personalized fatigue assessment | ⏳ Planned | — |
+| 13 — Adaptive wellness recommendations | ⏳ Planned | — |
+| 14 — Simulated real-time monitoring | ⏳ Planned | — |
+| 15 — Interactive Streamlit dashboard | ⏳ Planned | — |
+| 16 — Model serialization | ⏳ Planned | — |
+| 17 — Testing & documentation | ⏳ Planned | — |
+| 18 — Optional edge deployment | ⏳ Planned | — |
+
+**Phase 5 note.** The holdout is a **frozen, deterministic, group-size-aware**
+participant-disjoint split: 5 participants holding **71/389 (18.2 %)** of
+assessments (max single-participant share 40.9 %), selected from participant ids
+and assessment counts only (never labels, sensor values or model performance) to
+avoid the dense-participant dominance of a naive random split. Development: 22
+participants / 318 assessments with deterministic 5-fold `GroupKFold`.
+Preprocessing is fitted on training-fold rows only. Skewed per-participant
+assessment counts mean later modelling must report **both** participant-macro and
+assessment-weighted metrics; no model is trained in Phase 5.
 
 ---
 

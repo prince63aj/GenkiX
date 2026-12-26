@@ -1,0 +1,177 @@
+{
+  "phase": 5,
+  "generated_by": "scripts/build_ml_splits.py",
+  "split_rule": "Deterministic group-size-aware holdout: among all subsets of round(0.20 x n_participants) participants whose assessment share falls within +/-0.05 of HOLDOUT_FRACTION, keep the subset minimising single-participant dominance (largest participant assessment count), then absolute deviation from the 20% target, then ascending participant id. Uses ONLY participant ids and assessment counts - never the fatigue target, sensor values or model performance.",
+  "summary": {
+    "n_assessments": 389,
+    "n_participants": 27,
+    "n_predictors": 128,
+    "n_dev_participants": 22,
+    "n_holdout_participants": 5,
+    "holdout_fraction_actual": 0.1852,
+    "n_dev_assessments": 318,
+    "n_holdout_assessments": 71,
+    "holdout_assessment_fraction": 0.1825,
+    "holdout_max_participant_share": 0.4085,
+    "n_folds": 5,
+    "fold_val_size_imbalance_ratio": 1.804,
+    "runtime_seconds": 2.0,
+    "traced_peak_memory_mb": 14.93,
+    "fold_assignment_hash": "81ecfcb74dc1d95a39771ca9ccbae55e",
+    "process_peak_rss_mb": 208.4
+  },
+  "splits": {
+    "holdout_participants": 5,
+    "dev_participants": 22,
+    "fold_sizes": [
+      {
+        "fold": 0,
+        "n_train": 226,
+        "n_val": 92,
+        "n_train_participants": 21,
+        "n_val_participants": 1
+      },
+      {
+        "fold": 1,
+        "n_train": 248,
+        "n_val": 70,
+        "n_train_participants": 21,
+        "n_val_participants": 1
+      },
+      {
+        "fold": 2,
+        "n_train": 266,
+        "n_val": 52,
+        "n_train_participants": 18,
+        "n_val_participants": 4
+      },
+      {
+        "fold": 3,
+        "n_train": 265,
+        "n_val": 53,
+        "n_train_participants": 14,
+        "n_val_participants": 8
+      },
+      {
+        "fold": 4,
+        "n_train": 267,
+        "n_val": 51,
+        "n_train_participants": 14,
+        "n_val_participants": 8
+      }
+    ],
+    "imbalance_note": "fold imbalance reported, never tuned using model performance"
+  },
+  "preprocessing": {
+    "pipelines": {
+      "linear": "median impute -> drop constant (VarianceThreshold=0) -> StandardScaler",
+      "tree": "median impute -> drop constant (VarianceThreshold=0)"
+    },
+    "per_fold": [
+      {
+        "fold": 0,
+        "n_in": 128,
+        "n_out": 125,
+        "n_dropped_constant": 3,
+        "n_train": 226,
+        "n_val": 92
+      },
+      {
+        "fold": 1,
+        "n_in": 128,
+        "n_out": 125,
+        "n_dropped_constant": 3,
+        "n_train": 248,
+        "n_val": 70
+      },
+      {
+        "fold": 2,
+        "n_in": 128,
+        "n_out": 125,
+        "n_dropped_constant": 3,
+        "n_train": 266,
+        "n_val": 52
+      },
+      {
+        "fold": 3,
+        "n_in": 128,
+        "n_out": 125,
+        "n_dropped_constant": 3,
+        "n_train": 265,
+        "n_val": 53
+      },
+      {
+        "fold": 4,
+        "n_in": 128,
+        "n_out": 125,
+        "n_dropped_constant": 3,
+        "n_train": 267,
+        "n_val": 51
+      }
+    ],
+    "holdout": {
+      "n_in": 128,
+      "n_out": 125,
+      "n_dropped_constant": 3
+    },
+    "fit_on_training_only": true,
+    "handle_all_missing_columns": "SimpleImputer(keep_empty_features=True) keeps the column set stable",
+    "feature_names_preserved": true
+  },
+  "validation": {
+    "holdout_dev_overlap": [],
+    "holdout_assessment_fraction": 0.1825,
+    "participants_in_multiple_folds": 0,
+    "dev_assessments": 318,
+    "dev_assessments_assigned": 318,
+    "nonfinite_outputs": {},
+    "scaler_fit_on_train_only_max_abs_diff": 0.0,
+    "splits_reproducible": true,
+    "fold_input_feature_counts": [
+      128
+    ],
+    "holdout_input_feature_count": 128,
+    "problems": [],
+    "passed": true
+  },
+  "validation_status": {
+    "group_separation": "PASS",
+    "fold_coverage": "PASS",
+    "finite_outputs": "PASS",
+    "feature_consistency": "PASS",
+    "reproducibility": "PASS",
+    "leakage_prevention": "PASS"
+  },
+  "leakage_controls": {
+    "predictors_exclude_ids_target_metadata": true,
+    "preprocessing_fit_on_training_fold_only": true,
+    "no_correlated_feature_removal": true,
+    "no_supervised_feature_selection": true,
+    "no_model_trained": true,
+    "participant_level_artifacts_gitignored": true
+  },
+  "evaluation_plan": {
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "R2",
+      "Spearman"
+    ],
+    "aggregation": [
+      "participant-macro: mean of per-participant metrics (each participant weighted equally)",
+      "assessment-weighted: pooled over all assessments (dense participants weighted more)"
+    ],
+    "rule": "Report BOTH participant-macro and assessment-weighted metrics at modelling time; they diverge when participants have unequal assessment counts. Planned only - no model is trained in Phase 5."
+  },
+  "limitations": [
+    "No model is trained in Phase 5; these are reusable preprocessing/validation utilities.",
+    "Sensor-clock alignment and EnergyExpenditure/GalvanicSkinResponse units remain UNVERIFIED.",
+    "Holdout is a single deterministic participant-disjoint split; no performance-based tuning.",
+    "Per-participant assessment counts are highly skewed; the group-size-aware rule caps single-participant dominance but the holdout still mixes participants with unequal assessment weight, so evaluation must report both participant-macro and assessment-weighted metrics (see evaluation_plan).",
+    "Missing values are imputed per training fold (median); no global imputation."
+  ],
+  "git": {
+    "head": "c289b8dd98ab23579c65869f3ff02bf07c11d9b1",
+    "branch_status": "## main...origin/main\n M docs/ROADMAP.md\n?? reports/phase5_ml_preprocessing_report.json\n?? reports/phase5_ml_preprocessing_report.md\n?? scripts/build_ml_splits.py\n?? src/fatigue/models/__init__.py\n?? src/fatigue/models/preprocessing.py\n?? tests/test_preprocessing.py"
+  }
+}
