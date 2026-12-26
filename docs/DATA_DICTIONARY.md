@@ -543,3 +543,82 @@ time; `del` between files).
 - **Q5 sparsity:** only 167 "sport today" responses → limited as a feature/target.
 - **Eligibility < paper count (389 vs 406)** by design (leak-free rule); not an error.
 - **`EnergyExpenditure` / `GalvanicSkinResponse` units remain unverified.**
+
+---
+
+## 11. Phase 3 — exploratory data analysis outcomes
+
+Phase 3 is a **read-only, descriptive** pass over the Phase-2 outputs (no feature
+engineering, no model training, no data modification). Logic lives in
+`src/fatigue/data/eda.py`; the driver is `scripts/run_eda.py`.
+
+### 11.1 Granularities kept distinct
+| Granularity | Count | Independent? |
+|---|---:|---|
+| Minute-level cleaned sensor rows | 621,455 | **No** (repeated measures) |
+| Participant-day rows | 477 | No (repeats within participants) |
+| Eligible assessments (Q1, sensor=UTC) | **389** | Analysis unit |
+- Minute-level rows feed **distribution summaries only**; the participant-day is
+  the unit of analysis for anything involving the target.
+
+### 11.2 Target analysis (eligible set)
+- **Q1** (primary, genuine 1–10): n = 389; mean = 3.80; median = 4; std = 2.10;
+  min = 1; max = 10; skew = +0.50; floor (score = 1) = 15.4 %;
+  participant-level ICC(1,1) ≈ 0.42 → repeated days are **not** independent.
+- **Q2** (Better/Same/Worse) treated as nominal 3-class; **Q3/Q4** are genuine
+  5-level ordinal scales (Never..Always), order preserved; **Q5** is a sparse
+  binary target (answered on a subset of days).
+- **Alignment feasibility is reported separately from valid labels** and the two
+  are never conflated; no label threshold is invented.
+
+### 11.3 Missingness & coverage
+- Per-channel missingness is reported for all 12 channels **including the
+  categorical `ActivityClass`**.
+- Fully-empty runs are **PRESUMED (not confirmed) non-wear** — the archive has no
+  wear flag; no claim of randomness is made.
+- The **≥ 20 % pre-assessment coverage** rule selects well-covered days, so the
+  eligible sample is coverage-dependent (excluded days with a valid label are
+  systematically less covered). The 20 % threshold is **primary**; alternatives
+  (10/15/25/30 %) are shown for robustness only and are never optimised against
+  any outcome.
+
+### 11.4 Sensitivity
+- **Timezone:** sensor = UTC → **389**; sensor = subject-local → **399**. The two
+  assessment-level sets are **NOT nested** (they share 388; 1 is UTC-only, 11
+  local-only) because the coverage denominator differs between bases; both are
+  leak-free at the observation level.
+- **Zero masking** (retain-vs-mask) distribution shifts are reported per channel;
+  unchanged eligibility ≠ unchanged feature distributions or model performance.
+
+### 11.5 Statistical stance
+All associations are **EXPLORATORY, not confirmatory**. Spearman and Pearson are
+reported side by side; uncertainty uses a **participant-clustered bootstrap**
+(whole-participant resampling) and multiple comparisons use **Benjamini-Hochberg
+FDR**. Pearson is **never** applied to `ActivityClass` codes. No feature is
+removed automatically; the effective independent sample is ≈ participants.
+
+### 11.6 Outputs & privacy
+| Path | Content |
+|---|---|
+| `reports/phase3_eda_report.md` / `.json` | aggregate, privacy-reviewed report |
+| `reports/figures/phase3_*.png` | 10 aggregate, publishable figures |
+| `data/interim/phase3_local_eda/participant_analysis.json` | local per-subject detail (gitignored) |
+| `data/interim/phase3_local_eda/sensor_per_subject.json` | local per-subject stream summaries (gitignored) |
+| `data/interim/phase3_local_eda/figures/local_*.png` | local per-subject figures (gitignored) |
+
+The same **aggregate-only** privacy policy as Phases 1–2 applies: public reports
+carry no participant ids, filenames or per-subject statistics; every
+participant-level artefact is written to gitignored `data/interim/` and is never
+published.
+
+### 11.7 Runtime & memory
+Full EDA: **~62 s wall-clock** on the Intel Core Ultra 5 125H / ~8 GB laptop
+(participant-by-participant streaming). Peak *traced* Python memory ≈ 96 MB;
+peak *process* RSS ≈ 419 MB. The one-file-at-a-time strategy is preserved.
+
+### 11.8 Remaining limitations (Phase 3)
+- Sensor-clock alignment remains **UNVERIFIED**; timezone uncertainty preserved.
+- `EnergyExpenditure` / `GalvanicSkinResponse` units remain **UNVERIFIED**.
+- Fully-empty rows are **presumed**, not confirmed, non-wear.
+- All EDA associations are **exploratory**; supervised feature selection must
+  happen **inside training folds** in Phase 4.

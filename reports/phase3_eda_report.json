@@ -1,0 +1,2018 @@
+{
+  "phase": 3,
+  "generated_by": "scripts/run_eda.py",
+  "prerequisites": {
+    "participant_day_exists": true,
+    "pro_clean_exists": true,
+    "day_coverage_exists": true,
+    "phase2_report_exists": true,
+    "n_cleaned_sensor_files": 28,
+    "n_eligible_assessments": 389,
+    "n_eligible_subjects": 27,
+    "n_participant_days": 477,
+    "passed": true,
+    "problems": []
+  },
+  "summary": {
+    "n_participant_days": 477,
+    "n_eligible_assessments": 389,
+    "n_eligible_subjects": 27,
+    "n_eligible_sensor_local": 399,
+    "n_participants_with_data": 28,
+    "n_channels": 12,
+    "n_rows_cleaned_total": 621455,
+    "runtime_seconds": 57.74,
+    "traced_peak_memory_mb": 96.4,
+    "process_peak_rss_mb": 418.7,
+    "raw_checksums_all_verified": true
+  },
+  "integrity": {
+    "n_files_checked": 29,
+    "n_match": 29,
+    "n_mismatch": 0,
+    "n_no_official": 0,
+    "all_verified": true
+  },
+  "dataset_overview": {
+    "granularities": {
+      "minute_level_sensor_rows_cleaned": 621455,
+      "participant_day_rows": 477,
+      "assessment_level_eligible": 389,
+      "note": "Three granularities are distinct: minute-level sensor rows are NOT independent observations; the participant-day (assessment) table is the unit of analysis for anything involving the target."
+    },
+    "questionnaire": {
+      "n_pro_rows": 2271,
+      "n_questions": 5,
+      "answers_per_question": {
+        "Q1": 526,
+        "Q2": 526,
+        "Q3": 526,
+        "Q4": 526,
+        "Q5": 167
+      },
+      "n_participants_with_pro": 28
+    },
+    "participant_days": {
+      "n_rows": 477,
+      "n_participants": 28,
+      "n_with_valid_q1": 476,
+      "n_eligible_q1": 389,
+      "n_eligible_q1_sensor_local": 399,
+      "n_with_sensor_day": 450
+    },
+    "recording": {
+      "n_subject_days_recorded": 973,
+      "n_subject_days_with_data": 563,
+      "sampling": {
+        "n_subject_files": 28,
+        "median_inter_row_gap_min": 1.0,
+        "min_inter_row_gap_min": 1.0,
+        "max_inter_row_gap_min": 1.0,
+        "nominal_resolution_min": 1
+      },
+      "median_day_duration_hours": 23.9833,
+      "median_day_rows": 1440.0,
+      "units_note": "Sensor units are documented in docs/DATA_DICTIONARY.md; EnergyExpenditure and GalvanicSkinResponse units remain UNVERIFIED."
+    },
+    "target_availability": {
+      "Q1": 476,
+      "Q2": 476,
+      "Q3": 475,
+      "Q4": 475,
+      "Q5": 148
+    }
+  },
+  "targets": {
+    "Q1": {
+      "all_valid_q1_days": {
+        "n": 476,
+        "frequency": {
+          "1": 69,
+          "2": 79,
+          "3": 85,
+          "4": 74,
+          "5": 66,
+          "6": 49,
+          "7": 29,
+          "8": 17,
+          "9": 6,
+          "10": 2
+        },
+        "mean": 3.813,
+        "median": 4.0,
+        "std": 2.0634,
+        "mode": 3.0,
+        "min": 1.0,
+        "q1": 2.0,
+        "q3": 5.0,
+        "max": 10.0,
+        "iqr": 3.0,
+        "skew": 0.4978,
+        "kurtosis": -0.437,
+        "within_scale_1_10": true,
+        "floor_frac_at_1": 0.145,
+        "ceiling_frac_at_10": 0.0042
+      },
+      "eligible_days": {
+        "n": 389,
+        "frequency": {
+          "1": 60,
+          "2": 65,
+          "3": 67,
+          "4": 60,
+          "5": 48,
+          "6": 45,
+          "7": 23,
+          "8": 14,
+          "9": 5,
+          "10": 2
+        },
+        "mean": 3.8021,
+        "median": 4.0,
+        "std": 2.098,
+        "mode": 3.0,
+        "min": 1.0,
+        "q1": 2.0,
+        "q3": 5.0,
+        "max": 10.0,
+        "iqr": 3.0,
+        "skew": 0.5028,
+        "kurtosis": -0.4676,
+        "within_scale_1_10": true,
+        "floor_frac_at_1": 0.1542,
+        "ceiling_frac_at_10": 0.0051
+      },
+      "participant_level": {
+        "n_participants": 28,
+        "participant_mean_stats": {
+          "n": 28,
+          "mean": 3.7842,
+          "std": 1.844,
+          "min": 1.5,
+          "q1": 2.2812,
+          "median": 3.4762,
+          "q3": 5.0052,
+          "max": 7.8571,
+          "iqr": 2.724,
+          "skew": 0.5894,
+          "kurtosis": -0.5637
+        },
+        "participant_std_stats": {
+          "n": 28,
+          "mean": 1.3595,
+          "std": 0.6446,
+          "min": 0.583,
+          "q1": 0.7559,
+          "median": 1.168,
+          "q3": 1.8274,
+          "max": 2.7386,
+          "iqr": 1.0714,
+          "skew": 0.7027,
+          "kurtosis": -0.6086
+        },
+        "icc": {
+          "icc_1_1": 0.4213,
+          "n_groups": 28,
+          "mean_group_size": 17.0,
+          "ms_between": 33.4315,
+          "ms_within": 2.4994
+        },
+        "note": "Participant mean fatigue varies substantially between people and each participant repeats within themselves: repeated days are NOT independent and participant-grouped validation is required."
+      },
+      "repeat_structure": {
+        "days_with_repeated_answers": 45,
+        "days_with_conflicting_answers": 28
+      },
+      "numeric_scale": "1-10 (verified, unchanged)"
+    },
+    "Q2": {
+      "all_answers": {
+        "counts": {
+          "Same": 177,
+          "Better": 172,
+          "Worse": 127
+        },
+        "n_valid": 476,
+        "labels": [
+          "Better",
+          "Same",
+          "Worse"
+        ]
+      },
+      "eligible": {
+        "counts": {
+          "Better": 147,
+          "Same": 139,
+          "Worse": 102
+        },
+        "n_valid": 388,
+        "labels": [
+          "Better",
+          "Same",
+          "Worse"
+        ]
+      },
+      "is_ordinal": false,
+      "note": "Better/Same/Worse is nominal-trend; treated as a 3-class target."
+    },
+    "Q3": {
+      "all_answers": {
+        "n": 475,
+        "distribution_ordinal_0_4": {
+          "0": 126,
+          "1": 242,
+          "2": 78,
+          "3": 22,
+          "4": 7
+        }
+      },
+      "eligible": {
+        "n": 388,
+        "distribution_ordinal_0_4": {
+          "0": 116,
+          "1": 193,
+          "2": 58,
+          "3": 15,
+          "4": 6
+        }
+      },
+      "scale": {
+        "0": "Never",
+        "1": "Sometimes",
+        "2": "Regularly",
+        "3": "Often",
+        "4": "Always"
+      },
+      "is_ordinal": true,
+      "note": "Genuine 5-level ordinal scale (Never..Always); order preserved."
+    },
+    "Q4": {
+      "all_answers": {
+        "n": 475,
+        "distribution_ordinal_0_4": {
+          "0": 166,
+          "1": 198,
+          "2": 70,
+          "3": 35,
+          "4": 6
+        }
+      },
+      "eligible": {
+        "n": 388,
+        "distribution_ordinal_0_4": {
+          "0": 140,
+          "1": 160,
+          "2": 55,
+          "3": 28,
+          "4": 5
+        }
+      },
+      "scale": {
+        "0": "Never",
+        "1": "Sometimes",
+        "2": "Regularly",
+        "3": "Often",
+        "4": "Always"
+      },
+      "is_ordinal": true,
+      "note": "Genuine 5-level ordinal scale (Never..Always); order preserved."
+    },
+    "Q5": {
+      "all_answers": {
+        "counts": {
+          "No": 76,
+          "Yes": 72
+        },
+        "n_valid": 148,
+        "labels": [
+          "No",
+          "Yes"
+        ]
+      },
+      "eligible": {
+        "counts": {
+          "Yes": 68,
+          "No": 66
+        },
+        "n_valid": 134,
+        "labels": [
+          "No",
+          "Yes"
+        ]
+      },
+      "is_ordinal": false,
+      "note": "Sparse binary target (answered on a subset of days)."
+    },
+    "alignment_feasibility": {
+      "Q1": {
+        "subject_days_with_answer": 477,
+        "valid_label_rows": 476,
+        "invalid_or_missing_label_rows": 1
+      },
+      "Q2": {
+        "subject_days_with_answer": 477,
+        "valid_label_rows": 476,
+        "invalid_or_missing_label_rows": 1
+      },
+      "Q3": {
+        "subject_days_with_answer": 477,
+        "valid_label_rows": 475,
+        "invalid_or_missing_label_rows": 2
+      },
+      "Q4": {
+        "subject_days_with_answer": 477,
+        "valid_label_rows": 475,
+        "invalid_or_missing_label_rows": 2
+      },
+      "Q5": {
+        "subject_days_with_answer": 152,
+        "valid_label_rows": 148,
+        "invalid_or_missing_label_rows": 4
+      }
+    },
+    "note": "Alignment feasibility counts days that have that question answered at all; valid-label counts additionally require an in-range label. They are reported separately and never conflated. No label thresholds are invented."
+  },
+  "univariate_sensor": {
+    "channels": {
+      "ActivityCounts": {
+        "n": 621455,
+        "mean": 2.0443,
+        "std": 3.5535,
+        "min": 0.7843,
+        "q1": 0.7843,
+        "median": 0.7843,
+        "q3": 1.5686,
+        "max": 89.0196,
+        "iqr": 0.7843,
+        "skew": 7.3362,
+        "kurtosis": 82.2382,
+        "unit": "unitless",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 0,
+        "missing_pct_pooled": 0.0,
+        "zeros_present": 0
+      },
+      "Barometer": {
+        "n": 614621,
+        "mean": 982.6177,
+        "std": 16.8968,
+        "min": 900.0,
+        "q1": 975.55,
+        "median": 982.5,
+        "q3": 989.3,
+        "max": 1044.25,
+        "iqr": 13.75,
+        "skew": -0.671,
+        "kurtosis": 4.2576,
+        "unit": "hPa (mbar)",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 6834,
+        "missing_pct_pooled": 1.1,
+        "zeros_present": 0
+      },
+      "BloodPerfusion": {
+        "n": 598227,
+        "mean": 0.5523,
+        "std": 0.377,
+        "min": 0.005,
+        "q1": 0.28,
+        "median": 0.46,
+        "q3": 0.725,
+        "max": 2.55,
+        "iqr": 0.445,
+        "skew": 1.5542,
+        "kurtosis": 3.5598,
+        "unit": "unitless (% change)",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 23228,
+        "missing_pct_pooled": 3.738,
+        "zeros_present": 0
+      },
+      "BloodPulseWave": {
+        "n": 594089,
+        "mean": 2.4287,
+        "std": 0.6902,
+        "min": 0.17,
+        "q1": 1.91,
+        "median": 2.32,
+        "q3": 2.83,
+        "max": 5.0,
+        "iqr": 0.92,
+        "skew": 0.7888,
+        "kurtosis": 0.5383,
+        "unit": "unitless",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 27366,
+        "missing_pct_pooled": 4.404,
+        "zeros_present": 0
+      },
+      "EnergyExpenditure": {
+        "n": 621436,
+        "mean": 2015.7475,
+        "std": 1665.0044,
+        "min": 16.0,
+        "q1": 1330.9958,
+        "median": 1330.9958,
+        "q3": 1911.8987,
+        "max": 22682.8379,
+        "iqr": 580.9028,
+        "skew": 3.0871,
+        "kurtosis": 11.4966,
+        "unit": "kCal/day (nominal)",
+        "unit_status": "UNVERIFIED",
+        "missing_in_cleaned_rows": 19,
+        "missing_pct_pooled": 0.003,
+        "zeros_present": 0
+      },
+      "GalvanicSkinResponse": {
+        "n": 437659,
+        "mean": 2.0444,
+        "std": 1.1982,
+        "min": 0.1047,
+        "q1": 1.1059,
+        "median": 1.8146,
+        "q3": 2.7911,
+        "max": 5.0,
+        "iqr": 1.6852,
+        "skew": 0.6584,
+        "kurtosis": -0.3942,
+        "unit": "uS (assumed)",
+        "unit_status": "UNVERIFIED",
+        "missing_in_cleaned_rows": 183796,
+        "missing_pct_pooled": 29.575,
+        "zeros_present": 0
+      },
+      "HR": {
+        "n": 608626,
+        "mean": 71.0731,
+        "std": 17.875,
+        "min": 34.2667,
+        "q1": 58.9324,
+        "median": 68.4735,
+        "q3": 79.2283,
+        "max": 186.6306,
+        "iqr": 20.2959,
+        "skew": 1.3408,
+        "kurtosis": 3.1559,
+        "unit": "bpm",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 12829,
+        "missing_pct_pooled": 2.064,
+        "zeros_present": 0
+      },
+      "HRV": {
+        "n": 529561,
+        "mean": 45.0356,
+        "std": 18.0587,
+        "min": 0.2833,
+        "q1": 32.3667,
+        "median": 42.4167,
+        "q3": 54.85,
+        "max": 140.0,
+        "iqr": 22.4833,
+        "skew": 0.89,
+        "kurtosis": 1.1789,
+        "unit": "ms (RMSSD)",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 91894,
+        "missing_pct_pooled": 14.787,
+        "zeros_present": 0
+      },
+      "RESP": {
+        "n": 595593,
+        "mean": 16.3381,
+        "std": 4.0901,
+        "min": 2.0,
+        "q1": 13.7864,
+        "median": 15.7312,
+        "q3": 18.0825,
+        "max": 40.0,
+        "iqr": 4.2961,
+        "skew": 1.4453,
+        "kurtosis": 4.4059,
+        "unit": "breaths/min",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 25862,
+        "missing_pct_pooled": 4.162,
+        "zeros_present": 0
+      },
+      "Steps": {
+        "n": 620488,
+        "mean": 5.3914,
+        "std": 20.1896,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "max": 189.0,
+        "iqr": 0.0,
+        "skew": 4.3939,
+        "kurtosis": 20.1046,
+        "unit": "steps/min",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 967,
+        "missing_pct_pooled": 0.156,
+        "zeros_present": 557164
+      },
+      "SkinTemperature": {
+        "n": 621440,
+        "mean": 34.1026,
+        "std": 2.2593,
+        "min": 13.41,
+        "q1": 33.13,
+        "median": 34.44,
+        "q3": 35.53,
+        "max": 51.645,
+        "iqr": 2.4,
+        "skew": -1.6253,
+        "kurtosis": 5.1879,
+        "unit": "degC",
+        "unit_status": "verified",
+        "missing_in_cleaned_rows": 15,
+        "missing_pct_pooled": 0.002,
+        "zeros_present": 0
+      }
+    },
+    "activity_class": {
+      "counts": {
+        "0": 4545,
+        "1": 370308,
+        "9": 73751,
+        "10": 31330,
+        "11": 17369,
+        "12": 23109
+      },
+      "labels": {
+        "0": "undefined",
+        "1": "resting",
+        "9": "other",
+        "10": "biking",
+        "11": "running",
+        "12": "walking"
+      }
+    }
+  },
+  "missingness": {
+    "per_channel_missingness": {
+      "ActivityCounts": {
+        "missing": 0,
+        "missing_pct": 0.0
+      },
+      "Barometer": {
+        "missing": 6834,
+        "missing_pct": 1.1
+      },
+      "BloodPerfusion": {
+        "missing": 23228,
+        "missing_pct": 3.738
+      },
+      "BloodPulseWave": {
+        "missing": 27366,
+        "missing_pct": 4.404
+      },
+      "EnergyExpenditure": {
+        "missing": 19,
+        "missing_pct": 0.003
+      },
+      "GalvanicSkinResponse": {
+        "missing": 183796,
+        "missing_pct": 29.575
+      },
+      "HR": {
+        "missing": 12829,
+        "missing_pct": 2.064
+      },
+      "HRV": {
+        "missing": 91894,
+        "missing_pct": 14.787
+      },
+      "RESP": {
+        "missing": 25862,
+        "missing_pct": 4.162
+      },
+      "Steps": {
+        "missing": 967,
+        "missing_pct": 0.156
+      },
+      "SkinTemperature": {
+        "missing": 15,
+        "missing_pct": 0.002
+      },
+      "ActivityClass": {
+        "missing": 101043,
+        "missing_pct": 16.259
+      }
+    },
+    "n_cleaned_rows": 621455,
+    "presumed_nonwear": {
+      "recorded_rows": 1355475,
+      "empty_rows": 734020,
+      "empty_pct": 54.1522,
+      "confirmed_nonwear": false,
+      "note": "The archive ships NO wear flag; fully-empty runs are PRESUMED (not confirmed) non-wear. No claim of randomness is made."
+    },
+    "pre_assessment_coverage": {
+      "all_participant_days": {
+        "n": 468,
+        "mean": 0.6989,
+        "std": 0.3528,
+        "min": 0.0,
+        "q1": 0.5308,
+        "median": 0.8855,
+        "q3": 0.9437,
+        "max": 1.0556,
+        "iqr": 0.413,
+        "skew": -1.1305,
+        "kurtosis": -0.2941
+      },
+      "eligible": {
+        "n": 389,
+        "mean": 0.8363,
+        "std": 0.188,
+        "min": 0.2036,
+        "q1": 0.805,
+        "median": 0.9099,
+        "q3": 0.9566,
+        "max": 1.0556,
+        "iqr": 0.1516,
+        "skew": -1.6155,
+        "kurtosis": 1.7937
+      },
+      "excluded_with_valid_label": {
+        "n": 78,
+        "mean": 0.011,
+        "std": 0.0383,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "max": 0.1853,
+        "iqr": 0.0,
+        "skew": 3.7714,
+        "kurtosis": 13.4276
+      },
+      "by_fatigue_score": {
+        "1": {
+          "n": 60,
+          "mean_coverage": 0.8197,
+          "median_coverage": 0.8852
+        },
+        "2": {
+          "n": 65,
+          "mean_coverage": 0.7952,
+          "median_coverage": 0.91
+        },
+        "3": {
+          "n": 67,
+          "mean_coverage": 0.8545,
+          "median_coverage": 0.9117
+        },
+        "4": {
+          "n": 60,
+          "mean_coverage": 0.8744,
+          "median_coverage": 0.9136
+        },
+        "5": {
+          "n": 48,
+          "mean_coverage": 0.8446,
+          "median_coverage": 0.9049
+        },
+        "6": {
+          "n": 45,
+          "mean_coverage": 0.852,
+          "median_coverage": 0.9294
+        },
+        "7": {
+          "n": 23,
+          "mean_coverage": 0.8112,
+          "median_coverage": 0.8967
+        },
+        "8": {
+          "n": 14,
+          "mean_coverage": 0.7933,
+          "median_coverage": 0.9057
+        },
+        "9": {
+          "n": 5,
+          "mean_coverage": 0.9766,
+          "median_coverage": 0.9918
+        },
+        "10": {
+          "n": 2,
+          "mean_coverage": 0.5975,
+          "median_coverage": 0.5975
+        }
+      },
+      "across_participant_means": {
+        "n_participants": 27,
+        "mean_of_means": 0.8016,
+        "std_of_means": 0.1216,
+        "min": 0.3733,
+        "max": 0.9558
+      }
+    },
+    "selection_bias_20pct": {
+      "eligible": 389,
+      "excluded_with_valid_label": 87,
+      "mean_coverage_eligible": 0.8363,
+      "mean_coverage_excluded": 0.011,
+      "note": "The >=20% rule selects well-covered days; excluded days with a valid label are systematically less covered, so coverage is not ignorable. Whether this biases associations is assessed in the sensitivity section."
+    }
+  },
+  "assessment_feature_summary": {
+    "n_assessments": 389,
+    "n_participants": 27,
+    "coverage_of_window": {
+      "n": 389,
+      "mean": 0.8363,
+      "std": 0.188,
+      "min": 0.2036,
+      "q1": 0.805,
+      "median": 0.9099,
+      "q3": 0.9566,
+      "max": 1.0556,
+      "iqr": 0.1516,
+      "skew": -1.6155,
+      "kurtosis": 1.7937
+    },
+    "per_channel": {
+      "ActivityCounts": {
+        "mean_of_assessment_means": 1.9794,
+        "median_of_assessment_means": 1.812,
+        "assessment_sd": 0.7764,
+        "min": 0.7876,
+        "max": 6.4896,
+        "n_nonmissing_assessments": 389
+      },
+      "Barometer": {
+        "mean_of_assessment_means": 982.1339,
+        "median_of_assessment_means": 981.394,
+        "assessment_sd": 16.3339,
+        "min": 901.3886,
+        "max": 1029.254,
+        "n_nonmissing_assessments": 389
+      },
+      "BloodPerfusion": {
+        "mean_of_assessment_means": 0.5502,
+        "median_of_assessment_means": 0.503,
+        "assessment_sd": 0.2522,
+        "min": 0.085,
+        "max": 1.8409,
+        "n_nonmissing_assessments": 388
+      },
+      "BloodPulseWave": {
+        "mean_of_assessment_means": 2.4161,
+        "median_of_assessment_means": 2.3548,
+        "assessment_sd": 0.4534,
+        "min": 1.6112,
+        "max": 4.5723,
+        "n_nonmissing_assessments": 388
+      },
+      "EnergyExpenditure": {
+        "mean_of_assessment_means": 1884.3514,
+        "median_of_assessment_means": 1564.2654,
+        "assessment_sd": 854.111,
+        "min": 957.3387,
+        "max": 6407.7114,
+        "n_nonmissing_assessments": 389
+      },
+      "GalvanicSkinResponse": {
+        "mean_of_assessment_means": 2.2586,
+        "median_of_assessment_means": 2.0604,
+        "assessment_sd": 1.0122,
+        "min": 0.3931,
+        "max": 4.9935,
+        "n_nonmissing_assessments": 357
+      },
+      "HR": {
+        "mean_of_assessment_means": 70.1858,
+        "median_of_assessment_means": 70.0272,
+        "assessment_sd": 9.6205,
+        "min": 46.8264,
+        "max": 110.7463,
+        "n_nonmissing_assessments": 389
+      },
+      "HRV": {
+        "mean_of_assessment_means": 46.1314,
+        "median_of_assessment_means": 45.126,
+        "assessment_sd": 13.2419,
+        "min": 18.4687,
+        "max": 101.93,
+        "n_nonmissing_assessments": 388
+      },
+      "RESP": {
+        "mean_of_assessment_means": 16.2137,
+        "median_of_assessment_means": 15.9879,
+        "assessment_sd": 2.1378,
+        "min": 10.375,
+        "max": 24.7007,
+        "n_nonmissing_assessments": 389
+      },
+      "Steps": {
+        "mean_of_assessment_means": 5.3638,
+        "median_of_assessment_means": 4.3137,
+        "assessment_sd": 4.5365,
+        "min": 0.0,
+        "max": 29.3915,
+        "n_nonmissing_assessments": 389
+      },
+      "SkinTemperature": {
+        "mean_of_assessment_means": 34.1063,
+        "median_of_assessment_means": 34.241,
+        "assessment_sd": 1.378,
+        "min": 22.2391,
+        "max": 37.6819,
+        "n_nonmissing_assessments": 389
+      }
+    },
+    "note": "These are TEMPORARY assessment-aligned summaries used only for EDA inspection; they are not a persisted feature table."
+  },
+  "bivariate": {
+    "Q1_vs_channel_mean": {
+      "ActivityCounts_mean": {
+        "n": 389,
+        "spearman_rho": 0.0136,
+        "spearman_p": 0.788834,
+        "pearson_r": -0.0349,
+        "pearson_p": 0.492411,
+        "spearman_p_bh": 0.788834
+      },
+      "Barometer_mean": {
+        "n": 389,
+        "spearman_rho": 0.2117,
+        "spearman_p": 2.5e-05,
+        "pearson_r": 0.1963,
+        "pearson_p": 9.7e-05,
+        "spearman_p_bh": 9.2e-05
+      },
+      "BloodPerfusion_mean": {
+        "n": 388,
+        "spearman_rho": 0.1813,
+        "spearman_p": 0.000331,
+        "pearson_r": 0.1517,
+        "pearson_p": 0.002739,
+        "spearman_p_bh": 0.000728
+      },
+      "BloodPulseWave_mean": {
+        "n": 388,
+        "spearman_rho": -0.2848,
+        "spearman_p": 0.0,
+        "pearson_r": -0.2355,
+        "pearson_p": 3e-06,
+        "spearman_p_bh": 0.0
+      },
+      "EnergyExpenditure_mean": {
+        "n": 389,
+        "spearman_rho": -0.0364,
+        "spearman_p": 0.473844,
+        "pearson_r": 0.0156,
+        "pearson_p": 0.758809,
+        "spearman_p_bh": 0.521228
+      },
+      "GalvanicSkinResponse_mean": {
+        "n": 357,
+        "spearman_rho": -0.2005,
+        "spearman_p": 0.000137,
+        "pearson_r": -0.2084,
+        "pearson_p": 7.3e-05,
+        "spearman_p_bh": 0.000377
+      },
+      "HR_mean": {
+        "n": 389,
+        "spearman_rho": -0.1623,
+        "spearman_p": 0.001316,
+        "pearson_r": -0.1219,
+        "pearson_p": 0.01611,
+        "spearman_p_bh": 0.002413
+      },
+      "HRV_mean": {
+        "n": 388,
+        "spearman_rho": 0.0843,
+        "spearman_p": 0.097417,
+        "pearson_r": 0.0269,
+        "pearson_p": 0.597555,
+        "spearman_p_bh": 0.153084
+      },
+      "RESP_mean": {
+        "n": 389,
+        "spearman_rho": -0.2385,
+        "spearman_p": 2e-06,
+        "pearson_r": -0.1826,
+        "pearson_p": 0.000294,
+        "spearman_p_bh": 1.1e-05
+      },
+      "Steps_mean": {
+        "n": 389,
+        "spearman_rho": 0.0668,
+        "spearman_p": 0.1885,
+        "pearson_r": 0.0734,
+        "pearson_p": 0.148468,
+        "spearman_p_bh": 0.230389
+      },
+      "SkinTemperature_mean": {
+        "n": 389,
+        "spearman_rho": -0.076,
+        "spearman_p": 0.134333,
+        "pearson_r": -0.0328,
+        "pearson_p": 0.518369,
+        "spearman_p_bh": 0.184708
+      }
+    },
+    "Q3_vs_channel_mean": {
+      "ActivityCounts_mean": {
+        "n": 388,
+        "spearman_rho": 0.0798,
+        "spearman_p": 0.116771
+      },
+      "Barometer_mean": {
+        "n": 388,
+        "spearman_rho": 0.1049,
+        "spearman_p": 0.038807
+      },
+      "BloodPerfusion_mean": {
+        "n": 387,
+        "spearman_rho": 0.0667,
+        "spearman_p": 0.190178
+      },
+      "BloodPulseWave_mean": {
+        "n": 387,
+        "spearman_rho": -0.2381,
+        "spearman_p": 2e-06
+      },
+      "EnergyExpenditure_mean": {
+        "n": 388,
+        "spearman_rho": 0.0773,
+        "spearman_p": 0.12844
+      },
+      "GalvanicSkinResponse_mean": {
+        "n": 356,
+        "spearman_rho": -0.163,
+        "spearman_p": 0.002037
+      },
+      "HR_mean": {
+        "n": 388,
+        "spearman_rho": -0.1087,
+        "spearman_p": 0.032306
+      },
+      "HRV_mean": {
+        "n": 387,
+        "spearman_rho": 0.1147,
+        "spearman_p": 0.024007
+      },
+      "RESP_mean": {
+        "n": 388,
+        "spearman_rho": -0.185,
+        "spearman_p": 0.000248
+      },
+      "Steps_mean": {
+        "n": 388,
+        "spearman_rho": 0.045,
+        "spearman_p": 0.376267
+      },
+      "SkinTemperature_mean": {
+        "n": 388,
+        "spearman_rho": -0.0515,
+        "spearman_p": 0.311692
+      }
+    },
+    "Q4_vs_channel_mean": {
+      "ActivityCounts_mean": {
+        "n": 388,
+        "spearman_rho": -0.0951,
+        "spearman_p": 0.061271
+      },
+      "Barometer_mean": {
+        "n": 388,
+        "spearman_rho": 0.0968,
+        "spearman_p": 0.056752
+      },
+      "BloodPerfusion_mean": {
+        "n": 387,
+        "spearman_rho": 0.1249,
+        "spearman_p": 0.013917
+      },
+      "BloodPulseWave_mean": {
+        "n": 387,
+        "spearman_rho": -0.2451,
+        "spearman_p": 1e-06
+      },
+      "EnergyExpenditure_mean": {
+        "n": 388,
+        "spearman_rho": 0.0834,
+        "spearman_p": 0.100913
+      },
+      "GalvanicSkinResponse_mean": {
+        "n": 356,
+        "spearman_rho": -0.0883,
+        "spearman_p": 0.096354
+      },
+      "HR_mean": {
+        "n": 388,
+        "spearman_rho": -0.1209,
+        "spearman_p": 0.017197
+      },
+      "HRV_mean": {
+        "n": 387,
+        "spearman_rho": 0.151,
+        "spearman_p": 0.002904
+      },
+      "RESP_mean": {
+        "n": 388,
+        "spearman_rho": -0.1659,
+        "spearman_p": 0.001034
+      },
+      "Steps_mean": {
+        "n": 388,
+        "spearman_rho": -0.0908,
+        "spearman_p": 0.074079
+      },
+      "SkinTemperature_mean": {
+        "n": 388,
+        "spearman_rho": 0.0525,
+        "spearman_p": 0.302035
+      }
+    },
+    "Q2_vs_channel_mean": {
+      "group_counts": {
+        "Better": 148,
+        "Same": 139,
+        "Worse": 102
+      },
+      "per_channel": {
+        "ActivityCounts_mean": {
+          "kruskal_H": 2.923,
+          "p": 0.231885,
+          "n": 389
+        },
+        "Barometer_mean": {
+          "kruskal_H": 10.5102,
+          "p": 0.005221,
+          "n": 389
+        },
+        "BloodPerfusion_mean": {
+          "kruskal_H": 0.8302,
+          "p": 0.66027,
+          "n": 388
+        },
+        "BloodPulseWave_mean": {
+          "kruskal_H": 0.9404,
+          "p": 0.624884,
+          "n": 388
+        },
+        "EnergyExpenditure_mean": {
+          "kruskal_H": 4.4983,
+          "p": 0.10549,
+          "n": 389
+        },
+        "GalvanicSkinResponse_mean": {
+          "kruskal_H": 2.006,
+          "p": 0.366783,
+          "n": 357
+        },
+        "HR_mean": {
+          "kruskal_H": 2.7996,
+          "p": 0.246645,
+          "n": 389
+        },
+        "HRV_mean": {
+          "kruskal_H": 1.3599,
+          "p": 0.50665,
+          "n": 388
+        },
+        "RESP_mean": {
+          "kruskal_H": 0.9852,
+          "p": 0.611026,
+          "n": 389
+        },
+        "Steps_mean": {
+          "kruskal_H": 1.56,
+          "p": 0.458411,
+          "n": 389
+        },
+        "SkinTemperature_mean": {
+          "kruskal_H": 0.6545,
+          "p": 0.720909,
+          "n": 389
+        }
+      }
+    },
+    "Q5_vs_channel_mean": {
+      "group_counts": {
+        "Yes": 68,
+        "No": 66
+      },
+      "per_channel": {
+        "ActivityCounts_mean": {
+          "kruskal_H": 26.0114,
+          "p": 0.0,
+          "n": 134
+        },
+        "Barometer_mean": {
+          "kruskal_H": 0.1114,
+          "p": 0.738547,
+          "n": 134
+        },
+        "BloodPerfusion_mean": {
+          "kruskal_H": 3.3132,
+          "p": 0.068728,
+          "n": 134
+        },
+        "BloodPulseWave_mean": {
+          "kruskal_H": 0.0837,
+          "p": 0.772371,
+          "n": 134
+        },
+        "EnergyExpenditure_mean": {
+          "kruskal_H": 16.0071,
+          "p": 6.3e-05,
+          "n": 134
+        },
+        "GalvanicSkinResponse_mean": {
+          "kruskal_H": 4.8317,
+          "p": 0.027942,
+          "n": 114
+        },
+        "HR_mean": {
+          "kruskal_H": 2.4262,
+          "p": 0.11932,
+          "n": 134
+        },
+        "HRV_mean": {
+          "kruskal_H": 0.3016,
+          "p": 0.582906,
+          "n": 133
+        },
+        "RESP_mean": {
+          "kruskal_H": 1.1888,
+          "p": 0.275562,
+          "n": 134
+        },
+        "Steps_mean": {
+          "kruskal_H": 2.6677,
+          "p": 0.102406,
+          "n": 134
+        },
+        "SkinTemperature_mean": {
+          "kruskal_H": 0.5859,
+          "p": 0.443994,
+          "n": 134
+        }
+      }
+    },
+    "note": "All associations are EXPLORATORY, use each target's own cutoff, and carry NO causal interpretation. Repeated measures are NOT independent: the reported Spearman/Pearson p-values and their BH q-values treat all participant-days as independent, so they are NOT participant-cluster adjusted and MUST be read DESCRIPTIVELY ONLY (no significance claim is made). Participant-clustered uncertainty is provided separately as a whole-participant bootstrap CI in the statistics section."
+  },
+  "multivariate": {
+    "n_assessments": 389,
+    "n_participants": 27,
+    "effective_sample_size_note": "Pairwise complete-case n equals the number of eligible assessments (participant-days). The EFFECTIVE independent sample is smaller because days repeat within participants (~participants, not days).",
+    "spearman_matrix": {
+      "ActivityCounts_mean": {
+        "ActivityCounts_mean": 1.0,
+        "Barometer_mean": -0.0185,
+        "BloodPerfusion_mean": -0.1079,
+        "BloodPulseWave_mean": -0.0599,
+        "EnergyExpenditure_mean": 0.3241,
+        "GalvanicSkinResponse_mean": -0.0788,
+        "HR_mean": 0.3624,
+        "HRV_mean": -0.0886,
+        "RESP_mean": 0.0147,
+        "Steps_mean": 0.7371,
+        "SkinTemperature_mean": -0.1891
+      },
+      "Barometer_mean": {
+        "ActivityCounts_mean": -0.0185,
+        "Barometer_mean": 1.0,
+        "BloodPerfusion_mean": 0.0466,
+        "BloodPulseWave_mean": -0.016,
+        "EnergyExpenditure_mean": -0.1039,
+        "GalvanicSkinResponse_mean": -0.0859,
+        "HR_mean": -0.0045,
+        "HRV_mean": -0.0978,
+        "RESP_mean": 0.0017,
+        "Steps_mean": -0.0484,
+        "SkinTemperature_mean": 0.1173
+      },
+      "BloodPerfusion_mean": {
+        "ActivityCounts_mean": -0.1079,
+        "Barometer_mean": 0.0466,
+        "BloodPerfusion_mean": 1.0,
+        "BloodPulseWave_mean": -0.2212,
+        "EnergyExpenditure_mean": 0.0895,
+        "GalvanicSkinResponse_mean": -0.1881,
+        "HR_mean": -0.219,
+        "HRV_mean": 0.0814,
+        "RESP_mean": -0.0801,
+        "Steps_mean": -0.0406,
+        "SkinTemperature_mean": -0.0888
+      },
+      "BloodPulseWave_mean": {
+        "ActivityCounts_mean": -0.0599,
+        "Barometer_mean": -0.016,
+        "BloodPerfusion_mean": -0.2212,
+        "BloodPulseWave_mean": 1.0,
+        "EnergyExpenditure_mean": -0.1598,
+        "GalvanicSkinResponse_mean": 0.1438,
+        "HR_mean": 0.6654,
+        "HRV_mean": -0.5219,
+        "RESP_mean": 0.6843,
+        "Steps_mean": -0.1036,
+        "SkinTemperature_mean": 0.168
+      },
+      "EnergyExpenditure_mean": {
+        "ActivityCounts_mean": 0.3241,
+        "Barometer_mean": -0.1039,
+        "BloodPerfusion_mean": 0.0895,
+        "BloodPulseWave_mean": -0.1598,
+        "EnergyExpenditure_mean": 1.0,
+        "GalvanicSkinResponse_mean": -0.0875,
+        "HR_mean": 0.1507,
+        "HRV_mean": 0.0118,
+        "RESP_mean": 0.0157,
+        "Steps_mean": 0.2081,
+        "SkinTemperature_mean": -0.1877
+      },
+      "GalvanicSkinResponse_mean": {
+        "ActivityCounts_mean": -0.0788,
+        "Barometer_mean": -0.0859,
+        "BloodPerfusion_mean": -0.1881,
+        "BloodPulseWave_mean": 0.1438,
+        "EnergyExpenditure_mean": -0.0875,
+        "GalvanicSkinResponse_mean": 1.0,
+        "HR_mean": 0.0443,
+        "HRV_mean": -0.1861,
+        "RESP_mean": 0.0547,
+        "Steps_mean": -0.0781,
+        "SkinTemperature_mean": 0.0312
+      },
+      "HR_mean": {
+        "ActivityCounts_mean": 0.3624,
+        "Barometer_mean": -0.0045,
+        "BloodPerfusion_mean": -0.219,
+        "BloodPulseWave_mean": 0.6654,
+        "EnergyExpenditure_mean": 0.1507,
+        "GalvanicSkinResponse_mean": 0.0443,
+        "HR_mean": 1.0,
+        "HRV_mean": -0.5982,
+        "RESP_mean": 0.716,
+        "Steps_mean": 0.2124,
+        "SkinTemperature_mean": -0.0144
+      },
+      "HRV_mean": {
+        "ActivityCounts_mean": -0.0886,
+        "Barometer_mean": -0.0978,
+        "BloodPerfusion_mean": 0.0814,
+        "BloodPulseWave_mean": -0.5219,
+        "EnergyExpenditure_mean": 0.0118,
+        "GalvanicSkinResponse_mean": -0.1861,
+        "HR_mean": -0.5982,
+        "HRV_mean": 1.0,
+        "RESP_mean": -0.532,
+        "Steps_mean": -0.0289,
+        "SkinTemperature_mean": -0.0015
+      },
+      "RESP_mean": {
+        "ActivityCounts_mean": 0.0147,
+        "Barometer_mean": 0.0017,
+        "BloodPerfusion_mean": -0.0801,
+        "BloodPulseWave_mean": 0.6843,
+        "EnergyExpenditure_mean": 0.0157,
+        "GalvanicSkinResponse_mean": 0.0547,
+        "HR_mean": 0.716,
+        "HRV_mean": -0.532,
+        "RESP_mean": 1.0,
+        "Steps_mean": -0.0302,
+        "SkinTemperature_mean": 0.1416
+      },
+      "Steps_mean": {
+        "ActivityCounts_mean": 0.7371,
+        "Barometer_mean": -0.0484,
+        "BloodPerfusion_mean": -0.0406,
+        "BloodPulseWave_mean": -0.1036,
+        "EnergyExpenditure_mean": 0.2081,
+        "GalvanicSkinResponse_mean": -0.0781,
+        "HR_mean": 0.2124,
+        "HRV_mean": -0.0289,
+        "RESP_mean": -0.0302,
+        "Steps_mean": 1.0,
+        "SkinTemperature_mean": -0.1531
+      },
+      "SkinTemperature_mean": {
+        "ActivityCounts_mean": -0.1891,
+        "Barometer_mean": 0.1173,
+        "BloodPerfusion_mean": -0.0888,
+        "BloodPulseWave_mean": 0.168,
+        "EnergyExpenditure_mean": -0.1877,
+        "GalvanicSkinResponse_mean": 0.0312,
+        "HR_mean": -0.0144,
+        "HRV_mean": -0.0015,
+        "RESP_mean": 0.1416,
+        "Steps_mean": -0.1531,
+        "SkinTemperature_mean": 1.0
+      }
+    },
+    "pearson_matrix": {
+      "ActivityCounts_mean": {
+        "ActivityCounts_mean": 1.0,
+        "Barometer_mean": -0.0006,
+        "BloodPerfusion_mean": -0.059,
+        "BloodPulseWave_mean": -0.0368,
+        "EnergyExpenditure_mean": 0.2324,
+        "GalvanicSkinResponse_mean": -0.1281,
+        "HR_mean": 0.38,
+        "HRV_mean": -0.1545,
+        "RESP_mean": 0.0709,
+        "Steps_mean": 0.6547,
+        "SkinTemperature_mean": -0.1016
+      },
+      "Barometer_mean": {
+        "ActivityCounts_mean": -0.0006,
+        "Barometer_mean": 1.0,
+        "BloodPerfusion_mean": -0.0355,
+        "BloodPulseWave_mean": -0.0614,
+        "EnergyExpenditure_mean": -0.0573,
+        "GalvanicSkinResponse_mean": -0.1196,
+        "HR_mean": -0.0177,
+        "HRV_mean": -0.0648,
+        "RESP_mean": -0.0925,
+        "Steps_mean": -0.1022,
+        "SkinTemperature_mean": 0.0919
+      },
+      "BloodPerfusion_mean": {
+        "ActivityCounts_mean": -0.059,
+        "Barometer_mean": -0.0355,
+        "BloodPerfusion_mean": 1.0,
+        "BloodPulseWave_mean": -0.1922,
+        "EnergyExpenditure_mean": 0.2334,
+        "GalvanicSkinResponse_mean": -0.2016,
+        "HR_mean": -0.2207,
+        "HRV_mean": 0.0203,
+        "RESP_mean": -0.0942,
+        "Steps_mean": 0.0481,
+        "SkinTemperature_mean": -0.0707
+      },
+      "BloodPulseWave_mean": {
+        "ActivityCounts_mean": -0.0368,
+        "Barometer_mean": -0.0614,
+        "BloodPerfusion_mean": -0.1922,
+        "BloodPulseWave_mean": 1.0,
+        "EnergyExpenditure_mean": -0.2026,
+        "GalvanicSkinResponse_mean": 0.2035,
+        "HR_mean": 0.6944,
+        "HRV_mean": -0.461,
+        "RESP_mean": 0.6808,
+        "Steps_mean": -0.1124,
+        "SkinTemperature_mean": 0.1374
+      },
+      "EnergyExpenditure_mean": {
+        "ActivityCounts_mean": 0.2324,
+        "Barometer_mean": -0.0573,
+        "BloodPerfusion_mean": 0.2334,
+        "BloodPulseWave_mean": -0.2026,
+        "EnergyExpenditure_mean": 1.0,
+        "GalvanicSkinResponse_mean": -0.143,
+        "HR_mean": 0.0101,
+        "HRV_mean": 0.0746,
+        "RESP_mean": -0.0823,
+        "Steps_mean": 0.0548,
+        "SkinTemperature_mean": -0.1912
+      },
+      "GalvanicSkinResponse_mean": {
+        "ActivityCounts_mean": -0.1281,
+        "Barometer_mean": -0.1196,
+        "BloodPerfusion_mean": -0.2016,
+        "BloodPulseWave_mean": 0.2035,
+        "EnergyExpenditure_mean": -0.143,
+        "GalvanicSkinResponse_mean": 1.0,
+        "HR_mean": 0.0784,
+        "HRV_mean": -0.138,
+        "RESP_mean": 0.1112,
+        "Steps_mean": -0.1167,
+        "SkinTemperature_mean": 0.0209
+      },
+      "HR_mean": {
+        "ActivityCounts_mean": 0.38,
+        "Barometer_mean": -0.0177,
+        "BloodPerfusion_mean": -0.2207,
+        "BloodPulseWave_mean": 0.6944,
+        "EnergyExpenditure_mean": 0.0101,
+        "GalvanicSkinResponse_mean": 0.0784,
+        "HR_mean": 1.0,
+        "HRV_mean": -0.5446,
+        "RESP_mean": 0.7252,
+        "Steps_mean": 0.1682,
+        "SkinTemperature_mean": -0.093
+      },
+      "HRV_mean": {
+        "ActivityCounts_mean": -0.1545,
+        "Barometer_mean": -0.0648,
+        "BloodPerfusion_mean": 0.0203,
+        "BloodPulseWave_mean": -0.461,
+        "EnergyExpenditure_mean": 0.0746,
+        "GalvanicSkinResponse_mean": -0.138,
+        "HR_mean": -0.5446,
+        "HRV_mean": 1.0,
+        "RESP_mean": -0.486,
+        "Steps_mean": -0.048,
+        "SkinTemperature_mean": 0.0394
+      },
+      "RESP_mean": {
+        "ActivityCounts_mean": 0.0709,
+        "Barometer_mean": -0.0925,
+        "BloodPerfusion_mean": -0.0942,
+        "BloodPulseWave_mean": 0.6808,
+        "EnergyExpenditure_mean": -0.0823,
+        "GalvanicSkinResponse_mean": 0.1112,
+        "HR_mean": 0.7252,
+        "HRV_mean": -0.486,
+        "RESP_mean": 1.0,
+        "Steps_mean": -0.0702,
+        "SkinTemperature_mean": 0.0881
+      },
+      "Steps_mean": {
+        "ActivityCounts_mean": 0.6547,
+        "Barometer_mean": -0.1022,
+        "BloodPerfusion_mean": 0.0481,
+        "BloodPulseWave_mean": -0.1124,
+        "EnergyExpenditure_mean": 0.0548,
+        "GalvanicSkinResponse_mean": -0.1167,
+        "HR_mean": 0.1682,
+        "HRV_mean": -0.048,
+        "RESP_mean": -0.0702,
+        "Steps_mean": 1.0,
+        "SkinTemperature_mean": -0.1525
+      },
+      "SkinTemperature_mean": {
+        "ActivityCounts_mean": -0.1016,
+        "Barometer_mean": 0.0919,
+        "BloodPerfusion_mean": -0.0707,
+        "BloodPulseWave_mean": 0.1374,
+        "EnergyExpenditure_mean": -0.1912,
+        "GalvanicSkinResponse_mean": 0.0209,
+        "HR_mean": -0.093,
+        "HRV_mean": 0.0394,
+        "RESP_mean": 0.0881,
+        "Steps_mean": -0.1525,
+        "SkinTemperature_mean": 1.0
+      }
+    },
+    "redundant_pairs_abs_rho_ge_0.8": [],
+    "activity_class_excluded_from_pearson": true,
+    "activity_class_note": "ActivityClass is a CATEGORICAL code (0/1/9/10/11/12); Pearson must not be applied to the codes. Its distribution is reported separately.",
+    "questionnaire_interrelations": {
+      "Q1_vs_Q3": {
+        "n": 388,
+        "spearman_rho": 0.5652,
+        "spearman_p": 0.0
+      },
+      "Q1_vs_Q4": {
+        "n": 388,
+        "spearman_rho": 0.5958,
+        "spearman_p": 0.0
+      },
+      "Q3_vs_Q4": {
+        "n": 388,
+        "spearman_rho": 0.5214,
+        "spearman_p": 0.0
+      }
+    },
+    "q1_by_Q2": {
+      "Better": {
+        "n": 147,
+        "mean_q1": 3.4354
+      },
+      "Same": {
+        "n": 139,
+        "mean_q1": 3.4388
+      },
+      "Worse": {
+        "n": 102,
+        "mean_q1": 4.8529
+      }
+    },
+    "q1_by_Q5": {
+      "No": {
+        "n": 66,
+        "mean_q1": 3.6364
+      },
+      "Yes": {
+        "n": 68,
+        "mean_q1": 3.6471
+      }
+    },
+    "missing_data_handling": "Pairwise complete-case (no imputation).",
+    "note": "Correlations are exploratory; no feature is removed automatically."
+  },
+  "participant_level": {
+    "n_participants": 27,
+    "assessments_per_participant": {
+      "min": 1,
+      "median": 7.0,
+      "mean": 14.4074,
+      "max": 92,
+      "total": 389
+    },
+    "contribution_imbalance": {
+      "largest_participant_share_pct": 23.6504,
+      "n_participants_ge_10pct": 3,
+      "note": "Assessment counts are unequal across participants, so pooled analyses are dominated by long-recording participants."
+    },
+    "between_vs_within": {
+      "participant_mean_q1": {
+        "n": 27,
+        "mean": 3.8483,
+        "std": 2.1182,
+        "min": 1.5,
+        "q1": 2.1875,
+        "median": 3.2857,
+        "q3": 4.8974,
+        "max": 10.0,
+        "iqr": 2.7099,
+        "skew": 1.1325,
+        "kurtosis": 1.3309
+      },
+      "participant_std_q1": {
+        "n": 26,
+        "mean": 1.2996,
+        "std": 0.607,
+        "min": 0.6183,
+        "q1": 0.7559,
+        "median": 1.0345,
+        "q3": 1.8192,
+        "max": 2.7386,
+        "iqr": 1.0632,
+        "skew": 0.763,
+        "kurtosis": -0.5316
+      },
+      "icc": {
+        "icc_1_1": 0.4115,
+        "n_groups": 27,
+        "mean_group_size": 14.4074,
+        "ms_between": 29.1015,
+        "ms_within": 2.6274
+      }
+    },
+    "implication": "Participant-grouped (GroupKFold by participant) validation is required; ordinary independent-sample tests would be invalid here."
+  },
+  "temporal": {
+    "questionnaire_timing": {
+      "cutoff_hour": {
+        "n": 477,
+        "mean": 18.9099,
+        "std": 4.7834,
+        "min": 0.0,
+        "q1": 20.0,
+        "median": 21.0,
+        "q3": 21.0,
+        "max": 23.0,
+        "iqr": 1.0,
+        "skew": -2.3322,
+        "kurtosis": 4.8724
+      },
+      "hour_histogram": {
+        "0": 9,
+        "1": 1,
+        "4": 2,
+        "6": 4,
+        "7": 9,
+        "8": 8,
+        "9": 10,
+        "10": 8,
+        "11": 3,
+        "12": 1,
+        "13": 4,
+        "14": 2,
+        "15": 2,
+        "16": 8,
+        "17": 9,
+        "18": 11,
+        "19": 17,
+        "20": 125,
+        "21": 161,
+        "22": 57,
+        "23": 26
+      },
+      "day_of_week_histogram": {
+        "0": 69,
+        "1": 71,
+        "2": 69,
+        "3": 75,
+        "4": 72,
+        "5": 56,
+        "6": 65
+      },
+      "min_date": "2017-12-13",
+      "max_date": "2019-07-11"
+    },
+    "recording_window": {
+      "overall_first_ts": "2017-12-19T10:12:00",
+      "overall_last_ts": "2019-07-11T08:39:00",
+      "note": "Per-participant recording spans are kept local; only the overall domain-wide window is published. Calendar gaps are NOT bridged."
+    },
+    "consecutive_day_runs": {
+      "n_runs": 115,
+      "max_run": 53,
+      "median_run": 2.0,
+      "note": "Runs are computed strictly within a participant; missing days break a run."
+    },
+    "next_day_feasibility": {
+      "eligible_days": 389,
+      "eligible_days_with_next_day": 289,
+      "frac_with_next_day": 0.7429,
+      "note": "Next-day targets are only feasible where an eligible day is followed by another eligible calendar day; no minute-level forecasting claim."
+    },
+    "timezone_preserved": "Sensor timezone uncertainty is preserved; absolute sensor-clock alignment is NOT assumed verified here."
+  },
+  "statistics": {
+    "n_assessments": 389,
+    "n_participants": 27,
+    "n_bootstrap": 500,
+    "associations": {
+      "ActivityCounts_mean": {
+        "n": 389,
+        "pooled_spearman_rho": 0.0136,
+        "pooled_spearman_p": 0.788834,
+        "boot_ci_low": -0.1148,
+        "boot_ci_high": 0.1085,
+        "within_participant_mean_rho": 0.0645,
+        "within_participant_frac_positive": 0.6,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.788834
+      },
+      "Barometer_mean": {
+        "n": 389,
+        "pooled_spearman_rho": 0.2117,
+        "pooled_spearman_p": 2.5e-05,
+        "boot_ci_low": 0.0882,
+        "boot_ci_high": 0.3835,
+        "within_participant_mean_rho": 0.2536,
+        "within_participant_frac_positive": 0.76,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 9.2e-05
+      },
+      "BloodPerfusion_mean": {
+        "n": 388,
+        "pooled_spearman_rho": 0.1813,
+        "pooled_spearman_p": 0.000331,
+        "boot_ci_low": -0.0252,
+        "boot_ci_high": 0.3602,
+        "within_participant_mean_rho": -0.1422,
+        "within_participant_frac_positive": 0.4,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.000728
+      },
+      "BloodPulseWave_mean": {
+        "n": 388,
+        "pooled_spearman_rho": -0.2848,
+        "pooled_spearman_p": 0.0,
+        "boot_ci_low": -0.4334,
+        "boot_ci_high": 0.0585,
+        "within_participant_mean_rho": 0.0644,
+        "within_participant_frac_positive": 0.6,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.0
+      },
+      "EnergyExpenditure_mean": {
+        "n": 389,
+        "pooled_spearman_rho": -0.0364,
+        "pooled_spearman_p": 0.473844,
+        "boot_ci_low": -0.2097,
+        "boot_ci_high": 0.1926,
+        "within_participant_mean_rho": -0.0018,
+        "within_participant_frac_positive": 0.44,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.521228
+      },
+      "GalvanicSkinResponse_mean": {
+        "n": 357,
+        "pooled_spearman_rho": -0.2005,
+        "pooled_spearman_p": 0.000137,
+        "boot_ci_low": -0.3685,
+        "boot_ci_high": -0.0115,
+        "within_participant_mean_rho": -0.1002,
+        "within_participant_frac_positive": 0.3913,
+        "n_participants_used": 23,
+        "pooled_spearman_q_bh": 0.000377
+      },
+      "HR_mean": {
+        "n": 389,
+        "pooled_spearman_rho": -0.1623,
+        "pooled_spearman_p": 0.001316,
+        "boot_ci_low": -0.3235,
+        "boot_ci_high": 0.1728,
+        "within_participant_mean_rho": 0.1663,
+        "within_participant_frac_positive": 0.64,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.002413
+      },
+      "HRV_mean": {
+        "n": 388,
+        "pooled_spearman_rho": 0.0843,
+        "pooled_spearman_p": 0.097417,
+        "boot_ci_low": -0.275,
+        "boot_ci_high": 0.2711,
+        "within_participant_mean_rho": -0.0066,
+        "within_participant_frac_positive": 0.4,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.153084
+      },
+      "RESP_mean": {
+        "n": 389,
+        "pooled_spearman_rho": -0.2385,
+        "pooled_spearman_p": 2e-06,
+        "boot_ci_low": -0.3902,
+        "boot_ci_high": 0.0758,
+        "within_participant_mean_rho": 0.1068,
+        "within_participant_frac_positive": 0.64,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 1.1e-05
+      },
+      "Steps_mean": {
+        "n": 389,
+        "pooled_spearman_rho": 0.0668,
+        "pooled_spearman_p": 0.1885,
+        "boot_ci_low": -0.0606,
+        "boot_ci_high": 0.2028,
+        "within_participant_mean_rho": -0.0062,
+        "within_participant_frac_positive": 0.48,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.230389
+      },
+      "SkinTemperature_mean": {
+        "n": 389,
+        "pooled_spearman_rho": -0.076,
+        "pooled_spearman_p": 0.134333,
+        "boot_ci_low": -0.3278,
+        "boot_ci_high": 0.1839,
+        "within_participant_mean_rho": 0.024,
+        "within_participant_frac_positive": 0.56,
+        "n_participants_used": 25,
+        "pooled_spearman_q_bh": 0.184708
+      }
+    },
+    "distributional_assumptions": "Fatigue scores are bounded, discrete and often skewed; non-parametric Spearman is reported alongside Pearson. No normality assumption is asserted and no ordinary independent-sample test is used.",
+    "multiple_comparison_correction": "Benjamini-Hochberg FDR (q values) applied to the POOLED p-values.",
+    "uncertainty": "CIs come from a PARTICIPANT-clustered bootstrap (whole-participant resampling), not from an independent-sample formula.",
+    "significance_caveat": "VERIFIED: pooled_spearman_p and pooled_spearman_q_bh assume INDEPENDENT observations and therefore do NOT account for repeated participant measurements; they overstate significance and are shown for DESCRIPTIVE context only (no confirmatory claim). The participant-clustered bootstrap CI is the clustering-aware uncertainty estimate.",
+    "status": "EXPLORATORY (not confirmatory)."
+  },
+  "sensitivity": {
+    "coverage_threshold": {
+      "primary": 0.2,
+      "rows": [
+        {
+          "threshold": 0.1,
+          "n_eligible": 393,
+          "is_primary": false
+        },
+        {
+          "threshold": 0.15,
+          "n_eligible": 392,
+          "is_primary": false
+        },
+        {
+          "threshold": 0.2,
+          "n_eligible": 389,
+          "is_primary": true
+        },
+        {
+          "threshold": 0.25,
+          "n_eligible": 384,
+          "is_primary": false
+        },
+        {
+          "threshold": 0.3,
+          "n_eligible": 380,
+          "is_primary": false
+        }
+      ],
+      "note": "The 20% threshold is primary; alternatives are shown for robustness only and are NOT optimised against any outcome."
+    },
+    "timezone": {
+      "eligible_utc": 389,
+      "eligible_local": 399,
+      "both": 388,
+      "only_utc": 1,
+      "only_local": 11,
+      "note": "The two eligible sets are NOT nested (different coverage denominators); both are leak-free at the observation level.",
+      "feature_means_utc_vs_local": {
+        "ActivityCounts_mean": {
+          "mean_utc": 1.9794,
+          "mean_local": 2.0086
+        },
+        "Barometer_mean": {
+          "mean_utc": 982.1339,
+          "mean_local": 982.341
+        },
+        "BloodPerfusion_mean": {
+          "mean_utc": 0.5502,
+          "mean_local": 0.5478
+        },
+        "BloodPulseWave_mean": {
+          "mean_utc": 2.4161,
+          "mean_local": 2.4191
+        },
+        "EnergyExpenditure_mean": {
+          "mean_utc": 1884.3514,
+          "mean_local": 1899.9956
+        },
+        "GalvanicSkinResponse_mean": {
+          "mean_utc": 2.2586,
+          "mean_local": 2.2754
+        },
+        "HR_mean": {
+          "mean_utc": 70.1858,
+          "mean_local": 70.4433
+        },
+        "HRV_mean": {
+          "mean_utc": 46.1314,
+          "mean_local": 45.9049
+        },
+        "RESP_mean": {
+          "mean_utc": 16.2137,
+          "mean_local": 16.2873
+        },
+        "Steps_mean": {
+          "mean_utc": 5.3638,
+          "mean_local": 5.5064
+        },
+        "SkinTemperature_mean": {
+          "mean_utc": 34.1063,
+          "mean_local": 34.1277
+        }
+      }
+    },
+    "zero_masking": {
+      "per_channel": {
+        "HR": {
+          "zeros_masked": 51,
+          "masked": {
+            "n": 608626,
+            "mean": 71.0731,
+            "median": 68.4735
+          },
+          "retained": {
+            "n": 608677,
+            "mean": 71.0672,
+            "median": 68.4718
+          }
+        },
+        "HRV": {
+          "zeros_masked": 66,
+          "masked": {
+            "n": 529561,
+            "mean": 45.0356,
+            "median": 42.4167
+          },
+          "retained": {
+            "n": 529627,
+            "mean": 45.03,
+            "median": 42.4167
+          }
+        },
+        "RESP": {
+          "zeros_masked": 450,
+          "masked": {
+            "n": 595593,
+            "mean": 16.3381,
+            "median": 15.7312
+          },
+          "retained": {
+            "n": 596043,
+            "mean": 16.3258,
+            "median": 15.7276
+          }
+        },
+        "BloodPerfusion": {
+          "zeros_masked": 10452,
+          "masked": {
+            "n": 598227,
+            "mean": 0.5523,
+            "median": 0.46
+          },
+          "retained": {
+            "n": 608679,
+            "mean": 0.5428,
+            "median": 0.46
+          }
+        },
+        "BloodPulseWave": {
+          "zeros_masked": 13296,
+          "masked": {
+            "n": 594089,
+            "mean": 2.4287,
+            "median": 2.32
+          },
+          "retained": {
+            "n": 607385,
+            "mean": 2.3755,
+            "median": 2.3
+          }
+        }
+      },
+      "note": "Masking converts only physiologically-impossible zeros (in HR/HRV/RESP/BloodPerfusion/BloodPulseWave). Unchanged eligibility does NOT imply unchanged feature distributions or model performance; retained-vs-masked distribution shifts are shown."
+    }
+  },
+  "figures": [
+    "phase3_q1_fatigue_distribution.png",
+    "phase3_questionnaire_targets.png",
+    "phase3_sensor_histograms.png",
+    "phase3_sensor_boxplots.png",
+    "phase3_channel_missingness.png",
+    "phase3_coverage_distribution.png",
+    "phase3_coverage_vs_fatigue.png",
+    "phase3_correlation_heatmap.png",
+    "phase3_temporal.png",
+    "phase3_sensitivity.png"
+  ],
+  "feature_recommendations": [
+    {
+      "family": "Statistical summaries",
+      "examples": "per-channel mean, median, std, min, max over the pre-assessment window",
+      "rationale": "Compact, interpretable descriptors of the pre-window signal.",
+      "availability": "Pre-window rows only (leak-free).",
+      "leakage_risk": "Low if computed strictly before the cutoff."
+    },
+    {
+      "family": "Physiological variability",
+      "examples": "HR/HRV/RESP std or IQR; coefficient of variation",
+      "rationale": "Fatigue can manifest as altered autonomic variability.",
+      "availability": "Pre-window only.",
+      "leakage_risk": "Low; avoid whole-day statistics."
+    },
+    {
+      "family": "Activity summaries",
+      "examples": "fraction of resting/active minutes; step totals",
+      "rationale": "Behavioural context of the day.",
+      "availability": "Pre-window only.",
+      "leakage_risk": "Low."
+    },
+    {
+      "family": "Missingness indicators",
+      "examples": "per-channel missing fraction in the window",
+      "rationale": "Missingness may carry signal (wear behaviour).",
+      "availability": "Pre-window only.",
+      "leakage_risk": "Low; but do not leak future missingness."
+    },
+    {
+      "family": "Coverage indicators",
+      "examples": "pre-assessment coverage ratio",
+      "rationale": "Data-quality control that may interact with outcomes.",
+      "availability": "Pre-window only.",
+      "leakage_risk": "Low."
+    },
+    {
+      "family": "Time-of-day features",
+      "examples": "cutoff hour; elapsed minutes since midnight",
+      "rationale": "Questionnaire timing varies and may confound.",
+      "availability": "Pre-window only.",
+      "leakage_risk": "Low; do not encode the label time itself as a predictor of itself."
+    },
+    {
+      "family": "Past-only temporal features",
+      "examples": "previous eligible day's summaries",
+      "rationale": "Short-term dynamics of fatigue.",
+      "availability": "Strictly prior eligible days only.",
+      "leakage_risk": "HIGH if a future/contemporary day is included; must be past-only."
+    },
+    {
+      "family": "Within-participant normalisation",
+      "examples": "per-participant z-scores of summaries",
+      "rationale": "Removes between-person baselines.",
+      "availability": "Fitted on training participants only.",
+      "leakage_risk": "HIGH if the normaliser is fit on all data or across the split."
+    }
+  ],
+  "limitations": [
+    "Absolute sensor-clock alignment is UNVERIFIED (sensor timestamps are unlabelled).",
+    "EnergyExpenditure and GalvanicSkinResponse units remain UNVERIFIED.",
+    "Fully-empty rows are PRESUMED, not confirmed, non-wear.",
+    "The >=20% pre-assessment coverage rule creates a coverage-dependent sample.",
+    "Repeated participant-days are not independent; effective sample size ~ participants.",
+    "All associations here are exploratory, not confirmatory.",
+    "Correlation p-values and BH q-values are NOT participant-cluster adjusted; read them descriptively (clustered uncertainty = participant bootstrap CI)."
+  ],
+  "validation_status": {
+    "raw_integrity": "PASS",
+    "input_consistency": "PASS",
+    "target_validity": "PASS",
+    "assessment_specific_cutoffs": "PASS",
+    "participant_dependence_handled": "PASS",
+    "privacy_public_aggregate_only": "PASS",
+    "pvalues_cluster_aware": "DESCRIPTIVE-ONLY",
+    "sensor_timezone_alignment": "UNVERIFIED",
+    "units_energyexpenditure_gsr": "UNVERIFIED"
+  },
+  "local_artifacts": {
+    "participant_analysis": "data/interim/phase3_local_eda/participant_analysis.json (gitignored)",
+    "sensor_per_subject": "data/interim/phase3_local_eda/sensor_per_subject.json (gitignored)",
+    "local_figures": [
+      "data/interim/phase3_local_eda/figures/local_fatigue_by_participant.png",
+      "data/interim/phase3_local_eda/figures/local_coverage_by_participant.png"
+    ]
+  },
+  "git": {
+    "head": "8305dceff7b69adf407e1e2e472b97735adf0d0b",
+    "phase2_commit": "8305dceff7b69adf407e1e2e472b97735adf0d0b",
+    "branch_status": "## main...origin/main\n M .gitignore\n M docs/DATA_DICTIONARY.md\n M docs/ROADMAP.md\n?? notebooks/01_exploratory_data_analysis.ipynb\n?? reports/figures/phase3_channel_missingness.png\n?? reports/figures/phase3_correlation_heatmap.png\n?? reports/figures/phase3_coverage_distribution.png\n?? reports/figures/phase3_coverage_vs_fatigue.png\n?? reports/figures/phase3_q1_fatigue_distribution.png\n?? reports/figures/phase3_questionnaire_targets.png\n?? reports/figures/phase3_sensitivity.png\n?? reports/figures/phase3_sensor_boxplots.png\n?? reports/figures/phase3_sensor_histograms.png\n?? reports/figures/phase3_temporal.png\n?? reports/phase3_eda_report.json\n?? reports/phase3_eda_report.md\n?? scripts/run_eda.py\n?? src/fatigue/data/eda.py\n?? tests/test_eda.py"
+  }
+}

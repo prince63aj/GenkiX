@@ -21,8 +21,11 @@ models/*
 !models/.gitkeep
 
 # --- Generated reports -------------------------------------------------------
+# Aggregate, cohort-level figures are publishable; participant-level figures are
+# written under the gitignored data/interim tree instead.
 reports/figures/*
 !reports/figures/.gitkeep
+!reports/figures/*.png
 
 # --- Secrets / env -----------------------------------------------------------
 .env

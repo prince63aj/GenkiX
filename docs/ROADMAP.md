@@ -143,11 +143,11 @@ GenkiX/
 │  ├─ DATA_DICTIONARY.md  # confirmed schema (Phase 1)
 │  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 15)
 ├─ notebooks/
-│  └─ 01_eda.ipynb        # exploration only; reusable logic lives in src/
+│  └─ 01_exploratory_data_analysis.ipynb  # thin companion; reusable logic lives in src/
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
-│  ├─ data/       {load, validate, preprocess}.py
+│  ├─ data/       {load, validate, preprocess, eda}.py
 │  ├─ features/   {physiological, temporal}.py
 │  ├─ models/     {train, evaluate, tune, compare}.py
 │  ├─ explain/    shap_explain.py
@@ -159,7 +159,9 @@ GenkiX/
 ├─ models/          # serialized artifacts + metadata (gitignored)
 ├─ reports/figures/ # exported plots
 ├─ scripts/
-│  └─ run_pipeline.py
+│  ├─ profile_dataset.py     # Phase 1 validation
+│  ├─ preprocess_dataset.py  # Phase 2 cleaning/preprocessing
+│  └─ run_eda.py             # Phase 3 EDA
 └─ tests/
    └─ test_*.py
 ```
@@ -309,7 +311,7 @@ proceeds without review.
 | 0 — Project initialization & environment | ✅ Completed | `chore: initialize GenkiX project structure and environment` |
 | 1 — Data acquisition & validation | ✅ Completed | `feat: implement dataset validation and profiling pipeline` |
 | 2 — Cleaning & preprocessing | ✅ Completed | `feat: implement leak-free data cleaning and preprocessing pipeline` |
-| 3 — Exploratory data analysis | ⏳ Planned | — |
+| 3 — Exploratory data analysis | 🚧 Awaiting review | — |
 | 4 — Physiological feature engineering | ⏳ Planned | — |
 | 5 — Time-series feature engineering | ⏳ Planned | — |
 | 6 — Supervised regression | ⏳ Planned | — |
