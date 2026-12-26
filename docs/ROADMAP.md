@@ -147,8 +147,8 @@ GenkiX/
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
-│  ├─ data/       {load, validate, preprocess, eda}.py
-│  ├─ features/   {physiological, temporal}.py
+│  ├─ data/       {load, validate, preprocess, eda, features}.py
+│  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
 │  ├─ models/     {train, evaluate, tune, compare}.py
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
@@ -161,7 +161,8 @@ GenkiX/
 ├─ scripts/
 │  ├─ profile_dataset.py     # Phase 1 validation
 │  ├─ preprocess_dataset.py  # Phase 2 cleaning/preprocessing
-│  └─ run_eda.py             # Phase 3 EDA
+│  ├─ run_eda.py             # Phase 3 EDA
+│  └─ build_features.py      # Phase 4 feature engineering
 └─ tests/
    └─ test_*.py
 ```
@@ -311,8 +312,8 @@ proceeds without review.
 | 0 — Project initialization & environment | ✅ Completed | `chore: initialize GenkiX project structure and environment` |
 | 1 — Data acquisition & validation | ✅ Completed | `feat: implement dataset validation and profiling pipeline` |
 | 2 — Cleaning & preprocessing | ✅ Completed | `feat: implement leak-free data cleaning and preprocessing pipeline` |
-| 3 — Exploratory data analysis | 🚧 Awaiting review | — |
-| 4 — Physiological feature engineering | ⏳ Planned | — |
+| 3 — Exploratory data analysis | ✅ Completed | `feat: implement comprehensive exploratory data analysis pipeline` |
+| 4 — Physiological feature engineering | 🚧 Awaiting review | — |
 | 5 — Time-series feature engineering | ⏳ Planned | — |
 | 6 — Supervised regression | ⏳ Planned | — |
 | 7 — Supervised classification | ⏳ Planned | — |

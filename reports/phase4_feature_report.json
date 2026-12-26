@@ -1,0 +1,864 @@
+{
+  "phase": 4,
+  "generated_by": "scripts/build_features.py",
+  "summary": {
+    "n_assessments": 389,
+    "n_participants": 27,
+    "n_predictors": 128,
+    "n_columns_total": 133,
+    "basis": "utc",
+    "coverage_threshold": 0.2,
+    "traced_peak_memory_mb": 35.4,
+    "process_peak_rss_mb": 205.3,
+    "runtime_seconds": 7.92,
+    "content_hash": "d9cd8334ca22e8128be689ed02d1b4ed",
+    "parquet_md5": "2697e874e0afb53adba6df24b8ba9aa3"
+  },
+  "validation": {
+    "n_rows": 389,
+    "n_predictors": 128,
+    "duplicate_assessment_rows": 0,
+    "n_participants": 27,
+    "target_nonnull": 389,
+    "target_within_scale_1_10": true,
+    "leaked_non_predictors": [],
+    "problems": [],
+    "passed": true
+  },
+  "feature_analysis": {
+    "n_rows": 389,
+    "n_columns_total": 133,
+    "n_predictors": 128,
+    "predictor_missingness": {
+      "n_predictors_with_any_missing": 62,
+      "mean_missing_fraction": 0.0276,
+      "max_missing_fraction": 0.3342,
+      "top_missing": [
+        {
+          "feature": "GalvanicSkinResponse_mean_1h",
+          "missing_fraction": 0.3342
+        },
+        {
+          "feature": "GalvanicSkinResponse_mean_3h",
+          "missing_fraction": 0.2725
+        },
+        {
+          "feature": "HRV_mean_1h",
+          "missing_fraction": 0.1902
+        },
+        {
+          "feature": "HRV_mean_3h",
+          "missing_fraction": 0.1285
+        },
+        {
+          "feature": "BloodPerfusion_mean_1h",
+          "missing_fraction": 0.1157
+        },
+        {
+          "feature": "BloodPulseWave_mean_1h",
+          "missing_fraction": 0.1157
+        },
+        {
+          "feature": "HR_mean_1h",
+          "missing_fraction": 0.1157
+        },
+        {
+          "feature": "Barometer_mean_1h",
+          "missing_fraction": 0.1131
+        },
+        {
+          "feature": "RESP_mean_1h",
+          "missing_fraction": 0.1105
+        },
+        {
+          "feature": "ActivityCounts_mean_1h",
+          "missing_fraction": 0.108
+        }
+      ]
+    },
+    "constant_features": [
+      "ActivityCounts_min",
+      "Steps_median",
+      "Steps_min"
+    ],
+    "redundant_feature_pairs": [
+      {
+        "a": "ActivityCounts_max",
+        "b": "ActivityCounts_range",
+        "pearson_r": 1.0
+      },
+      {
+        "a": "Steps_max",
+        "b": "Steps_range",
+        "pearson_r": 1.0
+      },
+      {
+        "a": "Barometer_std",
+        "b": "Barometer_cv",
+        "pearson_r": 0.9996
+      },
+      {
+        "a": "assessment_hour",
+        "b": "window_minutes",
+        "pearson_r": 0.9966
+      },
+      {
+        "a": "BloodPerfusion_max",
+        "b": "BloodPerfusion_range",
+        "pearson_r": 0.9944
+      },
+      {
+        "a": "BloodPulseWave_mean",
+        "b": "BloodPulseWave_median",
+        "pearson_r": 0.9899
+      },
+      {
+        "a": "HRV_mean",
+        "b": "HRV_median",
+        "pearson_r": 0.9884
+      },
+      {
+        "a": "EnergyExpenditure_max",
+        "b": "EnergyExpenditure_range",
+        "pearson_r": 0.9863
+      },
+      {
+        "a": "Barometer_mean",
+        "b": "Barometer_median",
+        "pearson_r": 0.9825
+      },
+      {
+        "a": "Barometer_mean_1h",
+        "b": "Barometer_mean_3h",
+        "pearson_r": 0.9795
+      },
+      {
+        "a": "BloodPerfusion_mean",
+        "b": "BloodPerfusion_median",
+        "pearson_r": 0.9715
+      },
+      {
+        "a": "SkinTemperature_mean",
+        "b": "SkinTemperature_median",
+        "pearson_r": 0.9671
+      },
+      {
+        "a": "GalvanicSkinResponse_mean",
+        "b": "GalvanicSkinResponse_median",
+        "pearson_r": 0.9644
+      },
+      {
+        "a": "HR_mean",
+        "b": "HR_median",
+        "pearson_r": 0.9569
+      },
+      {
+        "a": "RESP_mean",
+        "b": "RESP_median",
+        "pearson_r": 0.9541
+      },
+      {
+        "a": "HR_max",
+        "b": "HR_range",
+        "pearson_r": 0.951
+      }
+    ],
+    "note": "Constant and highly-correlated (|Pearson r| >= 0.95) features are FLAGGED only and never removed automatically; removal/selection must be validated inside training folds."
+  },
+  "leakage_controls": {
+    "pre_assessment_only": true,
+    "timezone_assumption": "sensor wall-clock == UTC (primary); local basis is a documented sensitivity only",
+    "ids_and_answers_excluded_from_predictors": true,
+    "ids_retained_for_grouped_validation": [
+      "SubjectID"
+    ],
+    "global_imputation_scaling_or_selection": false,
+    "missing_values_preserved": true
+  },
+  "feature_dictionary": {
+    "SubjectID": {
+      "description": "Participant id (GROUPED validation only)",
+      "unit": "-",
+      "leakage": "identifier"
+    },
+    "day": {
+      "description": "Assessment local calendar day",
+      "unit": "date",
+      "leakage": "identifier"
+    },
+    "Q1_fatigue": {
+      "description": "Q1 fatigue (last valid answer of the day)",
+      "unit": "1-10",
+      "leakage": "TARGET"
+    },
+    "basis": {
+      "description": "Sensor-clock interpretation",
+      "unit": "-",
+      "leakage": "metadata"
+    },
+    "tz_offset_hours": {
+      "description": "PRO timezone offset vs UTC",
+      "unit": "h",
+      "leakage": "metadata"
+    },
+    "assessment_hour": {
+      "description": "Hour of the assessment cutoff (local)",
+      "unit": "0-23",
+      "leakage": "pre-assessment timing"
+    },
+    "assessment_dow": {
+      "description": "Day of week of the assessment (Mon=0)",
+      "unit": "0-6",
+      "leakage": "pre-assessment timing"
+    },
+    "window_minutes": {
+      "description": "Pre-assessment window length (midnight->cutoff)",
+      "unit": "min",
+      "leakage": "pre-assessment timing"
+    },
+    "n_window_rows": {
+      "description": "Eligible pre-assessment sensor rows",
+      "unit": "rows",
+      "leakage": "pre-assessment"
+    },
+    "n_valid_rows": {
+      "description": "Pre-assessment rows with >=1 finite channel",
+      "unit": "rows",
+      "leakage": "pre-assessment"
+    },
+    "pre_assessment_coverage": {
+      "description": "Coverage = n_valid_rows / window_minutes",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "missing_frac_continuous": {
+      "description": "Fraction of missing continuous cells in window",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "Steps_sum": {
+      "description": "Pre-assessment summed Steps",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_sum": {
+      "description": "Pre-assessment summed ActivityCounts",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_sum": {
+      "description": "Pre-assessment summed EnergyExpenditure",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "n_rows_1h": {
+      "description": "Pre-assessment rows in the last 1 h",
+      "unit": "rows",
+      "leakage": "pre-assessment"
+    },
+    "n_rows_3h": {
+      "description": "Pre-assessment rows in the last 3 h",
+      "unit": "rows",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_mean": {
+      "description": "ActivityCounts pre-window mean",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_median": {
+      "description": "ActivityCounts pre-window median",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_std": {
+      "description": "ActivityCounts pre-window std (ddof=1)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_min": {
+      "description": "ActivityCounts pre-window min",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_max": {
+      "description": "ActivityCounts pre-window max",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_iqr": {
+      "description": "ActivityCounts pre-window inter-quartile range",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_range": {
+      "description": "ActivityCounts max - min",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_cv": {
+      "description": "ActivityCounts coefficient of variation (std/mean), ratio scale only",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_mean_1h": {
+      "description": "ActivityCounts mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "ActivityCounts_mean_3h": {
+      "description": "ActivityCounts mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_mean": {
+      "description": "Barometer pre-window mean",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_median": {
+      "description": "Barometer pre-window median",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_std": {
+      "description": "Barometer pre-window std (ddof=1)",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_min": {
+      "description": "Barometer pre-window min",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_max": {
+      "description": "Barometer pre-window max",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_iqr": {
+      "description": "Barometer pre-window inter-quartile range",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_range": {
+      "description": "Barometer max - min",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_cv": {
+      "description": "Barometer coefficient of variation (std/mean), ratio scale only",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_mean_1h": {
+      "description": "Barometer mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "Barometer_mean_3h": {
+      "description": "Barometer mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "hPa (mbar)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_mean": {
+      "description": "BloodPerfusion pre-window mean",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_median": {
+      "description": "BloodPerfusion pre-window median",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_std": {
+      "description": "BloodPerfusion pre-window std (ddof=1)",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_min": {
+      "description": "BloodPerfusion pre-window min",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_max": {
+      "description": "BloodPerfusion pre-window max",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_iqr": {
+      "description": "BloodPerfusion pre-window inter-quartile range",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_range": {
+      "description": "BloodPerfusion max - min",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_cv": {
+      "description": "BloodPerfusion coefficient of variation (std/mean), ratio scale only",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_mean_1h": {
+      "description": "BloodPerfusion mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPerfusion_mean_3h": {
+      "description": "BloodPerfusion mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "unitless (% change)",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_mean": {
+      "description": "BloodPulseWave pre-window mean",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_median": {
+      "description": "BloodPulseWave pre-window median",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_std": {
+      "description": "BloodPulseWave pre-window std (ddof=1)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_min": {
+      "description": "BloodPulseWave pre-window min",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_max": {
+      "description": "BloodPulseWave pre-window max",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_iqr": {
+      "description": "BloodPulseWave pre-window inter-quartile range",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_range": {
+      "description": "BloodPulseWave max - min",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_cv": {
+      "description": "BloodPulseWave coefficient of variation (std/mean), ratio scale only",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_mean_1h": {
+      "description": "BloodPulseWave mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "BloodPulseWave_mean_3h": {
+      "description": "BloodPulseWave mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "unitless",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_mean": {
+      "description": "EnergyExpenditure pre-window mean",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_median": {
+      "description": "EnergyExpenditure pre-window median",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_std": {
+      "description": "EnergyExpenditure pre-window std (ddof=1)",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_min": {
+      "description": "EnergyExpenditure pre-window min",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_max": {
+      "description": "EnergyExpenditure pre-window max",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_iqr": {
+      "description": "EnergyExpenditure pre-window inter-quartile range",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_range": {
+      "description": "EnergyExpenditure max - min",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_cv": {
+      "description": "EnergyExpenditure coefficient of variation (std/mean), ratio scale only",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_mean_1h": {
+      "description": "EnergyExpenditure mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "EnergyExpenditure_mean_3h": {
+      "description": "EnergyExpenditure mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "kCal/day (nominal, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_mean": {
+      "description": "GalvanicSkinResponse pre-window mean",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_median": {
+      "description": "GalvanicSkinResponse pre-window median",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_std": {
+      "description": "GalvanicSkinResponse pre-window std (ddof=1)",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_min": {
+      "description": "GalvanicSkinResponse pre-window min",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_max": {
+      "description": "GalvanicSkinResponse pre-window max",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_iqr": {
+      "description": "GalvanicSkinResponse pre-window inter-quartile range",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_range": {
+      "description": "GalvanicSkinResponse max - min",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_cv": {
+      "description": "GalvanicSkinResponse coefficient of variation (std/mean), ratio scale only",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_mean_1h": {
+      "description": "GalvanicSkinResponse mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "GalvanicSkinResponse_mean_3h": {
+      "description": "GalvanicSkinResponse mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "uS (assumed, UNVERIFIED)",
+      "leakage": "pre-assessment"
+    },
+    "HR_mean": {
+      "description": "HR pre-window mean",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_median": {
+      "description": "HR pre-window median",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_std": {
+      "description": "HR pre-window std (ddof=1)",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_min": {
+      "description": "HR pre-window min",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_max": {
+      "description": "HR pre-window max",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_iqr": {
+      "description": "HR pre-window inter-quartile range",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_range": {
+      "description": "HR max - min",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_cv": {
+      "description": "HR coefficient of variation (std/mean), ratio scale only",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_mean_1h": {
+      "description": "HR mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HR_mean_3h": {
+      "description": "HR mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "bpm",
+      "leakage": "pre-assessment"
+    },
+    "HRV_mean": {
+      "description": "HRV pre-window mean",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_median": {
+      "description": "HRV pre-window median",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_std": {
+      "description": "HRV pre-window std (ddof=1)",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_min": {
+      "description": "HRV pre-window min",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_max": {
+      "description": "HRV pre-window max",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_iqr": {
+      "description": "HRV pre-window inter-quartile range",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_range": {
+      "description": "HRV max - min",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_cv": {
+      "description": "HRV coefficient of variation (std/mean), ratio scale only",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_mean_1h": {
+      "description": "HRV mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "HRV_mean_3h": {
+      "description": "HRV mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "ms (RMSSD)",
+      "leakage": "pre-assessment"
+    },
+    "RESP_mean": {
+      "description": "RESP pre-window mean",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_median": {
+      "description": "RESP pre-window median",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_std": {
+      "description": "RESP pre-window std (ddof=1)",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_min": {
+      "description": "RESP pre-window min",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_max": {
+      "description": "RESP pre-window max",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_iqr": {
+      "description": "RESP pre-window inter-quartile range",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_range": {
+      "description": "RESP max - min",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_cv": {
+      "description": "RESP coefficient of variation (std/mean), ratio scale only",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_mean_1h": {
+      "description": "RESP mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "RESP_mean_3h": {
+      "description": "RESP mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "breaths/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_mean": {
+      "description": "Steps pre-window mean",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_median": {
+      "description": "Steps pre-window median",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_std": {
+      "description": "Steps pre-window std (ddof=1)",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_min": {
+      "description": "Steps pre-window min",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_max": {
+      "description": "Steps pre-window max",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_iqr": {
+      "description": "Steps pre-window inter-quartile range",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_range": {
+      "description": "Steps max - min",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_cv": {
+      "description": "Steps coefficient of variation (std/mean), ratio scale only",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_mean_1h": {
+      "description": "Steps mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "Steps_mean_3h": {
+      "description": "Steps mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "steps/min",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_mean": {
+      "description": "SkinTemperature pre-window mean",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_median": {
+      "description": "SkinTemperature pre-window median",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_std": {
+      "description": "SkinTemperature pre-window std (ddof=1)",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_min": {
+      "description": "SkinTemperature pre-window min",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_max": {
+      "description": "SkinTemperature pre-window max",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_iqr": {
+      "description": "SkinTemperature pre-window inter-quartile range",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_range": {
+      "description": "SkinTemperature max - min",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_mean_1h": {
+      "description": "SkinTemperature mean over the recent 1 h (NaN if coverage < 20%)",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "SkinTemperature_mean_3h": {
+      "description": "SkinTemperature mean over the recent 3 h (NaN if coverage < 20%)",
+      "unit": "degC",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_undefined": {
+      "description": "Fraction of window rows with ActivityClass == 0 (undefined)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_resting": {
+      "description": "Fraction of window rows with ActivityClass == 1 (resting)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_other": {
+      "description": "Fraction of window rows with ActivityClass == 9 (other)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_biking": {
+      "description": "Fraction of window rows with ActivityClass == 10 (biking)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_running": {
+      "description": "Fraction of window rows with ActivityClass == 11 (running)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_frac_walking": {
+      "description": "Fraction of window rows with ActivityClass == 12 (walking)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    },
+    "ActivityClass_active_frac": {
+      "description": "Fraction of window rows with ActivityClass >= 9 (active)",
+      "unit": "ratio",
+      "leakage": "pre-assessment"
+    }
+  },
+  "validation_status": {
+    "feature_calculations": "PASS",
+    "unique_assessment_rows": "PASS",
+    "target_alignment": "PASS",
+    "missingness_reported": "PASS",
+    "constant_features_flagged": "PASS",
+    "reproducibility": "PASS",
+    "raw_data_unmodified": "PASS"
+  },
+  "limitations": [
+    "Sensor-clock alignment remains UNVERIFIED; the local-basis sensitivity is documented in Phase 3.",
+    "EnergyExpenditure and GalvanicSkinResponse units remain UNVERIFIED.",
+    "Missing values are preserved as NaN by design; imputation/scaling belong inside training folds (Phase 5+).",
+    "Constant/redundant features are flagged only; no automatic removal."
+  ],
+  "git": {
+    "head": "b26f4085b293cbe583d43a567e211b943b11e3fa",
+    "branch_status": "## main...origin/main\n M docs/ROADMAP.md\n?? reports/phase4_feature_report.json\n?? reports/phase4_feature_report.md\n?? scripts/build_features.py\n?? src/fatigue/data/features.py\n?? tests/test_features.py"
+  }
+}
