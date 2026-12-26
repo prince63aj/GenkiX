@@ -1,0 +1,306 @@
+{
+  "phase": 6,
+  "generated_by": "scripts/train_baselines.py",
+  "summary": {
+    "n_dev_assessments": 318,
+    "n_dev_participants": 22,
+    "n_holdout_assessments_excluded": 71,
+    "n_holdout_participants_excluded": 5,
+    "n_folds": 5,
+    "primary_metric": "participant_macro_mae",
+    "best_model": "dummy_median",
+    "best_model_participant_macro_mae": 2.064,
+    "reproducible": true,
+    "runtime_seconds": 1.112,
+    "traced_peak_memory_mb": 8.61,
+    "process_peak_rss_mb": 206.0
+  },
+  "models": {
+    "dummy_mean": {
+      "pooled_mae": 1.7128,
+      "pooled_rmse": 2.0855,
+      "pooled_r2": -0.0342,
+      "participant_macro_mae": 2.0772,
+      "participant_macro_rmse": 2.2851,
+      "per_fold": [
+        {
+          "fold": 0,
+          "n_val": 92,
+          "n_participants": 1,
+          "mae": 1.1105,
+          "rmse": 1.4472,
+          "r2": -0.3156,
+          "participant_macro_mae": 1.1105
+        },
+        {
+          "fold": 1,
+          "n_val": 70,
+          "n_participants": 1,
+          "mae": 1.9615,
+          "rmse": 2.3049,
+          "r2": -0.0348,
+          "participant_macro_mae": 1.9615
+        },
+        {
+          "fold": 2,
+          "n_val": 52,
+          "n_participants": 4,
+          "mae": 1.9808,
+          "rmse": 2.2913,
+          "r2": -0.0387,
+          "participant_macro_mae": 2.1558
+        },
+        {
+          "fold": 3,
+          "n_val": 53,
+          "n_participants": 8,
+          "mae": 2.0931,
+          "rmse": 2.4406,
+          "r2": -0.0,
+          "participant_macro_mae": 2.0425
+        },
+        {
+          "fold": 4,
+          "n_val": 51,
+          "n_participants": 8,
+          "mae": 1.7896,
+          "rmse": 2.123,
+          "r2": -0.2829,
+          "participant_macro_mae": 2.2079
+        }
+      ],
+      "fold_mae_std": 0.352,
+      "fold_participant_macro_mae_std": 0.4019,
+      "train_mae_mean": 1.6782,
+      "train_oof_mae_ratio": 0.9798,
+      "possibly_overfitting": false,
+      "n_predictions_out_of_1_10": 0,
+      "fit_seconds": 0.155,
+      "delta_participant_macro_mae_vs_best_dummy": 0.0132,
+      "beats_both_dummies": false
+    },
+    "dummy_median": {
+      "pooled_mae": 1.827,
+      "pooled_rmse": 2.1985,
+      "pooled_r2": -0.1493,
+      "participant_macro_mae": 2.064,
+      "participant_macro_rmse": 2.2868,
+      "per_fold": [
+        {
+          "fold": 0,
+          "n_val": 92,
+          "n_participants": 1,
+          "mae": 1.6196,
+          "rmse": 2.0189,
+          "r2": -1.5603,
+          "participant_macro_mae": 1.6196
+        },
+        {
+          "fold": 1,
+          "n_val": 70,
+          "n_participants": 1,
+          "mae": 1.9143,
+          "rmse": 2.2804,
+          "r2": -0.0129,
+          "participant_macro_mae": 1.9143
+        },
+        {
+          "fold": 2,
+          "n_val": 52,
+          "n_participants": 4,
+          "mae": 1.9808,
+          "rmse": 2.2913,
+          "r2": -0.0387,
+          "participant_macro_mae": 2.1558
+        },
+        {
+          "fold": 3,
+          "n_val": 53,
+          "n_participants": 8,
+          "mae": 2.0755,
+          "rmse": 2.4418,
+          "r2": -0.001,
+          "participant_macro_mae": 2.0312
+        },
+        {
+          "fold": 4,
+          "n_val": 51,
+          "n_participants": 8,
+          "mae": 1.6667,
+          "rmse": 2.0244,
+          "r2": -0.1664,
+          "participant_macro_mae": 2.125
+        }
+      ],
+      "fold_mae_std": 0.1782,
+      "fold_participant_macro_mae_std": 0.194,
+      "train_mae_mean": 1.6585,
+      "train_oof_mae_ratio": 0.9078,
+      "possibly_overfitting": false,
+      "n_predictions_out_of_1_10": 0,
+      "fit_seconds": 0.0557,
+      "delta_participant_macro_mae_vs_best_dummy": 0.0,
+      "beats_both_dummies": false
+    },
+    "linear": {
+      "pooled_mae": 3.1118,
+      "pooled_rmse": 4.5447,
+      "pooled_r2": -3.9113,
+      "participant_macro_mae": 2.8345,
+      "participant_macro_rmse": 3.5633,
+      "per_fold": [
+        {
+          "fold": 0,
+          "n_val": 92,
+          "n_participants": 1,
+          "mae": 4.2535,
+          "rmse": 5.9517,
+          "r2": -21.2501,
+          "participant_macro_mae": 4.2535
+        },
+        {
+          "fold": 1,
+          "n_val": 70,
+          "n_participants": 1,
+          "mae": 2.013,
+          "rmse": 2.4868,
+          "r2": -0.2045,
+          "participant_macro_mae": 2.013
+        },
+        {
+          "fold": 2,
+          "n_val": 52,
+          "n_participants": 4,
+          "mae": 2.2226,
+          "rmse": 2.8143,
+          "r2": -0.567,
+          "participant_macro_mae": 2.0623
+        },
+        {
+          "fold": 3,
+          "n_val": 53,
+          "n_participants": 8,
+          "mae": 2.3918,
+          "rmse": 2.9849,
+          "r2": -0.4958,
+          "participant_macro_mae": 2.2823
+        },
+        {
+          "fold": 4,
+          "n_val": 51,
+          "n_participants": 8,
+          "mae": 4.2155,
+          "rmse": 6.2499,
+          "r2": -10.1183,
+          "participant_macro_mae": 3.6982
+        }
+      ],
+      "fold_mae_std": 0.9995,
+      "fold_participant_macro_mae_std": 0.9308,
+      "train_mae_mean": 1.0546,
+      "train_oof_mae_ratio": 0.3389,
+      "possibly_overfitting": true,
+      "n_predictions_out_of_1_10": 50,
+      "fit_seconds": 0.09,
+      "delta_participant_macro_mae_vs_best_dummy": 0.7705,
+      "beats_both_dummies": false
+    },
+    "ridge": {
+      "pooled_mae": 2.6802,
+      "pooled_rmse": 4.2584,
+      "pooled_r2": -3.3121,
+      "participant_macro_mae": 2.749,
+      "participant_macro_rmse": 3.5828,
+      "per_fold": [
+        {
+          "fold": 0,
+          "n_val": 92,
+          "n_participants": 1,
+          "mae": 3.1038,
+          "rmse": 4.2442,
+          "r2": -10.3147,
+          "participant_macro_mae": 3.1038
+        },
+        {
+          "fold": 1,
+          "n_val": 70,
+          "n_participants": 1,
+          "mae": 1.9188,
+          "rmse": 2.3657,
+          "r2": -0.0901,
+          "participant_macro_mae": 1.9188
+        },
+        {
+          "fold": 2,
+          "n_val": 52,
+          "n_participants": 4,
+          "mae": 2.0996,
+          "rmse": 2.649,
+          "r2": -0.3884,
+          "participant_macro_mae": 2.1559
+        },
+        {
+          "fold": 3,
+          "n_val": 53,
+          "n_participants": 8,
+          "mae": 2.3974,
+          "rmse": 2.9562,
+          "r2": -0.4672,
+          "participant_macro_mae": 2.33
+        },
+        {
+          "fold": 4,
+          "n_val": 51,
+          "n_participants": 8,
+          "mae": 3.847,
+          "rmse": 7.5272,
+          "r2": -15.1271,
+          "participant_macro_mae": 3.524
+        }
+      ],
+      "fold_mae_std": 0.7124,
+      "fold_participant_macro_mae_std": 0.6069,
+      "train_mae_mean": 1.1071,
+      "train_oof_mae_ratio": 0.4131,
+      "possibly_overfitting": true,
+      "n_predictions_out_of_1_10": 30,
+      "fit_seconds": 0.0715,
+      "delta_participant_macro_mae_vs_best_dummy": 0.685,
+      "beats_both_dummies": false
+    }
+  },
+  "reproducibility": {
+    "dummy_mean": true,
+    "dummy_median": true,
+    "linear": true,
+    "ridge": true
+  },
+  "model_comparison": {
+    "primary_metric": "participant_macro_mae",
+    "note": "Compared against both dummy baselines; lower is better.",
+    "ranking": [
+      "dummy_median",
+      "dummy_mean",
+      "ridge",
+      "linear"
+    ]
+  },
+  "leakage_controls": {
+    "holdout_excluded_from_all_steps": true,
+    "preprocessing_fit_inside_training_fold": true,
+    "oof_prediction_once_per_dev_assessment": true,
+    "no_hyperparameter_tuning": true,
+    "no_global_preprocessing": true,
+    "no_fabricated_labels": true
+  },
+  "limitations": [
+    "Baselines only - no hyperparameter tuning or advanced models.",
+    "Holdout (71 assessments / 5 participants) is deliberately NOT evaluated; all reported metrics are out-of-fold on development participants.",
+    "Sensor-clock alignment and EnergyExpenditure/GalvanicSkinResponse units remain UNVERIFIED.",
+    "Skewed per-participant assessment counts: participant-macro MAE is primary, pooled MAE is reported alongside."
+  ],
+  "git": {
+    "head": "acc3a19ee80f933b01ff6fe4e46585dce43f339a",
+    "branch_status": "## main...origin/main\n?? reports/figures/phase6_model_comparison.png\n?? reports/phase6_baseline_models_report.json\n?? reports/phase6_baseline_models_report.md\n?? scripts/train_baselines.py\n?? src/fatigue/models/baselines.py"
+  }
+}

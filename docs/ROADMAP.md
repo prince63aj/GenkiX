@@ -149,7 +149,7 @@ GenkiX/
 │  ├─ config.py
 │  ├─ data/       {load, validate, preprocess, eda, features}.py
 │  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
-│  ├─ models/     {preprocessing, train, evaluate, tune, compare}.py  # Phase 5 = preprocessing+splits
+│  ├─ models/     {preprocessing, baselines, train, evaluate, tune, compare}.py  # Phase 5 preprocessing+splits, Phase 6 baselines
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
 │  ├─ monitoring/ realtime_sim.py
@@ -163,7 +163,8 @@ GenkiX/
 │  ├─ preprocess_dataset.py  # Phase 2 cleaning/preprocessing
 │  ├─ run_eda.py             # Phase 3 EDA
 │  ├─ build_features.py      # Phase 4 feature engineering
-│  └─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
+│  ├─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
+│  └─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
 └─ tests/
    └─ test_*.py
 ```
@@ -183,19 +184,20 @@ proceeds without review.
 | 3 | Exploratory data analysis | EDA notebook + figures |
 | 4 | Physiological feature engineering | physiology feature set |
 | 5 | ML preprocessing & grouped validation | leakage-safe sklearn pipelines + participant-disjoint splits |
-| 6 | Time-series feature engineering | temporal/rolling feature set |
-| 7 | Supervised regression | fatigue-score models + metrics |
-| 8 | Supervised classification | fatigue-category models + metrics |
-| 9 | Model comparison | consistent-protocol leaderboard |
-| 10 | Hyperparameter optimization | tuned models + trial logs |
-| 11 | Explainable AI (SHAP) | global/local explainability |
-| 12 | Personalized fatigue assessment | per-subject baselines/thresholds |
-| 13 | Adaptive wellness recommendations | rule-based recommender |
-| 14 | Simulated real-time monitoring | replay-based stream demo |
-| 15 | Interactive Streamlit dashboard | multi-tab app |
-| 16 | Model serialization | versioned bundle + model card |
-| 17 | Testing & documentation | pytest suite + docs |
-| 18 | Optional edge deployment | lightweight inference |
+| 6 | Baseline regression models | grouped OOF dummy/linear/ridge baselines + metrics |
+| 7 | Time-series feature engineering | temporal/rolling feature set |
+| 8 | Supervised regression | fatigue-score models + metrics |
+| 9 | Supervised classification | fatigue-category models + metrics |
+| 10 | Model comparison | consistent-protocol leaderboard |
+| 11 | Hyperparameter optimization | tuned models + trial logs |
+| 12 | Explainable AI (SHAP) | global/local explainability |
+| 13 | Personalized fatigue assessment | per-subject baselines/thresholds |
+| 14 | Adaptive wellness recommendations | rule-based recommender |
+| 15 | Simulated real-time monitoring | replay-based stream demo |
+| 16 | Interactive Streamlit dashboard | multi-tab app |
+| 17 | Model serialization | versioned bundle + model card |
+| 18 | Testing & documentation | pytest suite + docs |
+| 19 | Optional edge deployment | lightweight inference |
 
 ---
 
@@ -316,20 +318,21 @@ proceeds without review.
 | 2 — Cleaning & preprocessing | ✅ Completed | `feat: implement leak-free data cleaning and preprocessing pipeline` |
 | 3 — Exploratory data analysis | ✅ Completed | `feat: implement comprehensive exploratory data analysis pipeline` |
 | 4 — Physiological feature engineering | ✅ Completed | `feat: implement assessment-level fatigue feature engineering pipeline` |
-| 5 — ML preprocessing & grouped validation | 🚧 Awaiting review | — |
-| 6 — Time-series feature engineering | ⏳ Planned | — |
-| 7 — Supervised regression | ⏳ Planned | — |
-| 8 — Supervised classification | ⏳ Planned | — |
-| 9 — Model comparison | ⏳ Planned | — |
-| 10 — Hyperparameter optimization | ⏳ Planned | — |
-| 11 — Explainable AI (SHAP) | ⏳ Planned | — |
-| 12 — Personalized fatigue assessment | ⏳ Planned | — |
-| 13 — Adaptive wellness recommendations | ⏳ Planned | — |
-| 14 — Simulated real-time monitoring | ⏳ Planned | — |
-| 15 — Interactive Streamlit dashboard | ⏳ Planned | — |
-| 16 — Model serialization | ⏳ Planned | — |
-| 17 — Testing & documentation | ⏳ Planned | — |
-| 18 — Optional edge deployment | ⏳ Planned | — |
+| 5 — ML preprocessing & grouped validation | ✅ Completed | `feat: implement leakage-safe ML preprocessing and grouped validation` |
+| 6 — Baseline regression models | ✅ Completed | `feat: implement grouped baseline fatigue regression models` |
+| 7 — Time-series feature engineering | ⏳ Planned | — |
+| 8 — Supervised regression | ⏳ Planned | — |
+| 9 — Supervised classification | ⏳ Planned | — |
+| 10 — Model comparison | ⏳ Planned | — |
+| 11 — Hyperparameter optimization | ⏳ Planned | — |
+| 12 — Explainable AI (SHAP) | ⏳ Planned | — |
+| 13 — Personalized fatigue assessment | ⏳ Planned | — |
+| 14 — Adaptive wellness recommendations | ⏳ Planned | — |
+| 15 — Simulated real-time monitoring | ⏳ Planned | — |
+| 16 — Interactive Streamlit dashboard | ⏳ Planned | — |
+| 17 — Model serialization | ⏳ Planned | — |
+| 18 — Testing & documentation | ⏳ Planned | — |
+| 19 — Optional edge deployment | ⏳ Planned | — |
 
 **Phase 5 note.** The holdout is a **frozen, deterministic, group-size-aware**
 participant-disjoint split: 5 participants holding **71/389 (18.2 %)** of
@@ -340,6 +343,21 @@ participants / 318 assessments with deterministic 5-fold `GroupKFold`.
 Preprocessing is fitted on training-fold rows only. Skewed per-participant
 assessment counts mean later modelling must report **both** participant-macro and
 assessment-weighted metrics; no model is trained in Phase 5.
+
+**Phase 6 note.** Baseline regression models (`DummyRegressor` mean/median,
+`LinearRegression`, `Ridge(alpha=1.0)`) are trained **only** on the 318
+development assessments (22 participants) using the frozen 5-fold `GroupKFold`;
+the 71 holdout assessments are excluded from training, evaluation and model
+selection. Preprocessing is fitted inside each training fold via an sklearn
+`Pipeline`, and **out-of-fold (OOF)** predictions are produced for every
+development assessment exactly once. Model selection uses **participant-macro
+MAE** (primary), reported alongside pooled OOF MAE/RMSE/R², per-fold metrics and
+fold variability, with flags for out-of-range (outside 1–10) predictions and
+possible overfitting. No hyperparameter tuning, no advanced models, no holdout
+evaluation. Artefacts: `src/fatigue/models/baselines.py`,
+`scripts/train_baselines.py`, `reports/phase6_baseline_models_report.md`/`.json`,
+`reports/figures/phase6_model_comparison.png`; per-assessment OOF predictions are
+written to gitignored `data/interim/`.
 
 ---
 
