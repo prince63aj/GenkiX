@@ -149,7 +149,7 @@ GenkiX/
 │  ├─ config.py
 │  ├─ data/       {load, validate, preprocess, eda, features}.py
 │  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
-│  ├─ models/     {preprocessing, baselines, train, evaluate, tune, compare}.py  # Phase 5 preprocessing+splits, Phase 6 baselines
+│  ├─ models/     {preprocessing, baselines, advanced, train, evaluate, tune, compare}.py  # Phases 5-7
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
 │  ├─ monitoring/ realtime_sim.py
@@ -164,7 +164,8 @@ GenkiX/
 │  ├─ run_eda.py             # Phase 3 EDA
 │  ├─ build_features.py      # Phase 4 feature engineering
 │  ├─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
-│  └─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
+│  ├─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
+│  └─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
 └─ tests/
    └─ test_*.py
 ```
@@ -185,19 +186,20 @@ proceeds without review.
 | 4 | Physiological feature engineering | physiology feature set |
 | 5 | ML preprocessing & grouped validation | leakage-safe sklearn pipelines + participant-disjoint splits |
 | 6 | Baseline regression models | grouped OOF dummy/linear/ridge baselines + metrics |
-| 7 | Time-series feature engineering | temporal/rolling feature set |
-| 8 | Supervised regression | fatigue-score models + metrics |
-| 9 | Supervised classification | fatigue-category models + metrics |
-| 10 | Model comparison | consistent-protocol leaderboard |
-| 11 | Hyperparameter optimization | tuned models + trial logs |
-| 12 | Explainable AI (SHAP) | global/local explainability |
-| 13 | Personalized fatigue assessment | per-subject baselines/thresholds |
-| 14 | Adaptive wellness recommendations | rule-based recommender |
-| 15 | Simulated real-time monitoring | replay-based stream demo |
-| 16 | Interactive Streamlit dashboard | multi-tab app |
-| 17 | Model serialization | versioned bundle + model card |
-| 18 | Testing & documentation | pytest suite + docs |
-| 19 | Optional edge deployment | lightweight inference |
+| 7 | Advanced regression models | regularized + ensemble fatigue models + OOF comparison |
+| 8 | Time-series feature engineering | temporal/rolling feature set |
+| 9 | Supervised regression | fatigue-score models + metrics |
+| 10 | Supervised classification | fatigue-category models + metrics |
+| 11 | Model comparison | consistent-protocol leaderboard |
+| 12 | Hyperparameter optimization | tuned models + trial logs |
+| 13 | Explainable AI (SHAP) | global/local explainability |
+| 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
+| 15 | Adaptive wellness recommendations | rule-based recommender |
+| 16 | Simulated real-time monitoring | replay-based stream demo |
+| 17 | Interactive Streamlit dashboard | multi-tab app |
+| 18 | Model serialization | versioned bundle + model card |
+| 19 | Testing & documentation | pytest suite + docs |
+| 20 | Optional edge deployment | lightweight inference |
 
 ---
 
@@ -320,19 +322,20 @@ proceeds without review.
 | 4 — Physiological feature engineering | ✅ Completed | `feat: implement assessment-level fatigue feature engineering pipeline` |
 | 5 — ML preprocessing & grouped validation | ✅ Completed | `feat: implement leakage-safe ML preprocessing and grouped validation` |
 | 6 — Baseline regression models | ✅ Completed | `feat: implement grouped baseline fatigue regression models` |
-| 7 — Time-series feature engineering | ⏳ Planned | — |
-| 8 — Supervised regression | ⏳ Planned | — |
-| 9 — Supervised classification | ⏳ Planned | — |
-| 10 — Model comparison | ⏳ Planned | — |
-| 11 — Hyperparameter optimization | ⏳ Planned | — |
-| 12 — Explainable AI (SHAP) | ⏳ Planned | — |
-| 13 — Personalized fatigue assessment | ⏳ Planned | — |
-| 14 — Adaptive wellness recommendations | ⏳ Planned | — |
-| 15 — Simulated real-time monitoring | ⏳ Planned | — |
-| 16 — Interactive Streamlit dashboard | ⏳ Planned | — |
-| 17 — Model serialization | ⏳ Planned | — |
-| 18 — Testing & documentation | ⏳ Planned | — |
-| 19 — Optional edge deployment | ⏳ Planned | — |
+| 7 — Advanced regression models | ✅ Completed | `feat: implement regularized and ensemble fatigue regression models` |
+| 8 — Time-series feature engineering | ⏳ Planned | — |
+| 9 — Supervised regression | ⏳ Planned | — |
+| 10 — Supervised classification | ⏳ Planned | — |
+| 11 — Model comparison | ⏳ Planned | — |
+| 12 — Hyperparameter optimization | ⏳ Planned | — |
+| 13 — Explainable AI (SHAP) | ⏳ Planned | — |
+| 14 — Personalized fatigue assessment | ⏳ Planned | — |
+| 15 — Adaptive wellness recommendations | ⏳ Planned | — |
+| 16 — Simulated real-time monitoring | ⏳ Planned | — |
+| 17 — Interactive Streamlit dashboard | ⏳ Planned | — |
+| 18 — Model serialization | ⏳ Planned | — |
+| 19 — Testing & documentation | ⏳ Planned | — |
+| 20 — Optional edge deployment | ⏳ Planned | — |
 
 **Phase 5 note.** The holdout is a **frozen, deterministic, group-size-aware**
 participant-disjoint split: 5 participants holding **71/389 (18.2 %)** of
@@ -358,6 +361,22 @@ evaluation. Artefacts: `src/fatigue/models/baselines.py`,
 `scripts/train_baselines.py`, `reports/phase6_baseline_models_report.md`/`.json`,
 `reports/figures/phase6_model_comparison.png`; per-assessment OOF predictions are
 written to gitignored `data/interim/`.
+
+**Phase 7 note.** Advanced regression models (regularized: `Ridge(100)`,
+`Lasso(0.1)`, `ElasticNet(0.1, 0.5)`, `SVR`; ensembles: `RandomForest`,
+`ExtraTrees`, `HistGradientBoosting`; optional `XGBoost`) are trained with
+**fixed conservative hyperparameters** (shallow trees, strong L1/L2) on the same
+318 development assessments / frozen 5-fold `GroupKFold`; the 71 holdout
+assessments stay excluded. Each model is evaluated on a **full (128) and a
+compact, domain-informed (~36) feature subset**; the subset is fixed a priori
+(never target-derived) so no data-driven selection leaks across folds. OOF
+predictions are complete and compared against the Phase-6 dummy benchmark
+(**2.064** participant-macro MAE). Results are largely negative — only
+`extra_trees@full` (2.054) marginally beats the benchmark by ~0.5%, which is
+**within noise and NOT statistically established** — so rankings are
+**exploratory**. Artefacts: `src/fatigue/models/advanced.py`,
+`scripts/train_advanced.py`, `reports/phase7_advanced_models_report.md`/`.json`,
+`reports/figures/phase7_model_comparison.png`.
 
 ---
 
