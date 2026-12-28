@@ -49,4 +49,19 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-Phase 0 (initialization & environment) complete. See the roadmap for progress.
+**Phases 0 through 7.1 are complete.** The pipeline covers data validation,
+preprocessing, exploratory analysis, feature engineering, grouped regression
+experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
+
+The reference dataset contains 389 eligible daily Q1 fatigue scores (1–10)
+from 27 participants and 128 predictors. Sensor timestamps are assumed to be
+UTC. Absolute alignment and some sensor units remain unverified.
+
+Frozen five-fold GroupKFold validation uses 318 assessments from 22 participants.
+Extra Trees achieved participant-macro MAE of 2.0537 versus 2.064 for the
+median baseline. The exploratory gain of about 0.5% is inconclusive because
+the paired bootstrap interval includes zero. The 71 assessments from five
+holdout participants remain reserved for approved final evaluation.
+
+Next are Phase 7.2 (Temporal Feature Engineering) and Phase 8 (Fatigue
+Classification). Explanations, recommendations and the dashboard remain planned.

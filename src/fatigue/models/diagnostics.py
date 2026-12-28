@@ -14,7 +14,7 @@ Investigations
    **participant-clustered** bootstrap; the post-selection bias is acknowledged.
 5. Validation-fold permutation importance - **deferred** unless fitted fold
    models exist (they do not; retraining is disabled).
-6. Evidence-based recommendations for Phases 8-9.
+6. Evidence-based recommendations for Phases 7.2 and 9.
 
 Public outputs (`reports/`) are aggregate only; any participant-level table is
 written to gitignored ``data/interim/``. All feature-target relationships are
@@ -229,7 +229,8 @@ def paired_bootstrap(
         "participant_macro_mae_extra_trees": round(float(et.mean()), 4),
         "participant_macro_mae_dummy_median": round(macro_dummy, 4),
         "paired_difference_dummy_minus_et": round(float(diff.mean()), 4),
-        "paired_difference_pct": round(100.0 * diff.mean() / macro_dummy, 2),
+        # A perfect reference has no defined relative improvement.
+        "paired_difference_pct": round(100.0 * diff.mean() / macro_dummy, 2) if macro_dummy else None,
         "bootstrap_ci95_low": round(float(lo), 4),
         "bootstrap_ci95_high": round(float(hi), 4),
         "bootstrap_frac_extra_trees_better": round(float((boot > 0).mean()), 4),
@@ -277,7 +278,7 @@ def _recommendations(ev: dict[str, Any]) -> list[str]:
         + ("between-participant differences dominate, so Phase 9 should test participant-level "
            "normalisation / grouping-aware targets and per-participant calibration."
            if bf >= wf else
-           "within-participant variation dominates, so Phase 8 should add temporal dynamics "
+           "within-participant variation dominates, so Phase 7.2 should add temporal dynamics "
            "(rolling/lagged sensor windows) to capture state changes over time.")
     )
     pooled = ev["associations"]["pooled_max_abs_rho"]
@@ -285,7 +286,7 @@ def _recommendations(ev: dict[str, Any]) -> list[str]:
     recs.append(
         f"Strongest single-feature associations are weak (pooled |rho|={pooled}, "
         f"within-participant |rho|={within}); no single predictor explains fatigue, so "
-        "Phase 8 should engineer richer domain/temporal features rather than rely on one channel."
+        "Phase 7.2 should engineer richer domain/temporal features rather than rely on one channel."
     )
     bias = ev["residuals"]["pooled_mean_residual_bias"]
     recs.append(
@@ -296,11 +297,15 @@ def _recommendations(ev: dict[str, Any]) -> list[str]:
     cov, mis = ev["residuals"]["by_coverage_quantile"], ev["residuals"]["by_missingness_quantile"]
     if cov and mis:
         recs.append(
-            "Residuals vary across sensor-coverage and missingness quartiles, so Phase 8 should "
+            "Residuals vary across sensor-coverage and missingness quartiles, so Phase 7.2 should "
             "add data-quality features (coverage, gap length) and Phase 9 should consider "
             "quality-aware sample weighting."
         )
     best_gain = ev["paired"]["paired_difference_pct"]
+    if best_gain is None:
+        recs.append("Dummy-Median MAE is zero, so relative improvement is undefined. "
+                    "Use the absolute paired MAE gap.")
+        return recs
     recs.append(
         f"The Extra Trees vs Dummy-Median gap is only ~{best_gain}% and not statistically "
         "established, so Phase 9 should treat all candidates as exploratory and require a "
@@ -477,6 +482,9 @@ def render_markdown(report: dict[str, Any]) -> str:
     a = report["feature_target_associations"]
     r = report["extra_trees_residuals"]
     p = report["paired_vs_dummy_median"]
+    pct = p["paired_difference_pct"]
+    gain = f"{pct}%" if pct is not None else "undefined (zero baseline MAE)"
+    approx_gain = f"~{gain}" if pct is not None else gain
     s = report["summary"]
     lines = [
         "# GenkiX - Phase 7.1 Model Performance Diagnostics",
@@ -492,7 +500,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Strongest associations: pooled |rho| = {a['pooled_max_abs_rho']}, "
         f"within-participant |rho| = {a['within_max_abs_rho']} (weak)",
         f"- Extra Trees pooled MAE {r['pooled_mae']} | bias {r['pooled_mean_residual_bias']}",
-        f"- Paired vs dummy_median: {p['paired_difference_pct']}% participant-macro MAE, "
+        f"- Paired vs dummy_median: {gain} participant-macro MAE, "
         f"95% CI [{p['bootstrap_ci95_low']}, {p['bootstrap_ci95_high']}], "
         f"excludes 0: {p['excludes_zero']}",
         f"- Permutation importance: **{s['permutation_importance']}** | "
@@ -532,7 +540,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- participant-macro MAE: Extra Trees {p['participant_macro_mae_extra_trees']} vs "
         f"dummy {p['participant_macro_mae_dummy_median']}",
         f"- paired gap {p['paired_difference_dummy_minus_et']} "
-        f"(~{p['paired_difference_pct']}%), 95% CI "
+        f"({approx_gain}), 95% CI "
         f"[{p['bootstrap_ci95_low']}, {p['bootstrap_ci95_high']}], "
         f"ET better in {p['bootstrap_frac_extra_trees_better']:.0%} of {p['n_bootstrap']} resamples",
         f"- post-selection bias: {p['post_selection_bias']}",
@@ -541,7 +549,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- {report['permutation_importance']['status']}: "
         f"{report['permutation_importance']['reason']}",
         "",
-        "## 6. Recommendations for Phase 8 / Phase 9",
+        "## 6. Recommendations for Phase 7.2 / Phase 9",
     ]
     lines += [f"- {x}" for x in report["recommendations"]]
     lines += ["", "## Caveats"]

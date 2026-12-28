@@ -189,9 +189,10 @@ proceeds without review.
 | 6 | Baseline regression models | grouped OOF dummy/linear/ridge baselines + metrics |
 | 7 | Advanced regression models | regularized + ensemble fatigue models + OOF comparison |
 | 7.1 | Model performance diagnostics | within/between variance, residuals, paired bootstrap |
-| 8 | Time-series feature engineering | temporal/rolling feature set |
+| 7.2 | Temporal Feature Engineering | temporal/rolling feature set |
+| 8 | Fatigue Classification | training-fold category definitions and classification baselines |
 | 9 | Supervised regression | fatigue-score models + metrics |
-| 10 | Supervised classification | fatigue-category models + metrics |
+| 10 | Supervised classification evaluation | fatigue-category models + grouped validation metrics |
 | 11 | Model comparison | consistent-protocol leaderboard |
 | 12 | Hyperparameter optimization | tuned models + trial logs |
 | 13 | Explainable AI (SHAP) | global/local explainability |
@@ -326,9 +327,10 @@ proceeds without review.
 | 6 — Baseline regression models | ✅ Completed | `feat: implement grouped baseline fatigue regression models` |
 | 7 — Advanced regression models | ✅ Completed | `feat: implement regularized and ensemble fatigue regression models` |
 | 7.1 — Model performance diagnostics | ✅ Completed | `feat: implement fatigue regression performance diagnostics` |
-| 8 — Time-series feature engineering | ⏳ Planned | — |
+| 7.2 — Temporal Feature Engineering | ⏳ Planned | — |
+| 8 — Fatigue Classification | ⏳ Planned | — |
 | 9 — Supervised regression | ⏳ Planned | — |
-| 10 — Supervised classification | ⏳ Planned | — |
+| 10 — Supervised classification evaluation | ⏳ Planned | — |
 | 11 — Model comparison | ⏳ Planned | — |
 | 12 — Hyperparameter optimization | ⏳ Planned | — |
 | 13 — Explainable AI (SHAP) | ⏳ Planned | — |
@@ -392,7 +394,8 @@ only ~0.5% with a 2,000-resample **participant-clustered** bootstrap 95% CI
 bias) — the gain is not statistically established. Validation-fold permutation
 importance is **deferred** (no fitted fold models are persisted). Feature-target
 relationships are reported as **observed associations, not causal**. Aggregated
-recommendations for Phases 8-9 are in the report; participant-level diagnostics
+recommendations for temporal features and regression are in the report
+(historical Phase 8 now maps to Phase 7.2, regression remains Phase 9). Participant-level diagnostics
 stay gitignored. Artefacts: `src/fatigue/models/diagnostics.py`,
 `scripts/run_diagnostics.py`, `reports/phase7_1_diagnostics_report.md`/`.json`,
 `reports/figures/phase7_1_*.png`.

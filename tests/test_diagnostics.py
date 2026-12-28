@@ -98,6 +98,7 @@ class TestPairedBootstrap(unittest.TestCase):
         p2 = paired_bootstrap(y, pred_et, pred_dummy, groups, n_boot=500)
         self.assertEqual(p1["participant_macro_mae_extra_trees"], 0.0)
         self.assertGreater(p1["paired_difference_dummy_minus_et"], 0.0)
+        self.assertEqual(p1["paired_difference_pct"], 100.0)
         self.assertTrue(p1["excludes_zero"])
         self.assertEqual(p1["bootstrap_ci95_low"], p2["bootstrap_ci95_low"])  # seeded
         self.assertIn("optimistic", p1["post_selection_bias"].lower())
@@ -107,7 +108,14 @@ class TestPairedBootstrap(unittest.TestCase):
         y = np.array([2.0, 8.0, 3.0, 7.0])
         p = paired_bootstrap(y, y.copy(), y.copy(), groups, n_boot=300)
         self.assertEqual(p["paired_difference_dummy_minus_et"], 0.0)
+        self.assertIsNone(p["paired_difference_pct"])
         self.assertFalse(p["excludes_zero"])
+
+    def test_perfect_dummy_preserves_negative_absolute_gap(self):
+        y = np.array([2.0, 8.0, 3.0, 7.0])
+        p = paired_bootstrap(y, y + 1, y, np.array([1, 1, 2, 2]), n_boot=300)
+        self.assertIsNone(p["paired_difference_pct"])
+        self.assertEqual(p["paired_difference_dummy_minus_et"], -1.0)
 
 
 class TestResidualDiagnostics(unittest.TestCase):
