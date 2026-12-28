@@ -147,8 +147,8 @@ GenkiX/
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
-│  ├─ data/       {load, validate, preprocess, eda, features}.py
-│  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
+│  ├─ data/       {load, validate, preprocess, eda, features, temporal}.py
+│  ├─ features/   # reserved for future feature modules
 │  ├─ models/     {preprocessing, baselines, advanced, diagnostics, train, evaluate, tune, compare}.py  # Phases 5-7.1
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
@@ -166,7 +166,8 @@ GenkiX/
 │  ├─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
 │  ├─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
 │  ├─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
-│  └─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
+│  ├─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
+│  └─ build_temporal.py      # Phase 7.2 development-only temporal features
 └─ tests/
    └─ test_*.py
 ```
@@ -327,7 +328,7 @@ proceeds without review.
 | 6 — Baseline regression models | ✅ Completed | `feat: implement grouped baseline fatigue regression models` |
 | 7 — Advanced regression models | ✅ Completed | `feat: implement regularized and ensemble fatigue regression models` |
 | 7.1 — Model performance diagnostics | ✅ Completed | `feat: implement fatigue regression performance diagnostics` |
-| 7.2 — Temporal Feature Engineering | ⏳ Planned | — |
+| 7.2 — Temporal Feature Engineering | ✅ Completed | `feat: implement leakage-safe temporal fatigue features` |
 | 8 — Fatigue Classification | ⏳ Planned | — |
 | 9 — Supervised regression | ⏳ Planned | — |
 | 10 — Supervised classification evaluation | ⏳ Planned | — |
@@ -401,5 +402,15 @@ stay gitignored. Artefacts: `src/fatigue/models/diagnostics.py`,
 `reports/figures/phase7_1_*.png`.
 
 ---
+
+**Phase 7.2.** The [temporal report](../reports/phase7_2_temporal_report.md)
+and its JSON counterpart describe 33 additional predictors for the 318 frozen
+development assessments from 22 participants. The 161 combined predictors
+include recent variability, changes, elapsed-time slopes, prior-day summaries,
+three-day personal deviations and quality indicators. At least one personal
+deviation was available for 254 assessments. Of 23 cold starts, 21 retained
+a recent signal. The [data dictionary](DATA_DICTIONARY.md) defines the
+coverage rules and private join keys. No models were fitted or holdout
+features generated. Predictive benefit remains untested. Phase 8 is pending.
 
 *This roadmap is maintained as development progresses.*

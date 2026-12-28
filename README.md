@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 7.1 are complete.** The pipeline covers data validation,
+**Phases 0 through 7.2 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -63,5 +63,8 @@ median baseline. The exploratory gain of about 0.5% is inconclusive because
 the paired bootstrap interval includes zero. The 71 assessments from five
 holdout participants remain reserved for approved final evaluation.
 
-Next are Phase 7.2 (Temporal Feature Engineering) and Phase 8 (Fatigue
-Classification). Explanations, recommendations and the dashboard remain planned.
+[Phase 7.2](reports/phase7_2_temporal_report.md) adds 33 development-only
+temporal predictors for 161 total. Personal baselines require three consecutive
+prior days of adequate sensor coverage and no questionnaire labels. The
+regression results above predate this extension. Phase 8 (Fatigue Classification)
+is next. Explanations, recommendations and the dashboard remain planned.

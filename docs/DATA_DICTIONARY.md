@@ -622,3 +622,57 @@ peak *process* RSS ≈ 419 MB. The one-file-at-a-time strategy is preserved.
 - Fully-empty rows are **presumed**, not confirmed, non-wear.
 - All EDA associations are **exploratory**; supervised feature selection must
   happen **inside training folds** in Phase 4.
+
+## 12. Phase 7.2 temporal extension
+
+Run `.venv\Scripts\python.exe -B scripts/build_temporal.py` after Phases 2, 4
+and 5. The private `data/interim/phase7_2_temporal_dev.parquet` contains
+318 development assessments, keyed by `SubjectID` and `day`, plus 33 predictors.
+Join one-to-one on both keys to the frozen development rows only. Keys are
+never predictors. The original 128 predictors, Q1 values and splits stay in
+their original files. No answers enter this extension.
+
+### Window definitions
+
+The Phase 4 `window_minutes` offset from study-day midnight reproduces the
+conservative UTC cutoff. Use minute slots through the cutoff inclusive,
+stopping at midnight when looking back within the current day. Missing rows
+count as missing slots. There is no interpolation. Historical days follow
+the same naive sensor calendar, including days without an assessment.
+Absolute timezone alignment remains unverified. Calendar boundaries may
+differ from local civil time. EnergyExpenditure and GalvanicSkinResponse
+units remain unverified and neither channel is used here.
+
+HR and HRV capture cardiac level and variability, RESP captures breathing,
+SkinTemperature captures peripheral temperature and ActivityCounts captures
+movement intensity. Each contributes the five summaries below in its original
+units, with slopes in units per hour. These complement the existing means.
+
+| Suffix | Definition |
+|---|---|
+| `_std_1h` | Sample SD over the last 60 slots, at least 30 finite values |
+| `_delta_1h` | Last 60-slot mean minus the preceding nonoverlapping 60-slot mean, at least 30 observations each |
+| `_slope_3h` | Least-squares slope on elapsed time over the last 180 slots, at least 90 observations spanning at least 90 minutes |
+| `_prev_day_mean` | Mean on exactly D−1, at least 288 of 1,440 minutes observed |
+| `_dev_3d` | Current day-to-cutoff mean minus the equally weighted mean of D−1, D−2 and D−3 daily means |
+
+Daily means require 20% channel coverage independently on every contributing
+day, including the elapsed part of today. Missing or sparse days invalidate
+the deviation. Older days never substitute. Partial-day versus full-day
+comparisons can reflect time of day and wear patterns. These coverage rules
+are engineering choices. Unavailable estimates remain NaN.
+
+### Eight quality indicators
+
+- `HR_coverage_3h`, `HRV_coverage_3h`, `RESP_coverage_3h` measure observed
+  fractions of available same-day slots. Temperature and activity coverage
+  were omitted because their rankings coincided and tracked existing row counts.
+- `selected_missing_1h` is the missing fraction across all five channels and
+  available same-day slots in the last hour.
+- `longest_gap_3h_min` counts the longest run of minutes without any selected
+  channel, including edge gaps. `last_seen_3h_min` is minutes since the last
+  selected observation in that window, or NaN if none.
+- `previous_day_coverage` is the D−1 fraction of minutes with any selected
+  channel. `history_streak_days` counts consecutive days back from D−1 meeting
+  20% any-channel coverage, capped at three. No observations give zero
+  coverage. This streak alone does not qualify a channel for a deviation.
