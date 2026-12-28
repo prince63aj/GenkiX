@@ -1,0 +1,30 @@
+{
+  "scope": "synthetic only",
+  "scenarios": 16,
+  "statuses": {
+    "abstained": 7,
+    "suggested": 6,
+    "conflict": 1,
+    "invalid": 2
+  },
+  "actions": 10,
+  "rules": {
+    "priorities": 4,
+    "relax": 3,
+    "reported_screen_break": 2,
+    "observed_screen_break": 1
+  },
+  "sources": {
+    "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health": 7,
+    "https://www.hse.gov.uk/msd/dse/work-routine.htm": 3
+  },
+  "runtime_ms": 0.257,
+  "peak_rss_mb": 81.1171875,
+  "default_order": [
+    "reported_screen_break",
+    "observed_screen_break",
+    "priorities",
+    "relax"
+  ],
+  "max_actions": 2
+}

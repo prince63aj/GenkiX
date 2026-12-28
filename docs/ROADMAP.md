@@ -145,7 +145,8 @@ GenkiX/
 ├─ notebooks/
 │  ├─ 01_exploratory_data_analysis.ipynb
 │  ├─ 07_forecasting_analysis.ipynb  # aggregate support and paired comparisons
-│  └─ 08_explainable_ai.ipynb        # aggregate validation explanations
+│  ├─ 08_explainable_ai.ipynb        # aggregate validation explanations
+│  └─ 09_recommendation_analysis.ipynb # synthetic wellness examples
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
@@ -153,7 +154,7 @@ GenkiX/
 │  ├─ features/   # reserved for future feature modules
 │  ├─ models/     {preprocessing, baselines, advanced, diagnostics, train, evaluate, tune, compare}.py  # Phases 5-7.1
 │  ├─ explain/    {regression, plots}.py
-│  ├─ recommend/  wellness_rules.py
+│  ├─ recommend/  {wellness_rules, scenarios}.py
 │  ├─ monitoring/ realtime_sim.py
 │  └─ utils/      io.py
 ├─ app/
@@ -173,7 +174,8 @@ GenkiX/
 │  ├─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
 │  ├─ optimize_regression.py  # Phase 9 nested Q1 optimization
 │  ├─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
-│  └─ explain_regression.py   # Phase 11 validation explanations
+│  ├─ explain_regression.py   # Phase 11 validation explanations
+│  └─ validate_recommendations.py # Phase 12 synthetic validation
 └─ tests/
    └─ test_*.py
 ```
@@ -201,10 +203,10 @@ proceeds without review.
 | 9 | Q1 regression optimization | nested grouped tuning, weighting and feature comparisons |
 | 10 | Exploratory fatigue forecasting | next-day Q1 feasibility and grouped forecasts |
 | 11 | Explainable AI | validation permutation, group stability, SHAP and sensitivity |
-| 12 | Hyperparameter optimization | tuned models + trial logs |
+| 12 | Adaptive wellness recommendations | deterministic rules, source attribution and abstention |
 | 13 | Model comparison and explanation review | consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
 | 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
-| 15 | Adaptive wellness recommendations | rule-based recommender |
+| 15 | Personalized recommendation integration | connect the rule engine to personalized assessment |
 | 16 | Simulated real-time monitoring | replay-based stream demo |
 | 17 | Interactive Streamlit dashboard | multi-tab app |
 | 18 | Model serialization | versioned bundle + model card |
@@ -339,10 +341,10 @@ proceeds without review.
 | 9 — Q1 regression optimization | ✅ Completed | `feat: implement participant-aware fatigue model optimization` |
 | 10 — Exploratory fatigue forecasting | ✅ Completed | `feat: assess next-day fatigue forecasting feasibility` |
 | 11 — Explainable AI | ✅ Completed | `feat: implement fatigue model explainability pipeline` |
-| 12 — Hyperparameter optimization | ⏳ Planned | — |
+| 12 — Adaptive wellness recommendations | ✅ Completed | `feat: implement adaptive wellness recommendation engine` |
 | 13 — Model comparison and explanation review | ⏳ Planned | — |
 | 14 — Personalized fatigue assessment | ⏳ Planned | — |
-| 15 — Adaptive wellness recommendations | ⏳ Planned | — |
+| 15 — Personalized recommendation integration | ⏳ Planned | — |
 | 16 — Simulated real-time monitoring | ⏳ Planned | — |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | — |
 | 18 — Model serialization | ⏳ Planned | — |
@@ -501,6 +503,33 @@ consumers can use `fatigue.explain.regression.load_report()` for the aggregate
 JSON, including scope, caveats, signed rankings, SHAP magnitudes and curves.
 Keep local contributions and sensitivities in gitignored
 `data/interim/phase11_local_explanations.parquet`. No holdout evaluation.
+
+**Phase 12.** Run `.venv\Scripts\python.exe -B scripts/validate_recommendations.py`.
+The [aggregate report](../reports/phase12_recommendation_report.md) and
+[demonstration notebook](../notebooks/09_recommendation_analysis.ipynb)
+cover 16 synthetic scenarios. These checks establish deterministic behavior
+only. Six cases produced suggestions, seven abstained, two flagged invalid
+inputs and one flagged a conflict. These counts reflect the chosen scenarios.
+They do not estimate real-world frequencies, safety or wellness outcomes.
+The [HSE](https://www.hse.gov.uk/msd/dse/work-routine.htm) supports screen
+breaks and [NIMH](https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health)
+supports prioritizing tasks and relaxing activities. Neither source validates
+the engine's decision rules.
+
+`fatigue.recommend.wellness_rules.recommend(WellnessContext(...), RuleConfig(...))`
+returns ordered, deduplicated decisions. Each decision exposes a JSON-compatible
+`to_dict()` payload for presentation or retrieval. Preserve the status, source,
+rationale and limitations. Invalid, conflicting and abstained decisions carry
+no action. Model predictions never select recommendations.
+
+Q1 retains its original no-fatigue anchor. The screen-work rule requires
+explicit screen context plus a fatigue report or fully observed zero steps.
+The caller supplies one completed window. Coverage is the fraction of expected
+minute slots with recorded rows. Missingness is the fraction of those rows
+without usable steps. Neither measure is a confidence score. The sources
+support general suggestions, while rule eligibility and priority are project
+choices. Phase 9 remains the reference for hyperparameter optimization and
+the saved candidate grid. Future model comparisons should retain trial logs.
 
 ## 12. Expansion strategy after v1.0
 

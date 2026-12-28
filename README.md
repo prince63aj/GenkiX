@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 11 are complete.** The pipeline covers data validation,
+**Phases 0 through 12 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -101,6 +101,13 @@ The [explanation notebook](notebooks/08_explainable_ai.ipynb) uses saved
 aggregates without training. The explanation pipeline was verified with
 SHAP 0.54.1, scikit-learn 1.10.0 and NumPy 2.5.5. These versions document
 the tested environment. The dependency list is unpinned.
+
+[Phase 12](reports/phase12_recommendation_report.md) provides optional,
+nonclinical wellness suggestions. Predictions alone cannot trigger actions.
+The [synthetic notebook](notebooks/09_recommendation_analysis.ipynb) shows
+how the engine prioritizes suggestions and withholds them when evidence
+is insufficient or contradictory. The 16 designed scenarios verify rule
+behavior. They cannot establish real-world benefit or clinical validity.
 
 ## After v1.0
 
