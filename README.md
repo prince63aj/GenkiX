@@ -13,8 +13,8 @@ contributing factors, and recommends personalized adaptive wellness routines.
   continuous multi-sensor wearable data with daily subject-reported fatigue
   (healthy adults; 28 subjects, 973 recording days; 1-minute sensor resolution;
   daily PRO labels).
-- **Approach:** regression-first fatigue-score prediction, plus classification
-  into fatigue categories derived from the real score distribution.
+- **Approach:** Q1 fatigue-score regression and classification of genuine
+  Q2 daily change and Q3/Q4 exhaustion responses.
 - **Validation:** participant-level grouped cross-validation (no data leakage).
 
 ## Project structure
@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 7.2 are complete.** The pipeline covers data validation,
+**Phases 0 through 8 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -66,5 +66,10 @@ holdout participants remain reserved for approved final evaluation.
 [Phase 7.2](reports/phase7_2_temporal_report.md) adds 33 development-only
 temporal predictors for 161 total. Personal baselines require three consecutive
 prior days of adequate sensor coverage and no questionnaire labels. The
-regression results above predate this extension. Phase 8 (Fatigue Classification)
-is next. Explanations, recommendations and the dashboard remain planned.
+regression results above predate this extension.
+
+[Phase 8](reports/phase8_classification_report.md) compared four classifiers
+using each question's own cutoff and the same frozen participant folds.
+The most-frequent dummy had lower ordinal error than every learned model on
+both exhaustion questions. Only two participants reported “Always” for each
+question, limiting conclusions about that class. Phase 9 remains pending.

@@ -120,7 +120,7 @@ def _recent_mean(v: np.ndarray, minutes: float) -> float:
 
 def _assessment_feature_row(
     ts: np.ndarray, day_arr: np.ndarray, chan: dict[str, np.ndarray],
-    ac: np.ndarray, a: pd.Series,
+    ac: np.ndarray, a: pd.Series, *, include_q1: bool = True,
 ) -> dict[str, Any]:
     """Feature vector for ONE assessment from its own participant's arrays."""
     d = np.datetime64(pd.Timestamp(a["day"]).normalize(), "us")
@@ -132,11 +132,11 @@ def _assessment_feature_row(
     rec: dict[str, Any] = {
         "SubjectID": int(a["SubjectID"]),
         "day": pd.Timestamp(a["day"]),
-        TARGET_COLUMN: float(a["value"]),
+        **({TARGET_COLUMN: float(a["value"])} if include_q1 else {}),
         "basis": "utc",
         "tz_offset_hours": int(a["tz_offset_hours"]),
         "assessment_hour": int(cutoff.hour),
-        "assessment_dow": int(cutoff.dayofweek),
+        "assessment_dow": int(cutoff.day_of_week),
         "window_minutes": float(
             (cutoff - pd.Timestamp(a["day"]).normalize()).total_seconds() / 60.0
         ),

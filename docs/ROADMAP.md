@@ -167,7 +167,8 @@ GenkiX/
 │  ├─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
 │  ├─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
 │  ├─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
-│  └─ build_temporal.py      # Phase 7.2 development-only temporal features
+│  ├─ build_temporal.py      # Phase 7.2 development-only temporal features
+│  └─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
 └─ tests/
    └─ test_*.py
 ```
@@ -191,7 +192,7 @@ proceeds without review.
 | 7 | Advanced regression models | regularized + ensemble fatigue models + OOF comparison |
 | 7.1 | Model performance diagnostics | within/between variance, residuals, paired bootstrap |
 | 7.2 | Temporal Feature Engineering | temporal/rolling feature set |
-| 8 | Fatigue Classification | training-fold category definitions and classification baselines |
+| 8 | Fatigue Classification | genuine Q2/Q3/Q4 classes and grouped classification baselines |
 | 9 | Supervised regression | fatigue-score models + metrics |
 | 10 | Supervised classification evaluation | fatigue-category models + grouped validation metrics |
 | 11 | Model comparison | consistent-protocol leaderboard |
@@ -329,7 +330,7 @@ proceeds without review.
 | 7 — Advanced regression models | ✅ Completed | `feat: implement regularized and ensemble fatigue regression models` |
 | 7.1 — Model performance diagnostics | ✅ Completed | `feat: implement fatigue regression performance diagnostics` |
 | 7.2 — Temporal Feature Engineering | ✅ Completed | `feat: implement leakage-safe temporal fatigue features` |
-| 8 — Fatigue Classification | ⏳ Planned | — |
+| 8 — Fatigue Classification | ✅ Completed | `feat: implement grouped fatigue classification pipeline` |
 | 9 — Supervised regression | ⏳ Planned | — |
 | 10 — Supervised classification evaluation | ⏳ Planned | — |
 | 11 — Model comparison | ⏳ Planned | — |
@@ -411,6 +412,20 @@ three-day personal deviations and quality indicators. At least one personal
 deviation was available for 254 assessments. Of 23 cold starts, 21 retained
 a recent signal. The [data dictionary](DATA_DICTIONARY.md) defines the
 coverage rules and private join keys. No models were fitted or holdout
-features generated. Predictive benefit remains untested. Phase 8 is pending.
+features generated. The incremental benefit of temporal predictors remains untested.
+
+**Phase 8.** Run `.venv\Scripts\python.exe -B scripts/train_classification.py`.
+The [classification report](../reports/phase8_classification_report.md) and
+matching JSON summarize four classifiers across the frozen development folds.
+Each question uses its own final daily answer and UTC cutoff to rebuild 161
+predictors. Q2 has 319 eligible assessments, Q3 and Q4 have 318 each.
+All 22 development participants contribute. No Q1 bins or holdout data are used.
+Only two participants contributed Always responses per exhaustion target.
+Three validation folds lack that class for each target. All training folds
+contain every class. Pooled balanced accuracy for the strongest learned model
+versus the measured most-frequent dummy was 0.3723 vs 0.3333 for Q2,
+0.2343 vs 0.2000 for Q3 and 0.1638 vs 0.1542 for Q4. No learned model beat
+the dummy on ordinal MAE. Predictions stay in gitignored
+`data/interim/phase8_predictions.parquet`. Phase 9 remains pending.
 
 *This roadmap is maintained as development progresses.*

@@ -87,7 +87,9 @@ def participant_features(sensor, assessments):
     sid = assessments.SubjectID.iloc[0]
     if not (sensor.SubjectID.eq(sid).all() and assessments.SubjectID.eq(sid).all()):
         raise ValueError("Mixed participants")
-    data = sensor.set_index("Timestamp", verify_integrity=True)[CHANNELS].astype(float)
+    data = sensor.set_index("Timestamp")[CHANNELS].astype(float)
+    if not data.index.is_unique:
+        raise ValueError("Duplicate sensor timestamps")
     if not data.index.equals(data.index.floor("min")):
         raise ValueError("Expected minute-aligned sensor data")
     data = data.where(np.isfinite(data))
