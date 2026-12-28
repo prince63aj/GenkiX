@@ -1,0 +1,2210 @@
+{
+  "target": "Q1",
+  "scope": "development validation only",
+  "caution": "Exploratory model behavior only. Neither causal effects nor personal advice. Correlated summaries can substitute for each other. Permutations and one-variable changes can create implausible combinations. Group shuffling preserves relationships within a channel but breaks relationships across groups.",
+  "participants": 22,
+  "assessments": 318,
+  "folds": 5,
+  "repeats": 5,
+  "percentiles": [
+    10,
+    25,
+    50,
+    75,
+    90
+  ],
+  "feature_groups": {
+    "timing": [
+      "assessment_hour",
+      "assessment_dow",
+      "window_minutes"
+    ],
+    "coverage": [
+      "n_window_rows",
+      "n_valid_rows",
+      "pre_assessment_coverage",
+      "missing_frac_continuous",
+      "n_rows_1h",
+      "n_rows_3h"
+    ],
+    "ActivityCounts": [
+      "ActivityCounts_mean",
+      "ActivityCounts_median",
+      "ActivityCounts_std",
+      "ActivityCounts_min",
+      "ActivityCounts_max",
+      "ActivityCounts_iqr",
+      "ActivityCounts_cv",
+      "ActivityCounts_range",
+      "ActivityCounts_mean_1h",
+      "ActivityCounts_mean_3h",
+      "ActivityCounts_sum"
+    ],
+    "Barometer": [
+      "Barometer_mean",
+      "Barometer_median",
+      "Barometer_std",
+      "Barometer_min",
+      "Barometer_max",
+      "Barometer_iqr",
+      "Barometer_cv",
+      "Barometer_range",
+      "Barometer_mean_1h",
+      "Barometer_mean_3h"
+    ],
+    "BloodPerfusion": [
+      "BloodPerfusion_mean",
+      "BloodPerfusion_median",
+      "BloodPerfusion_std",
+      "BloodPerfusion_min",
+      "BloodPerfusion_max",
+      "BloodPerfusion_iqr",
+      "BloodPerfusion_cv",
+      "BloodPerfusion_range",
+      "BloodPerfusion_mean_1h",
+      "BloodPerfusion_mean_3h"
+    ],
+    "BloodPulseWave": [
+      "BloodPulseWave_mean",
+      "BloodPulseWave_median",
+      "BloodPulseWave_std",
+      "BloodPulseWave_min",
+      "BloodPulseWave_max",
+      "BloodPulseWave_iqr",
+      "BloodPulseWave_cv",
+      "BloodPulseWave_range",
+      "BloodPulseWave_mean_1h",
+      "BloodPulseWave_mean_3h"
+    ],
+    "EnergyExpenditure": [
+      "EnergyExpenditure_mean",
+      "EnergyExpenditure_median",
+      "EnergyExpenditure_std",
+      "EnergyExpenditure_min",
+      "EnergyExpenditure_max",
+      "EnergyExpenditure_iqr",
+      "EnergyExpenditure_cv",
+      "EnergyExpenditure_range",
+      "EnergyExpenditure_mean_1h",
+      "EnergyExpenditure_mean_3h",
+      "EnergyExpenditure_sum"
+    ],
+    "GalvanicSkinResponse": [
+      "GalvanicSkinResponse_mean",
+      "GalvanicSkinResponse_median",
+      "GalvanicSkinResponse_std",
+      "GalvanicSkinResponse_min",
+      "GalvanicSkinResponse_max",
+      "GalvanicSkinResponse_iqr",
+      "GalvanicSkinResponse_cv",
+      "GalvanicSkinResponse_range",
+      "GalvanicSkinResponse_mean_1h",
+      "GalvanicSkinResponse_mean_3h"
+    ],
+    "HR": [
+      "HR_mean",
+      "HR_median",
+      "HR_std",
+      "HR_min",
+      "HR_max",
+      "HR_iqr",
+      "HR_cv",
+      "HR_range",
+      "HR_mean_1h",
+      "HR_mean_3h"
+    ],
+    "HRV": [
+      "HRV_mean",
+      "HRV_median",
+      "HRV_std",
+      "HRV_min",
+      "HRV_max",
+      "HRV_iqr",
+      "HRV_cv",
+      "HRV_range",
+      "HRV_mean_1h",
+      "HRV_mean_3h"
+    ],
+    "RESP": [
+      "RESP_mean",
+      "RESP_median",
+      "RESP_std",
+      "RESP_min",
+      "RESP_max",
+      "RESP_iqr",
+      "RESP_cv",
+      "RESP_range",
+      "RESP_mean_1h",
+      "RESP_mean_3h"
+    ],
+    "Steps": [
+      "Steps_mean",
+      "Steps_median",
+      "Steps_std",
+      "Steps_min",
+      "Steps_max",
+      "Steps_iqr",
+      "Steps_cv",
+      "Steps_range",
+      "Steps_mean_1h",
+      "Steps_mean_3h",
+      "Steps_sum"
+    ],
+    "SkinTemperature": [
+      "SkinTemperature_mean",
+      "SkinTemperature_median",
+      "SkinTemperature_std",
+      "SkinTemperature_min",
+      "SkinTemperature_max",
+      "SkinTemperature_iqr",
+      "SkinTemperature_range",
+      "SkinTemperature_mean_1h",
+      "SkinTemperature_mean_3h"
+    ],
+    "ActivityClass": [
+      "ActivityClass_frac_undefined",
+      "ActivityClass_frac_resting",
+      "ActivityClass_frac_other",
+      "ActivityClass_frac_biking",
+      "ActivityClass_frac_running",
+      "ActivityClass_frac_walking",
+      "ActivityClass_active_frac"
+    ]
+  },
+  "models": {
+    "ridge": {
+      "participant_macro_mae": 2.1558,
+      "pooled_r2": -0.4794,
+      "features": {
+        "mean_rank_correlation": 0.0089,
+        "importance": {
+          "HR_range": {
+            "delta_mae": 0.045239,
+            "fold_sd": 0.042411,
+            "positive_folds": 5,
+            "top5_folds": 2
+          },
+          "BloodPulseWave_mean_3h": {
+            "delta_mae": 0.033783,
+            "fold_sd": 0.042753,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "HR_max": {
+            "delta_mae": 0.032799,
+            "fold_sd": 0.049303,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "n_valid_rows": {
+            "delta_mae": 0.030557,
+            "fold_sd": 0.028216,
+            "positive_folds": 2,
+            "top5_folds": 2
+          },
+          "BloodPulseWave_min": {
+            "delta_mae": 0.026622,
+            "fold_sd": 0.02605,
+            "positive_folds": 4,
+            "top5_folds": 2
+          },
+          "GalvanicSkinResponse_mean_3h": {
+            "delta_mae": 0.023847,
+            "fold_sd": 0.0201,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "Barometer_iqr": {
+            "delta_mae": 0.020328,
+            "fold_sd": 0.021861,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "HR_mean_1h": {
+            "delta_mae": 0.018541,
+            "fold_sd": 0.030366,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "SkinTemperature_max": {
+            "delta_mae": 0.016388,
+            "fold_sd": 0.048998,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "Steps_std": {
+            "delta_mae": 0.013753,
+            "fold_sd": 0.01968,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_cv": {
+            "delta_mae": 0.01317,
+            "fold_sd": 0.01129,
+            "positive_folds": 5,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_median": {
+            "delta_mae": 0.013076,
+            "fold_sd": 0.01272,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_mean_3h": {
+            "delta_mae": 0.012989,
+            "fold_sd": 0.010245,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "missing_frac_continuous": {
+            "delta_mae": 0.012726,
+            "fold_sd": 0.03263,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HRV_min": {
+            "delta_mae": 0.011695,
+            "fold_sd": 0.023835,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean": {
+            "delta_mae": 0.011063,
+            "fold_sd": 0.020796,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "SkinTemperature_range": {
+            "delta_mae": 0.011024,
+            "fold_sd": 0.008712,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityCounts_max": {
+            "delta_mae": 0.010535,
+            "fold_sd": 0.0065,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityCounts_range": {
+            "delta_mae": 0.010535,
+            "fold_sd": 0.0065,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_cv": {
+            "delta_mae": 0.010504,
+            "fold_sd": 0.021159,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Steps_mean": {
+            "delta_mae": 0.010385,
+            "fold_sd": 0.010867,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "SkinTemperature_median": {
+            "delta_mae": 0.010177,
+            "fold_sd": 0.017014,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "pre_assessment_coverage": {
+            "delta_mae": 0.00981,
+            "fold_sd": 0.012819,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "RESP_min": {
+            "delta_mae": 0.009613,
+            "fold_sd": 0.007931,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_std": {
+            "delta_mae": 0.008719,
+            "fold_sd": 0.013063,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_other": {
+            "delta_mae": 0.008598,
+            "fold_sd": 0.0189,
+            "positive_folds": 1,
+            "top5_folds": 1
+          },
+          "BloodPerfusion_mean": {
+            "delta_mae": 0.008563,
+            "fold_sd": 0.007955,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityCounts_std": {
+            "delta_mae": 0.008337,
+            "fold_sd": 0.007479,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HRV_median": {
+            "delta_mae": 0.007674,
+            "fold_sd": 0.010961,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_median": {
+            "delta_mae": 0.007143,
+            "fold_sd": 0.012287,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_sum": {
+            "delta_mae": 0.007139,
+            "fold_sd": 0.003496,
+            "positive_folds": 5,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_cv": {
+            "delta_mae": 0.006666,
+            "fold_sd": 0.012972,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_mean": {
+            "delta_mae": 0.00655,
+            "fold_sd": 0.010631,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HR_min": {
+            "delta_mae": 0.006367,
+            "fold_sd": 0.041115,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "HR_cv": {
+            "delta_mae": 0.006283,
+            "fold_sd": 0.01149,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "HRV_mean_3h": {
+            "delta_mae": 0.005735,
+            "fold_sd": 0.007894,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_range": {
+            "delta_mae": 0.005238,
+            "fold_sd": 0.019333,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_walking": {
+            "delta_mae": 0.005219,
+            "fold_sd": 0.00793,
+            "positive_folds": 5,
+            "top5_folds": 1
+          },
+          "ActivityClass_frac_resting": {
+            "delta_mae": 0.004496,
+            "fold_sd": 0.006501,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "n_window_rows": {
+            "delta_mae": 0.004331,
+            "fold_sd": 0.013268,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "HR_std": {
+            "delta_mae": 0.00431,
+            "fold_sd": 0.013293,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_mean": {
+            "delta_mae": 0.003605,
+            "fold_sd": 0.012065,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "Steps_sum": {
+            "delta_mae": 0.00341,
+            "fold_sd": 0.005229,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_iqr": {
+            "delta_mae": 0.00302,
+            "fold_sd": 0.002972,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "assessment_dow": {
+            "delta_mae": 0.002914,
+            "fold_sd": 0.010863,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_max": {
+            "delta_mae": 0.002887,
+            "fold_sd": 0.005094,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_std": {
+            "delta_mae": 0.00183,
+            "fold_sd": 0.007826,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "HRV_range": {
+            "delta_mae": 0.001704,
+            "fold_sd": 0.008294,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "RESP_std": {
+            "delta_mae": 0.001648,
+            "fold_sd": 0.013805,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_median": {
+            "delta_mae": 0.001299,
+            "fold_sd": 0.01491,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "window_minutes": {
+            "delta_mae": 0.001189,
+            "fold_sd": 0.002501,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_mean_3h": {
+            "delta_mae": 0.001177,
+            "fold_sd": 0.00165,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_max": {
+            "delta_mae": 0.001087,
+            "fold_sd": 0.007349,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "assessment_hour": {
+            "delta_mae": 0.001019,
+            "fold_sd": 0.002544,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "n_rows_3h": {
+            "delta_mae": 0.000963,
+            "fold_sd": 0.020668,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_running": {
+            "delta_mae": 0.000834,
+            "fold_sd": 0.003066,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "RESP_range": {
+            "delta_mae": 0.000751,
+            "fold_sd": 0.004873,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_max": {
+            "delta_mae": 0.000747,
+            "fold_sd": 0.011429,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "Steps_iqr": {
+            "delta_mae": 0.000645,
+            "fold_sd": 0.007603,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_cv": {
+            "delta_mae": 0.000217,
+            "fold_sd": 0.002866,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_iqr": {
+            "delta_mae": 0.000138,
+            "fold_sd": 0.004255,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Steps_min": {
+            "delta_mae": -0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "ActivityCounts_min": {
+            "delta_mae": -0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "Steps_median": {
+            "delta_mae": -0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_range": {
+            "delta_mae": -0.000115,
+            "fold_sd": 0.003174,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_mean": {
+            "delta_mae": -0.000211,
+            "fold_sd": 0.006153,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean_1h": {
+            "delta_mae": -0.000329,
+            "fold_sd": 0.004956,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Barometer_min": {
+            "delta_mae": -0.00039,
+            "fold_sd": 0.006297,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_mean": {
+            "delta_mae": -0.000473,
+            "fold_sd": 0.005046,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_min": {
+            "delta_mae": -0.000719,
+            "fold_sd": 0.017468,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityClass_active_frac": {
+            "delta_mae": -0.000866,
+            "fold_sd": 0.004697,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_median": {
+            "delta_mae": -0.000903,
+            "fold_sd": 0.00674,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_sum": {
+            "delta_mae": -0.000929,
+            "fold_sd": 0.012016,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_iqr": {
+            "delta_mae": -0.00101,
+            "fold_sd": 0.004953,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_mean_1h": {
+            "delta_mae": -0.001039,
+            "fold_sd": 0.00244,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean": {
+            "delta_mae": -0.001069,
+            "fold_sd": 0.017443,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_cv": {
+            "delta_mae": -0.001373,
+            "fold_sd": 0.012822,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_min": {
+            "delta_mae": -0.001643,
+            "fold_sd": 0.011982,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "ActivityCounts_cv": {
+            "delta_mae": -0.001781,
+            "fold_sd": 0.0054,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_undefined": {
+            "delta_mae": -0.001928,
+            "fold_sd": 0.006573,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_std": {
+            "delta_mae": -0.002069,
+            "fold_sd": 0.004502,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "HRV_max": {
+            "delta_mae": -0.002744,
+            "fold_sd": 0.002509,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_mean": {
+            "delta_mae": -0.00294,
+            "fold_sd": 0.005208,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Barometer_mean_1h": {
+            "delta_mae": -0.003033,
+            "fold_sd": 0.00761,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_mean": {
+            "delta_mae": -0.003106,
+            "fold_sd": 0.022632,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_mean_3h": {
+            "delta_mae": -0.00314,
+            "fold_sd": 0.018123,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "BloodPulseWave_iqr": {
+            "delta_mae": -0.00317,
+            "fold_sd": 0.013963,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_median": {
+            "delta_mae": -0.003379,
+            "fold_sd": 0.028873,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "Barometer_median": {
+            "delta_mae": -0.003492,
+            "fold_sd": 0.012817,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_mean_1h": {
+            "delta_mae": -0.003915,
+            "fold_sd": 0.003655,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Barometer_max": {
+            "delta_mae": -0.003961,
+            "fold_sd": 0.00509,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_iqr": {
+            "delta_mae": -0.003998,
+            "fold_sd": 0.011721,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HR_iqr": {
+            "delta_mae": -0.004115,
+            "fold_sd": 0.007146,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_biking": {
+            "delta_mae": -0.004267,
+            "fold_sd": 0.019299,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Steps_mean_1h": {
+            "delta_mae": -0.004442,
+            "fold_sd": 0.006034,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "SkinTemperature_std": {
+            "delta_mae": -0.004943,
+            "fold_sd": 0.008435,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_mean_1h": {
+            "delta_mae": -0.005289,
+            "fold_sd": 0.01247,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_range": {
+            "delta_mae": -0.005336,
+            "fold_sd": 0.007411,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean_3h": {
+            "delta_mae": -0.005494,
+            "fold_sd": 0.006501,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_iqr": {
+            "delta_mae": -0.005629,
+            "fold_sd": 0.010501,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "RESP_cv": {
+            "delta_mae": -0.005748,
+            "fold_sd": 0.012369,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_median": {
+            "delta_mae": -0.005813,
+            "fold_sd": 0.022918,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_std": {
+            "delta_mae": -0.006318,
+            "fold_sd": 0.017655,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean_1h": {
+            "delta_mae": -0.006932,
+            "fold_sd": 0.005712,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_min": {
+            "delta_mae": -0.007547,
+            "fold_sd": 0.008267,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_min": {
+            "delta_mae": -0.007552,
+            "fold_sd": 0.007526,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Barometer_cv": {
+            "delta_mae": -0.007924,
+            "fold_sd": 0.009657,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_max": {
+            "delta_mae": -0.008132,
+            "fold_sd": 0.007378,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "n_rows_1h": {
+            "delta_mae": -0.008215,
+            "fold_sd": 0.023477,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_std": {
+            "delta_mae": -0.008804,
+            "fold_sd": 0.010314,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "HR_mean_3h": {
+            "delta_mae": -0.009123,
+            "fold_sd": 0.012235,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Steps_max": {
+            "delta_mae": -0.009192,
+            "fold_sd": 0.012854,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Steps_range": {
+            "delta_mae": -0.009192,
+            "fold_sd": 0.012854,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_std": {
+            "delta_mae": -0.00924,
+            "fold_sd": 0.012278,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_range": {
+            "delta_mae": -0.009947,
+            "fold_sd": 0.007757,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityCounts_mean_1h": {
+            "delta_mae": -0.011385,
+            "fold_sd": 0.016656,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_max": {
+            "delta_mae": -0.011981,
+            "fold_sd": 0.015788,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_mean_1h": {
+            "delta_mae": -0.013128,
+            "fold_sd": 0.010331,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_range": {
+            "delta_mae": -0.014149,
+            "fold_sd": 0.017734,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "RESP_mean_1h": {
+            "delta_mae": -0.014456,
+            "fold_sd": 0.053851,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "RESP_iqr": {
+            "delta_mae": -0.014907,
+            "fold_sd": 0.015702,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Steps_mean_3h": {
+            "delta_mae": -0.015967,
+            "fold_sd": 0.017804,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean_3h": {
+            "delta_mae": -0.017292,
+            "fold_sd": 0.049658,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "Steps_cv": {
+            "delta_mae": -0.02079,
+            "fold_sd": 0.021306,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_iqr": {
+            "delta_mae": -0.021172,
+            "fold_sd": 0.034906,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_mean_3h": {
+            "delta_mae": -0.044381,
+            "fold_sd": 0.060446,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_mean": {
+            "delta_mae": -0.044795,
+            "fold_sd": 0.046473,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_median": {
+            "delta_mae": -0.046775,
+            "fold_sd": 0.047362,
+            "positive_folds": 3,
+            "top5_folds": 0
+          }
+        }
+      },
+      "groups": {
+        "mean_rank_correlation": 0.2989,
+        "importance": {
+          "HR": {
+            "delta_mae": 0.179123,
+            "fold_sd": 0.111926,
+            "positive_folds": 5,
+            "top5_folds": 5
+          },
+          "BloodPulseWave": {
+            "delta_mae": 0.06052,
+            "fold_sd": 0.045687,
+            "positive_folds": 4,
+            "top5_folds": 3
+          },
+          "coverage": {
+            "delta_mae": 0.049464,
+            "fold_sd": 0.064184,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "ActivityCounts": {
+            "delta_mae": 0.04724,
+            "fold_sd": 0.0828,
+            "positive_folds": 4,
+            "top5_folds": 4
+          },
+          "HRV": {
+            "delta_mae": 0.028556,
+            "fold_sd": 0.064405,
+            "positive_folds": 2,
+            "top5_folds": 2
+          },
+          "SkinTemperature": {
+            "delta_mae": 0.011905,
+            "fold_sd": 0.105785,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "timing": {
+            "delta_mae": 0.005523,
+            "fold_sd": 0.008231,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityClass": {
+            "delta_mae": 0.003885,
+            "fold_sd": 0.019079,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "GalvanicSkinResponse": {
+            "delta_mae": 0.003803,
+            "fold_sd": 0.062379,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "Barometer": {
+            "delta_mae": -0.009579,
+            "fold_sd": 0.051873,
+            "positive_folds": 4,
+            "top5_folds": 2
+          },
+          "BloodPerfusion": {
+            "delta_mae": -0.012482,
+            "fold_sd": 0.027407,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Steps": {
+            "delta_mae": -0.033849,
+            "fold_sd": 0.051991,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure": {
+            "delta_mae": -0.035201,
+            "fold_sd": 0.056102,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "RESP": {
+            "delta_mae": -0.068473,
+            "fold_sd": 0.117114,
+            "positive_folds": 2,
+            "top5_folds": 2
+          }
+        }
+      },
+      "mean_absolute_shap": {
+        "missing_frac_continuous": 0.174199,
+        "HR_range": 0.157076,
+        "SkinTemperature_max": 0.139024,
+        "HR_max": 0.135949,
+        "RESP_mean_1h": 0.125046,
+        "SkinTemperature_mean_3h": 0.119782,
+        "HR_min": 0.115088,
+        "ActivityClass_frac_other": 0.109388,
+        "ActivityCounts_range": 0.098466,
+        "ActivityCounts_max": 0.098466,
+        "BloodPulseWave_cv": 0.098332,
+        "SkinTemperature_iqr": 0.094984,
+        "GalvanicSkinResponse_mean_3h": 0.094923,
+        "RESP_mean_3h": 0.091864,
+        "BloodPerfusion_median": 0.091693,
+        "BloodPulseWave_min": 0.08734,
+        "BloodPulseWave_mean_3h": 0.087063,
+        "ActivityCounts_iqr": 0.081675,
+        "n_valid_rows": 0.081365,
+        "Barometer_mean_3h": 0.079935,
+        "ActivityCounts_sum": 0.07668,
+        "n_rows_3h": 0.076413,
+        "HRV_std": 0.075691,
+        "BloodPerfusion_mean_1h": 0.074026,
+        "GalvanicSkinResponse_iqr": 0.073695,
+        "BloodPulseWave_max": 0.073248,
+        "ActivityCounts_mean": 0.073125,
+        "n_window_rows": 0.072642,
+        "n_rows_1h": 0.072406,
+        "HR_cv": 0.072046,
+        "RESP_std": 0.071215,
+        "EnergyExpenditure_std": 0.068879,
+        "BloodPulseWave_mean": 0.066938,
+        "SkinTemperature_range": 0.063985,
+        "GalvanicSkinResponse_min": 0.063764,
+        "HR_mean_1h": 0.06304,
+        "BloodPulseWave_median": 0.062353,
+        "BloodPerfusion_cv": 0.062152,
+        "HRV_cv": 0.061478,
+        "RESP_median": 0.061078,
+        "ActivityClass_frac_walking": 0.061068,
+        "GalvanicSkinResponse_range": 0.058352,
+        "RESP_cv": 0.058209,
+        "RESP_mean": 0.057779,
+        "BloodPerfusion_mean": 0.057673,
+        "ActivityClass_active_frac": 0.057403,
+        "SkinTemperature_std": 0.056987,
+        "ActivityClass_frac_resting": 0.056512,
+        "HRV_min": 0.056311,
+        "ActivityCounts_std": 0.055214,
+        "RESP_max": 0.054844,
+        "RESP_iqr": 0.054,
+        "Barometer_median": 0.053337,
+        "assessment_dow": 0.053011,
+        "RESP_range": 0.050035,
+        "Steps_cv": 0.048028,
+        "Barometer_iqr": 0.046953,
+        "ActivityCounts_median": 0.046782,
+        "ActivityClass_frac_biking": 0.046759,
+        "pre_assessment_coverage": 0.046701,
+        "HRV_mean": 0.046396,
+        "BloodPerfusion_mean_3h": 0.045975,
+        "HR_median": 0.04552,
+        "GalvanicSkinResponse_mean": 0.045286,
+        "Steps_std": 0.044712,
+        "BloodPulseWave_mean_1h": 0.04358,
+        "GalvanicSkinResponse_median": 0.042838,
+        "Barometer_mean_1h": 0.041387,
+        "SkinTemperature_mean": 0.041336,
+        "SkinTemperature_min": 0.040354,
+        "BloodPerfusion_range": 0.040046,
+        "HR_std": 0.039608,
+        "HRV_iqr": 0.039379,
+        "HRV_mean_3h": 0.038271,
+        "BloodPerfusion_max": 0.037929,
+        "Steps_mean": 0.03701,
+        "HR_iqr": 0.036964,
+        "GalvanicSkinResponse_std": 0.036863,
+        "Barometer_range": 0.036304,
+        "SkinTemperature_median": 0.03624,
+        "ActivityCounts_mean_1h": 0.035685,
+        "BloodPerfusion_iqr": 0.035186,
+        "HRV_median": 0.033848,
+        "Steps_max": 0.033397,
+        "Steps_range": 0.033397,
+        "BloodPulseWave_iqr": 0.032741,
+        "EnergyExpenditure_median": 0.032299,
+        "Steps_mean_1h": 0.032168,
+        "EnergyExpenditure_mean_1h": 0.032074,
+        "assessment_hour": 0.031723,
+        "HRV_max": 0.031574,
+        "Steps_mean_3h": 0.031417,
+        "EnergyExpenditure_mean_3h": 0.031076,
+        "window_minutes": 0.03059,
+        "EnergyExpenditure_range": 0.029891,
+        "EnergyExpenditure_sum": 0.028686,
+        "BloodPulseWave_std": 0.028154,
+        "RESP_min": 0.027893,
+        "Barometer_std": 0.025998,
+        "EnergyExpenditure_max": 0.025532,
+        "BloodPerfusion_min": 0.025342,
+        "EnergyExpenditure_min": 0.025272,
+        "GalvanicSkinResponse_cv": 0.024759,
+        "ActivityClass_frac_running": 0.023913,
+        "ActivityClass_frac_undefined": 0.023363,
+        "Barometer_cv": 0.023151,
+        "Steps_iqr": 0.0231,
+        "GalvanicSkinResponse_max": 0.022397,
+        "EnergyExpenditure_iqr": 0.022342,
+        "Barometer_min": 0.022233,
+        "ActivityCounts_mean_3h": 0.022072,
+        "HR_mean": 0.021715,
+        "Barometer_mean": 0.021565,
+        "SkinTemperature_mean_1h": 0.021496,
+        "GalvanicSkinResponse_mean_1h": 0.021396,
+        "HR_mean_3h": 0.021343,
+        "ActivityCounts_cv": 0.019577,
+        "EnergyExpenditure_cv": 0.018014,
+        "HRV_range": 0.017802,
+        "Steps_sum": 0.017259,
+        "Barometer_max": 0.01462,
+        "EnergyExpenditure_mean": 0.014372,
+        "BloodPulseWave_range": 0.012356,
+        "HRV_mean_1h": 0.012161,
+        "BloodPerfusion_std": 0.008989,
+        "ActivityCounts_min": 0.0,
+        "Steps_median": 0.0,
+        "Steps_min": 0.0
+      },
+      "partial_dependence": {
+        "HR_mean": [
+          4.139232,
+          4.127384,
+          4.11616,
+          4.105102,
+          4.093799
+        ],
+        "SkinTemperature_mean": [
+          4.161124,
+          4.134599,
+          4.104396,
+          4.075773,
+          4.054468
+        ]
+      },
+      "mean_absolute_sensitivity": {
+        "HR_mean": 0.025449,
+        "SkinTemperature_mean": 0.065006
+      }
+    },
+    "extra_trees": {
+      "participant_macro_mae": 2.0537,
+      "pooled_r2": -0.0312,
+      "features": {
+        "mean_rank_correlation": 0.0053,
+        "importance": {
+          "HR_median": {
+            "delta_mae": 0.004206,
+            "fold_sd": 0.007968,
+            "positive_folds": 4,
+            "top5_folds": 3
+          },
+          "SkinTemperature_max": {
+            "delta_mae": 0.002863,
+            "fold_sd": 0.001696,
+            "positive_folds": 5,
+            "top5_folds": 2
+          },
+          "HR_min": {
+            "delta_mae": 0.002693,
+            "fold_sd": 0.006035,
+            "positive_folds": 4,
+            "top5_folds": 3
+          },
+          "GalvanicSkinResponse_mean_3h": {
+            "delta_mae": 0.00266,
+            "fold_sd": 0.003316,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "BloodPerfusion_mean_3h": {
+            "delta_mae": 0.00247,
+            "fold_sd": 0.00279,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "Barometer_range": {
+            "delta_mae": 0.002377,
+            "fold_sd": 0.003298,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "BloodPulseWave_max": {
+            "delta_mae": 0.001909,
+            "fold_sd": 0.001405,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "missing_frac_continuous": {
+            "delta_mae": 0.001604,
+            "fold_sd": 0.003577,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "RESP_std": {
+            "delta_mae": 0.001513,
+            "fold_sd": 0.003283,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "Barometer_std": {
+            "delta_mae": 0.001483,
+            "fold_sd": 0.002447,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "RESP_range": {
+            "delta_mae": 0.001448,
+            "fold_sd": 0.001413,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "ActivityCounts_sum": {
+            "delta_mae": 0.001433,
+            "fold_sd": 0.001881,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "HRV_range": {
+            "delta_mae": 0.001417,
+            "fold_sd": 0.00221,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_min": {
+            "delta_mae": 0.001319,
+            "fold_sd": 0.002419,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "Barometer_cv": {
+            "delta_mae": 0.001295,
+            "fold_sd": 0.00258,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_sum": {
+            "delta_mae": 0.001292,
+            "fold_sd": 0.001733,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_mean": {
+            "delta_mae": 0.001242,
+            "fold_sd": 0.008235,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "Steps_cv": {
+            "delta_mae": 0.001192,
+            "fold_sd": 0.001336,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_median": {
+            "delta_mae": 0.001092,
+            "fold_sd": 0.004724,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "HRV_max": {
+            "delta_mae": 0.001039,
+            "fold_sd": 0.00231,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "n_window_rows": {
+            "delta_mae": 0.00098,
+            "fold_sd": 0.001557,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "HRV_cv": {
+            "delta_mae": 0.000601,
+            "fold_sd": 0.001788,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "RESP_mean_1h": {
+            "delta_mae": 0.000584,
+            "fold_sd": 0.0031,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_mean_1h": {
+            "delta_mae": 0.000568,
+            "fold_sd": 0.001563,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HRV_mean": {
+            "delta_mae": 0.000561,
+            "fold_sd": 0.001485,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_mean": {
+            "delta_mae": 0.000552,
+            "fold_sd": 0.002381,
+            "positive_folds": 4,
+            "top5_folds": 1
+          },
+          "Barometer_iqr": {
+            "delta_mae": 0.000508,
+            "fold_sd": 0.000672,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "SkinTemperature_range": {
+            "delta_mae": 0.000472,
+            "fold_sd": 0.00075,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_max": {
+            "delta_mae": 0.000449,
+            "fold_sd": 0.001709,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_range": {
+            "delta_mae": 0.000421,
+            "fold_sd": 0.000493,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_iqr": {
+            "delta_mae": 0.000416,
+            "fold_sd": 0.000923,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HR_mean_1h": {
+            "delta_mae": 0.000369,
+            "fold_sd": 0.001069,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityCounts_cv": {
+            "delta_mae": 0.000345,
+            "fold_sd": 0.00023,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_min": {
+            "delta_mae": 0.000317,
+            "fold_sd": 0.002029,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_range": {
+            "delta_mae": 0.000306,
+            "fold_sd": 0.001276,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_range": {
+            "delta_mae": 0.000292,
+            "fold_sd": 0.000758,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_mean": {
+            "delta_mae": 0.000288,
+            "fold_sd": 0.003843,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "GalvanicSkinResponse_min": {
+            "delta_mae": 0.000279,
+            "fold_sd": 0.001719,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_max": {
+            "delta_mae": 0.000268,
+            "fold_sd": 0.000378,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_std": {
+            "delta_mae": 0.000265,
+            "fold_sd": 0.00091,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "assessment_dow": {
+            "delta_mae": 0.000262,
+            "fold_sd": 0.00065,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_mean_3h": {
+            "delta_mae": 0.000257,
+            "fold_sd": 0.001119,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityCounts_mean": {
+            "delta_mae": 0.000252,
+            "fold_sd": 0.002016,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Steps_sum": {
+            "delta_mae": 0.000248,
+            "fold_sd": 0.000587,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "RESP_iqr": {
+            "delta_mae": 0.000243,
+            "fold_sd": 0.002209,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_median": {
+            "delta_mae": 0.00023,
+            "fold_sd": 0.001315,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_std": {
+            "delta_mae": 0.000228,
+            "fold_sd": 0.00019,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean": {
+            "delta_mae": 0.000226,
+            "fold_sd": 0.000976,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_median": {
+            "delta_mae": 0.000154,
+            "fold_sd": 0.001581,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "ActivityCounts_mean_3h": {
+            "delta_mae": 0.000151,
+            "fold_sd": 0.001143,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HR_mean_3h": {
+            "delta_mae": 0.000141,
+            "fold_sd": 0.001214,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_undefined": {
+            "delta_mae": 9.9e-05,
+            "fold_sd": 0.000952,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "n_valid_rows": {
+            "delta_mae": 7.6e-05,
+            "fold_sd": 0.001097,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Steps_mean": {
+            "delta_mae": 3.5e-05,
+            "fold_sd": 0.000753,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_iqr": {
+            "delta_mae": 1.7e-05,
+            "fold_sd": 0.000343,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_running": {
+            "delta_mae": 1.5e-05,
+            "fold_sd": 0.000917,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Steps_iqr": {
+            "delta_mae": 6e-06,
+            "fold_sd": 2.6e-05,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_mean": {
+            "delta_mae": 4e-06,
+            "fold_sd": 0.001083,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Steps_median": {
+            "delta_mae": 0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "Steps_min": {
+            "delta_mae": 0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "ActivityCounts_min": {
+            "delta_mae": 0.0,
+            "fold_sd": 0.0,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "assessment_hour": {
+            "delta_mae": -1.9e-05,
+            "fold_sd": 0.002545,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_mean_1h": {
+            "delta_mae": -3.1e-05,
+            "fold_sd": 0.000693,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "HR_cv": {
+            "delta_mae": -6.3e-05,
+            "fold_sd": 0.001198,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "BloodPulseWave_cv": {
+            "delta_mae": -8.6e-05,
+            "fold_sd": 0.000545,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_iqr": {
+            "delta_mae": -9.6e-05,
+            "fold_sd": 0.001778,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_range": {
+            "delta_mae": -9.6e-05,
+            "fold_sd": 0.001329,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_iqr": {
+            "delta_mae": -0.000132,
+            "fold_sd": 0.000989,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_walking": {
+            "delta_mae": -0.000139,
+            "fold_sd": 0.005947,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HRV_median": {
+            "delta_mae": -0.000148,
+            "fold_sd": 0.00202,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_mean_3h": {
+            "delta_mae": -0.000163,
+            "fold_sd": 0.001847,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean_1h": {
+            "delta_mae": -0.00021,
+            "fold_sd": 0.001196,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean_3h": {
+            "delta_mae": -0.000227,
+            "fold_sd": 0.000782,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Barometer_mean_1h": {
+            "delta_mae": -0.000234,
+            "fold_sd": 0.001512,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_mean_1h": {
+            "delta_mae": -0.000237,
+            "fold_sd": 0.000725,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_range": {
+            "delta_mae": -0.000257,
+            "fold_sd": 0.001568,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_iqr": {
+            "delta_mae": -0.00028,
+            "fold_sd": 0.001003,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityCounts_mean_1h": {
+            "delta_mae": -0.000283,
+            "fold_sd": 0.000334,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_iqr": {
+            "delta_mae": -0.000287,
+            "fold_sd": 0.001168,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "HRV_mean_1h": {
+            "delta_mae": -0.000294,
+            "fold_sd": 0.001024,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Steps_mean_1h": {
+            "delta_mae": -0.000303,
+            "fold_sd": 0.000257,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_iqr": {
+            "delta_mae": -0.000311,
+            "fold_sd": 0.000834,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_min": {
+            "delta_mae": -0.000312,
+            "fold_sd": 0.000637,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_median": {
+            "delta_mae": -0.000347,
+            "fold_sd": 0.002026,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_std": {
+            "delta_mae": -0.000358,
+            "fold_sd": 0.000319,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "n_rows_3h": {
+            "delta_mae": -0.000422,
+            "fold_sd": 0.001568,
+            "positive_folds": 4,
+            "top5_folds": 0
+          },
+          "GalvanicSkinResponse_cv": {
+            "delta_mae": -0.000453,
+            "fold_sd": 0.000697,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "RESP_min": {
+            "delta_mae": -0.000469,
+            "fold_sd": 0.000639,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HRV_std": {
+            "delta_mae": -0.000499,
+            "fold_sd": 0.002132,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPulseWave_mean_1h": {
+            "delta_mae": -0.000515,
+            "fold_sd": 0.001998,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "ActivityCounts_std": {
+            "delta_mae": -0.000521,
+            "fold_sd": 0.000876,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Steps_std": {
+            "delta_mae": -0.000529,
+            "fold_sd": 0.000984,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityCounts_max": {
+            "delta_mae": -0.000538,
+            "fold_sd": 0.000715,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_min": {
+            "delta_mae": -0.000555,
+            "fold_sd": 0.000738,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean": {
+            "delta_mae": -0.000587,
+            "fold_sd": 0.001841,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_min": {
+            "delta_mae": -0.000598,
+            "fold_sd": 0.001243,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_max": {
+            "delta_mae": -0.000651,
+            "fold_sd": 0.000843,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "window_minutes": {
+            "delta_mae": -0.000666,
+            "fold_sd": 0.001853,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "pre_assessment_coverage": {
+            "delta_mae": -0.00071,
+            "fold_sd": 0.000646,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "ActivityCounts_median": {
+            "delta_mae": -0.000761,
+            "fold_sd": 0.000856,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_min": {
+            "delta_mae": -0.000778,
+            "fold_sd": 0.00075,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_std": {
+            "delta_mae": -0.000784,
+            "fold_sd": 0.002258,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_std": {
+            "delta_mae": -0.000814,
+            "fold_sd": 0.00136,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "EnergyExpenditure_cv": {
+            "delta_mae": -0.000826,
+            "fold_sd": 0.001424,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Barometer_max": {
+            "delta_mae": -0.000885,
+            "fold_sd": 0.001309,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "n_rows_1h": {
+            "delta_mae": -0.000898,
+            "fold_sd": 0.002338,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_range": {
+            "delta_mae": -0.000905,
+            "fold_sd": 0.002715,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_cv": {
+            "delta_mae": -0.001057,
+            "fold_sd": 0.001145,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityClass_active_frac": {
+            "delta_mae": -0.001057,
+            "fold_sd": 0.002108,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "BloodPerfusion_max": {
+            "delta_mae": -0.00106,
+            "fold_sd": 0.003468,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "HR_std": {
+            "delta_mae": -0.001118,
+            "fold_sd": 0.001284,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_resting": {
+            "delta_mae": -0.001128,
+            "fold_sd": 0.001002,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "Steps_mean_3h": {
+            "delta_mae": -0.001273,
+            "fold_sd": 0.000954,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "Barometer_mean": {
+            "delta_mae": -0.001279,
+            "fold_sd": 0.001687,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "SkinTemperature_median": {
+            "delta_mae": -0.001331,
+            "fold_sd": 0.000709,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "HR_max": {
+            "delta_mae": -0.001438,
+            "fold_sd": 0.001246,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_biking": {
+            "delta_mae": -0.001531,
+            "fold_sd": 0.001747,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "RESP_cv": {
+            "delta_mae": -0.001537,
+            "fold_sd": 0.000809,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "ActivityCounts_iqr": {
+            "delta_mae": -0.001715,
+            "fold_sd": 0.002032,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "RESP_mean_3h": {
+            "delta_mae": -0.001759,
+            "fold_sd": 0.006541,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "Steps_range": {
+            "delta_mae": -0.00179,
+            "fold_sd": 0.000968,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "Barometer_median": {
+            "delta_mae": -0.0019,
+            "fold_sd": 0.002757,
+            "positive_folds": 3,
+            "top5_folds": 0
+          },
+          "Steps_max": {
+            "delta_mae": -0.00194,
+            "fold_sd": 0.001721,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "Barometer_mean_3h": {
+            "delta_mae": -0.00226,
+            "fold_sd": 0.003093,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "SkinTemperature_mean_3h": {
+            "delta_mae": -0.002511,
+            "fold_sd": 0.002025,
+            "positive_folds": 2,
+            "top5_folds": 0
+          },
+          "ActivityClass_frac_other": {
+            "delta_mae": -0.003025,
+            "fold_sd": 0.002744,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "RESP_mean": {
+            "delta_mae": -0.004986,
+            "fold_sd": 0.011805,
+            "positive_folds": 3,
+            "top5_folds": 1
+          },
+          "RESP_median": {
+            "delta_mae": -0.005624,
+            "fold_sd": 0.007089,
+            "positive_folds": 1,
+            "top5_folds": 0
+          }
+        }
+      },
+      "groups": {
+        "mean_rank_correlation": -0.0567,
+        "importance": {
+          "HR": {
+            "delta_mae": 0.007857,
+            "fold_sd": 0.019457,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "BloodPulseWave": {
+            "delta_mae": 0.005147,
+            "fold_sd": 0.014879,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "Barometer": {
+            "delta_mae": 0.003403,
+            "fold_sd": 0.01463,
+            "positive_folds": 3,
+            "top5_folds": 3
+          },
+          "HRV": {
+            "delta_mae": 0.002864,
+            "fold_sd": 0.011143,
+            "positive_folds": 2,
+            "top5_folds": 2
+          },
+          "GalvanicSkinResponse": {
+            "delta_mae": 0.002568,
+            "fold_sd": 0.008757,
+            "positive_folds": 2,
+            "top5_folds": 2
+          },
+          "coverage": {
+            "delta_mae": 0.000743,
+            "fold_sd": 0.005448,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "timing": {
+            "delta_mae": -0.000234,
+            "fold_sd": 0.004683,
+            "positive_folds": 1,
+            "top5_folds": 0
+          },
+          "ActivityCounts": {
+            "delta_mae": -0.000743,
+            "fold_sd": 0.006207,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "EnergyExpenditure": {
+            "delta_mae": -0.000817,
+            "fold_sd": 0.004486,
+            "positive_folds": 4,
+            "top5_folds": 2
+          },
+          "BloodPerfusion": {
+            "delta_mae": -0.001658,
+            "fold_sd": 0.004862,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "SkinTemperature": {
+            "delta_mae": -0.00258,
+            "fold_sd": 0.004316,
+            "positive_folds": 3,
+            "top5_folds": 2
+          },
+          "Steps": {
+            "delta_mae": -0.004285,
+            "fold_sd": 0.002135,
+            "positive_folds": 0,
+            "top5_folds": 0
+          },
+          "ActivityClass": {
+            "delta_mae": -0.006868,
+            "fold_sd": 0.008209,
+            "positive_folds": 2,
+            "top5_folds": 1
+          },
+          "RESP": {
+            "delta_mae": -0.010212,
+            "fold_sd": 0.029915,
+            "positive_folds": 2,
+            "top5_folds": 2
+          }
+        }
+      },
+      "mean_absolute_shap": {
+        "RESP_mean": 0.024848,
+        "HR_median": 0.023459,
+        "BloodPulseWave_mean": 0.022852,
+        "BloodPulseWave_median": 0.021081,
+        "HR_min": 0.018645,
+        "RESP_mean_3h": 0.018548,
+        "RESP_mean_1h": 0.016542,
+        "ActivityClass_frac_other": 0.015525,
+        "HR_mean": 0.015299,
+        "RESP_median": 0.014844,
+        "GalvanicSkinResponse_mean_3h": 0.0138,
+        "missing_frac_continuous": 0.013154,
+        "RESP_iqr": 0.012702,
+        "assessment_hour": 0.01262,
+        "SkinTemperature_max": 0.012037,
+        "HR_cv": 0.011937,
+        "ActivityCounts_sum": 0.01095,
+        "HRV_cv": 0.010723,
+        "GalvanicSkinResponse_mean": 0.010429,
+        "GalvanicSkinResponse_min": 0.009681,
+        "Barometer_median": 0.009501,
+        "window_minutes": 0.009444,
+        "HRV_std": 0.009377,
+        "HRV_range": 0.008881,
+        "Barometer_min": 0.008647,
+        "BloodPerfusion_max": 0.008231,
+        "Barometer_mean_3h": 0.008211,
+        "RESP_std": 0.008126,
+        "EnergyExpenditure_sum": 0.007872,
+        "Steps_range": 0.007625,
+        "ActivityClass_active_frac": 0.007612,
+        "Barometer_mean_1h": 0.0075,
+        "GalvanicSkinResponse_median": 0.007332,
+        "Barometer_range": 0.007279,
+        "Barometer_max": 0.007185,
+        "HRV_iqr": 0.007131,
+        "ActivityClass_frac_walking": 0.007002,
+        "HR_range": 0.0068,
+        "BloodPulseWave_mean_3h": 0.006671,
+        "SkinTemperature_mean_3h": 0.006593,
+        "HRV_max": 0.006561,
+        "EnergyExpenditure_mean": 0.006391,
+        "BloodPulseWave_mean_1h": 0.006257,
+        "Steps_max": 0.006239,
+        "GalvanicSkinResponse_range": 0.006154,
+        "ActivityCounts_iqr": 0.00609,
+        "BloodPerfusion_mean_3h": 0.006029,
+        "EnergyExpenditure_median": 0.006022,
+        "Barometer_cv": 0.005646,
+        "BloodPerfusion_range": 0.0055,
+        "SkinTemperature_iqr": 0.005495,
+        "RESP_cv": 0.005433,
+        "SkinTemperature_std": 0.005424,
+        "Barometer_std": 0.005257,
+        "BloodPerfusion_median": 0.005201,
+        "Barometer_mean": 0.00508,
+        "BloodPulseWave_min": 0.005046,
+        "Steps_cv": 0.00492,
+        "n_window_rows": 0.004873,
+        "BloodPulseWave_cv": 0.004489,
+        "ActivityClass_frac_biking": 0.004328,
+        "ActivityClass_frac_resting": 0.004264,
+        "ActivityCounts_max": 0.004262,
+        "Steps_mean_3h": 0.004261,
+        "EnergyExpenditure_mean_1h": 0.004231,
+        "RESP_max": 0.004156,
+        "BloodPulseWave_max": 0.003986,
+        "HRV_mean_1h": 0.003974,
+        "Steps_std": 0.003973,
+        "HR_max": 0.003956,
+        "EnergyExpenditure_cv": 0.003949,
+        "SkinTemperature_mean_1h": 0.003932,
+        "BloodPerfusion_std": 0.003869,
+        "HR_std": 0.003818,
+        "HRV_mean_3h": 0.003742,
+        "HRV_mean": 0.003736,
+        "HRV_median": 0.003705,
+        "ActivityCounts_range": 0.003614,
+        "ActivityCounts_median": 0.00348,
+        "BloodPerfusion_cv": 0.003474,
+        "GalvanicSkinResponse_iqr": 0.003472,
+        "Steps_mean": 0.003465,
+        "BloodPerfusion_min": 0.003417,
+        "RESP_range": 0.00336,
+        "ActivityClass_frac_undefined": 0.003355,
+        "HR_mean_3h": 0.003321,
+        "EnergyExpenditure_mean_3h": 0.003311,
+        "BloodPulseWave_iqr": 0.003292,
+        "ActivityCounts_mean": 0.003286,
+        "BloodPerfusion_mean": 0.003211,
+        "EnergyExpenditure_std": 0.003189,
+        "EnergyExpenditure_range": 0.003118,
+        "ActivityCounts_std": 0.003089,
+        "SkinTemperature_min": 0.003071,
+        "HRV_min": 0.003002,
+        "GalvanicSkinResponse_mean_1h": 0.003,
+        "BloodPerfusion_mean_1h": 0.002982,
+        "Steps_sum": 0.002889,
+        "SkinTemperature_median": 0.002816,
+        "EnergyExpenditure_max": 0.002813,
+        "SkinTemperature_mean": 0.002807,
+        "SkinTemperature_range": 0.00276,
+        "ActivityCounts_mean_3h": 0.002727,
+        "assessment_dow": 0.002518,
+        "Barometer_iqr": 0.002474,
+        "RESP_min": 0.002368,
+        "n_rows_3h": 0.002314,
+        "GalvanicSkinResponse_cv": 0.002295,
+        "ActivityCounts_cv": 0.002272,
+        "GalvanicSkinResponse_std": 0.002239,
+        "BloodPulseWave_std": 0.002173,
+        "BloodPerfusion_iqr": 0.002166,
+        "pre_assessment_coverage": 0.002157,
+        "n_valid_rows": 0.002082,
+        "HR_mean_1h": 0.002082,
+        "ActivityCounts_mean_1h": 0.00205,
+        "EnergyExpenditure_min": 0.001951,
+        "n_rows_1h": 0.001798,
+        "ActivityClass_frac_running": 0.001685,
+        "HR_iqr": 0.001581,
+        "BloodPulseWave_range": 0.001468,
+        "EnergyExpenditure_iqr": 0.001171,
+        "Steps_mean_1h": 0.000989,
+        "GalvanicSkinResponse_max": 0.000749,
+        "Steps_iqr": 7.7e-05,
+        "ActivityCounts_min": 0.0,
+        "Steps_median": 0.0,
+        "Steps_min": 0.0
+      },
+      "partial_dependence": {
+        "HR_mean": [
+          4.032458,
+          4.011627,
+          3.991663,
+          3.982697,
+          3.981021
+        ],
+        "SkinTemperature_mean": [
+          3.992524,
+          3.992301,
+          3.989734,
+          3.989796,
+          3.99378
+        ]
+      },
+      "mean_absolute_sensitivity": {
+        "HR_mean": 0.029097,
+        "SkinTemperature_mean": 0.006888
+      }
+    }
+  },
+  "seconds": 6.54,
+  "peak_rss_mb": 235.31640625
+}

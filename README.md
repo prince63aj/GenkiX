@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 10 are complete.** The pipeline covers data validation,
+**Phases 0 through 11 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -89,6 +89,18 @@ Persistence requires today’s self-report. Neither Ridge nor ExtraTrees beat
 the median on this metric, so these results do not support sensor-only
 forecasting. The [analysis notebook](notebooks/07_forecasting_analysis.ipynb)
 shows coverage and uncertainty using only the aggregate report.
+
+[Phase 11](reports/phase11_explainability_report.md) explains the original
+Phase 7 models on unseen development participants. Pooled R² was negative
+for Ridge (−0.4794) and ExtraTrees (−0.0312). Feature rankings varied
+across folds. Correlated summaries can mask one another during permutation,
+and changing one alone can create unrealistic observations. These results
+describe model behavior and cannot establish causes of fatigue.
+
+The [explanation notebook](notebooks/08_explainable_ai.ipynb) uses saved
+aggregates without training. The explanation pipeline was verified with
+SHAP 0.54.1, scikit-learn 1.10.0 and NumPy 2.5.5. These versions document
+the tested environment. The dependency list is unpinned.
 
 ## After v1.0
 

@@ -144,14 +144,15 @@ GenkiX/
 │  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 16)
 ├─ notebooks/
 │  ├─ 01_exploratory_data_analysis.ipynb
-│  └─ 07_forecasting_analysis.ipynb  # aggregate support and paired comparisons
+│  ├─ 07_forecasting_analysis.ipynb  # aggregate support and paired comparisons
+│  └─ 08_explainable_ai.ipynb        # aggregate validation explanations
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
 │  ├─ data/       {load, validate, preprocess, eda, features, temporal}.py
 │  ├─ features/   # reserved for future feature modules
 │  ├─ models/     {preprocessing, baselines, advanced, diagnostics, train, evaluate, tune, compare}.py  # Phases 5-7.1
-│  ├─ explain/    shap_explain.py
+│  ├─ explain/    {regression, plots}.py
 │  ├─ recommend/  wellness_rules.py
 │  ├─ monitoring/ realtime_sim.py
 │  └─ utils/      io.py
@@ -171,7 +172,8 @@ GenkiX/
 │  ├─ build_temporal.py      # Phase 7.2 development-only temporal features
 │  ├─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
 │  ├─ optimize_regression.py  # Phase 9 nested Q1 optimization
-│  └─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
+│  ├─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
+│  └─ explain_regression.py   # Phase 11 validation explanations
 └─ tests/
    └─ test_*.py
 ```
@@ -198,9 +200,9 @@ proceeds without review.
 | 8 | Fatigue Classification | genuine Q2/Q3/Q4 classes and grouped classification baselines |
 | 9 | Q1 regression optimization | nested grouped tuning, weighting and feature comparisons |
 | 10 | Exploratory fatigue forecasting | next-day Q1 feasibility and grouped forecasts |
-| 11 | Model comparison | consistent-protocol leaderboard including Phase 8 grouped classification evaluation |
+| 11 | Explainable AI | validation permutation, group stability, SHAP and sensitivity |
 | 12 | Hyperparameter optimization | tuned models + trial logs |
-| 13 | Explainable AI (SHAP) | global/local explainability |
+| 13 | Model comparison and explanation review | consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
 | 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
 | 15 | Adaptive wellness recommendations | rule-based recommender |
 | 16 | Simulated real-time monitoring | replay-based stream demo |
@@ -218,7 +220,7 @@ proceeds without review.
 3. **M2 — Data model-ready:** leak-free day-level table with documented features.
 4. **M3 — Baselines established:** trivial + linear baselines for both tasks.
 5. **M4 — Strong models:** tree ensembles beat baselines under grouped CV.
-6. **M5 — Explainable:** SHAP identifies top fatigue drivers.
+6. **M5 — Explainable:** quantify model reliance, local sensitivity and uncertainty across folds.
 7. **M6 — Actionable:** personalized assessment + wellness recommendations.
 8. **M7 — Demonstrable:** dashboard + simulated live monitor working end-to-end.
 9. **M8 — Reproducible:** tests green, model card + docs complete.
@@ -235,7 +237,7 @@ proceeds without review.
 | Leakage | Participant-level (GroupKFold/Leave-One-Subject-Out) and temporal splits; transforms fit on train only |
 | Regression | MAE / RMSE / R² reported vs. baseline |
 | Classification | Accuracy / Precision / Recall / F1 / ROC-AUC reported vs. baseline |
-| Explainability | SHAP values stable across repeated runs |
+| Explainability | Verify SHAP additivity on validation rows and report ranking stability across folds |
 | App | Streamlit boots; all tabs render with real artifacts |
 | Reproducibility | Fixed `random_state`; pipeline reruns produce identical outputs |
 | Tests | `pytest` suite passes |
@@ -336,9 +338,9 @@ proceeds without review.
 | 8 — Fatigue Classification | ✅ Completed | `feat: implement grouped fatigue classification pipeline` |
 | 9 — Q1 regression optimization | ✅ Completed | `feat: implement participant-aware fatigue model optimization` |
 | 10 — Exploratory fatigue forecasting | ✅ Completed | `feat: assess next-day fatigue forecasting feasibility` |
-| 11 — Model comparison | ⏳ Planned | — |
+| 11 — Explainable AI | ✅ Completed | `feat: implement fatigue model explainability pipeline` |
 | 12 — Hyperparameter optimization | ⏳ Planned | — |
-| 13 — Explainable AI (SHAP) | ⏳ Planned | — |
+| 13 — Model comparison and explanation review | ⏳ Planned | — |
 | 14 — Personalized fatigue assessment | ⏳ Planned | — |
 | 15 — Adaptive wellness recommendations | ⏳ Planned | — |
 | 16 — Simulated real-time monitoring | ⏳ Planned | — |
@@ -478,6 +480,27 @@ establish sensor-only forecasting ability. Predictions stay in gitignored
 The [forecasting notebook](../notebooks/07_forecasting_analysis.ipynb)
 reads the saved aggregate JSON to visualize eligibility, validation support
 and paired uncertainty. Python modules own alignment, fitting and scoring.
+
+**Phase 11.** Run `.venv\Scripts\python.exe -B scripts/explain_regression.py`.
+The [report](../reports/phase11_explainability_report.md) covers 318 validation
+assessments from 22 development participants. Five fold-local fits per model
+reproduced Phase 7 predictions. SHAP contributions plus the reference value
+reconstructed each prediction. Heart rate ranked first by grouped permutation
+for both models, but mean pairwise group rank correlations were only 0.2989
+for Ridge and −0.0567 for ExtraTrees. Both models had negative pooled R².
+These findings describe weak models. Correlated features, sparse folds and
+unrealistic perturbations limit interpretation. No causal inference is supported.
+Individual feature rankings were unstable across folds (mean pairwise
+Spearman ρ of 0.0089 for Ridge and 0.0053 for ExtraTrees). Validation-only
+permutations use the fitted training pipeline. SHAP 0.54.1 uses training
+rows for Ridge and training path frequencies for ExtraTrees. The saved
+contributions reconstruct all 636 out-of-fold predictions within tolerance.
+
+The [notebook](../notebooks/08_explainable_ai.ipynb) and future read-only
+consumers can use `fatigue.explain.regression.load_report()` for the aggregate
+JSON, including scope, caveats, signed rankings, SHAP magnitudes and curves.
+Keep local contributions and sensitivities in gitignored
+`data/interim/phase11_local_explanations.parquet`. No holdout evaluation.
 
 ## 12. Expansion strategy after v1.0
 
