@@ -80,3 +80,14 @@ configurations with nested grouped validation. Participant-macro MAE was
 inconclusive (95% interval −0.0686 to 0.1094), and pooled R² was −0.0531.
 Prior exploration on these same development participants may bias results
 upward. The holdout remains reserved for approved final evaluation.
+
+## After v1.0
+
+GenkiX will finish the [current roadmap](docs/ROADMAP.md) before expanding.
+Keeping data preparation, inference, recommendations and the app independent
+will let future datasets and models reuse the same interfaces. Possible
+extensions include deep learning and Transformers for longer sensor histories,
+retrieval-augmented generation (RAG) for sourced wellness information,
+agentic AI for supervised workflows and MLOps for model monitoring.
+Each extension will need evidence of value, privacy safeguards and a
+resource budget.

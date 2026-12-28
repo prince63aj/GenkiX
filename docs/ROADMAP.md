@@ -454,4 +454,21 @@ may have influenced the grid and made performance estimates optimistic.
 Predictions stay in gitignored `data/interim/phase9_oof_predictions.parquet`.
 The holdout remains locked. Rare classes preclude reliable classification tuning.
 
+## 12. Expansion strategy after v1.0
+
+Complete the existing phases in their current order before considering these
+options. They add no v1.0 milestones or dependencies.
+
+| Future option | What to verify before adoption |
+|---|---|
+| Additional datasets | Map units, timestamps, participant keys and label meanings during ingestion. Validate each dataset independently before pooling. |
+| Deep learning and Transformers | Check that sequence coverage and participant counts support the model. Compare against simple baselines under grouped validation and measure memory and latency. |
+| Retrieval-augmented generation (RAG) | Evaluate source quality and citation accuracy. Keep private sensor records out of retrieval indexes. |
+| Agentic AI | Bound permitted actions and require human approval for external actions. Keep recommendation rules independently testable. |
+| MLOps | Version data schemas, models and evaluation results. Test drift detection and rollback without exposing participant records. |
+
+Prefer compatible feature and prediction formats so a new model can reuse
+the recommendation and application layers. Evaluate changes on development
+data and reserve locked holdouts for approved final evaluations.
+
 *This roadmap is maintained as development progresses.*
