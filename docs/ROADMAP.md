@@ -149,7 +149,7 @@ GenkiX/
 │  ├─ config.py
 │  ├─ data/       {load, validate, preprocess, eda, features}.py
 │  ├─ features/   {physiological, temporal}.py  # planned; Phase 4 lives in data/features.py
-│  ├─ models/     {preprocessing, baselines, advanced, train, evaluate, tune, compare}.py  # Phases 5-7
+│  ├─ models/     {preprocessing, baselines, advanced, diagnostics, train, evaluate, tune, compare}.py  # Phases 5-7.1
 │  ├─ explain/    shap_explain.py
 │  ├─ recommend/  wellness_rules.py
 │  ├─ monitoring/ realtime_sim.py
@@ -165,7 +165,8 @@ GenkiX/
 │  ├─ build_features.py      # Phase 4 feature engineering
 │  ├─ build_ml_splits.py     # Phase 5 ML preprocessing + grouped splits
 │  ├─ train_baselines.py     # Phase 6 baseline regression models (grouped OOF)
-│  └─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
+│  ├─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
+│  └─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
 └─ tests/
    └─ test_*.py
 ```
@@ -187,6 +188,7 @@ proceeds without review.
 | 5 | ML preprocessing & grouped validation | leakage-safe sklearn pipelines + participant-disjoint splits |
 | 6 | Baseline regression models | grouped OOF dummy/linear/ridge baselines + metrics |
 | 7 | Advanced regression models | regularized + ensemble fatigue models + OOF comparison |
+| 7.1 | Model performance diagnostics | within/between variance, residuals, paired bootstrap |
 | 8 | Time-series feature engineering | temporal/rolling feature set |
 | 9 | Supervised regression | fatigue-score models + metrics |
 | 10 | Supervised classification | fatigue-category models + metrics |
@@ -323,6 +325,7 @@ proceeds without review.
 | 5 — ML preprocessing & grouped validation | ✅ Completed | `feat: implement leakage-safe ML preprocessing and grouped validation` |
 | 6 — Baseline regression models | ✅ Completed | `feat: implement grouped baseline fatigue regression models` |
 | 7 — Advanced regression models | ✅ Completed | `feat: implement regularized and ensemble fatigue regression models` |
+| 7.1 — Model performance diagnostics | ✅ Completed | `feat: implement fatigue regression performance diagnostics` |
 | 8 — Time-series feature engineering | ⏳ Planned | — |
 | 9 — Supervised regression | ⏳ Planned | — |
 | 10 — Supervised classification | ⏳ Planned | — |
@@ -377,6 +380,22 @@ predictions are complete and compared against the Phase-6 dummy benchmark
 **exploratory**. Artefacts: `src/fatigue/models/advanced.py`,
 `scripts/train_advanced.py`, `reports/phase7_advanced_models_report.md`/`.json`,
 `reports/figures/phase7_model_comparison.png`.
+
+**Phase 7.1 note.** Diagnostics explain the weak regression performance using
+development data only (no retraining, no new splits, holdout untouched) and the
+saved OOF predictions. Findings: fatigue variance is **62% within-participant /
+38% between-participant** (state, not just person, matters); the strongest single
+feature-target association is weak (pooled |Spearman ρ| ≈ 0.29; even weaker
+within-participant); the Extra Trees vs Dummy-Median participant-macro MAE gap is
+only ~0.5% with a 2,000-resample **participant-clustered** bootstrap 95% CI
+[−0.067, +0.091] that **includes zero** (and is optimistic due to post-selection
+bias) — the gain is not statistically established. Validation-fold permutation
+importance is **deferred** (no fitted fold models are persisted). Feature-target
+relationships are reported as **observed associations, not causal**. Aggregated
+recommendations for Phases 8-9 are in the report; participant-level diagnostics
+stay gitignored. Artefacts: `src/fatigue/models/diagnostics.py`,
+`scripts/run_diagnostics.py`, `reports/phase7_1_diagnostics_report.md`/`.json`,
+`reports/figures/phase7_1_*.png`.
 
 ---
 

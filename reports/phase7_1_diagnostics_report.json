@@ -1,0 +1,303 @@
+{
+  "phase": "7.1",
+  "generated_by": "scripts/run_diagnostics.py",
+  "scope": {
+    "n_dev_assessments": 318,
+    "n_dev_participants": 22,
+    "n_holdout_assessments_excluded": 71,
+    "holdout_touched": false,
+    "models_retrained": false,
+    "splits_changed": false,
+    "diagnosed_model": "pred_extra_trees@full",
+    "reference_model": "pred_dummy_median"
+  },
+  "target_distribution": {
+    "n": 318,
+    "mean": 4.0723,
+    "std": 2.054,
+    "min": 1.0,
+    "q1": 2.0,
+    "median": 4.0,
+    "q3": 6.0,
+    "max": 10.0
+  },
+  "variance_decomposition": {
+    "total_ss": 1337.3365,
+    "between_participant_ss": 503.6268,
+    "within_participant_ss": 833.7097,
+    "between_fraction": 0.3766,
+    "within_fraction": 0.6234,
+    "icc_like": 0.3766,
+    "assumptions": "One-way variance decomposition with participants as the single grouping factor: between = weighted squared deviations of participant means, within = residual. Unequal participant sizes are handled exactly via weighted sums of squares. It ignores time ordering / repeated-measures dependence within a participant, and 'icc_like' is the between share, not a mixed-model ICC."
+  },
+  "feature_target_associations": {
+    "pooled_top": [
+      {
+        "feature": "HR_min",
+        "spearman_rho": -0.2898
+      },
+      {
+        "feature": "HR_median",
+        "spearman_rho": -0.2591
+      },
+      {
+        "feature": "BloodPulseWave_median",
+        "spearman_rho": -0.2456
+      },
+      {
+        "feature": "RESP_mean",
+        "spearman_rho": -0.2405
+      },
+      {
+        "feature": "BloodPulseWave_mean",
+        "spearman_rho": -0.2402
+      },
+      {
+        "feature": "HR_mean",
+        "spearman_rho": -0.2333
+      },
+      {
+        "feature": "window_minutes",
+        "spearman_rho": -0.2247
+      },
+      {
+        "feature": "RESP_median",
+        "spearman_rho": -0.2247
+      },
+      {
+        "feature": "RESP_mean_3h",
+        "spearman_rho": -0.2136
+      },
+      {
+        "feature": "assessment_hour",
+        "spearman_rho": -0.2054
+      }
+    ],
+    "within_participant_top": [
+      {
+        "feature": "SkinTemperature_max",
+        "spearman_rho": 0.2359
+      },
+      {
+        "feature": "EnergyExpenditure_mean_1h",
+        "spearman_rho": -0.1757
+      },
+      {
+        "feature": "SkinTemperature_mean",
+        "spearman_rho": 0.1727
+      },
+      {
+        "feature": "Barometer_max",
+        "spearman_rho": 0.1665
+      },
+      {
+        "feature": "EnergyExpenditure_mean_3h",
+        "spearman_rho": -0.1663
+      },
+      {
+        "feature": "EnergyExpenditure_mean",
+        "spearman_rho": -0.1621
+      },
+      {
+        "feature": "Barometer_median",
+        "spearman_rho": 0.1597
+      },
+      {
+        "feature": "Barometer_mean",
+        "spearman_rho": 0.1577
+      },
+      {
+        "feature": "SkinTemperature_median",
+        "spearman_rho": 0.1548
+      },
+      {
+        "feature": "EnergyExpenditure_median",
+        "spearman_rho": -0.1505
+      }
+    ],
+    "pooled_max_abs_rho": 0.2898,
+    "within_max_abs_rho": 0.2359,
+    "n_predictors": 128,
+    "note": "Descriptive associations only - not causal and not feature selection."
+  },
+  "extra_trees_residuals": {
+    "by_fatigue_score": [
+      {
+        "bin": "1-2",
+        "n": 36,
+        "mean_residual": -3.1932,
+        "mae": 3.1932
+      },
+      {
+        "bin": "2-3",
+        "n": 45,
+        "mean_residual": -2.0339,
+        "mae": 2.0339
+      },
+      {
+        "bin": "3-4",
+        "n": 54,
+        "mean_residual": -1.1744,
+        "mae": 1.1744
+      },
+      {
+        "bin": "4-5",
+        "n": 56,
+        "mean_residual": -0.1798,
+        "mae": 0.2613
+      },
+      {
+        "bin": "5-6",
+        "n": 45,
+        "mean_residual": 0.8421,
+        "mae": 0.8421
+      },
+      {
+        "bin": "6-7",
+        "n": 44,
+        "mean_residual": 1.8948,
+        "mae": 1.8948
+      },
+      {
+        "bin": "7-8",
+        "n": 19,
+        "mean_residual": 2.8887,
+        "mae": 2.8887
+      },
+      {
+        "bin": "8-9",
+        "n": 12,
+        "mean_residual": 3.9267,
+        "mae": 3.9267
+      },
+      {
+        "bin": "9-10",
+        "n": 5,
+        "mean_residual": 4.9627,
+        "mae": 4.9627
+      },
+      {
+        "bin": "10-11",
+        "n": 2,
+        "mean_residual": 5.911,
+        "mae": 5.911
+      }
+    ],
+    "by_participant": {
+      "n_participants": 22,
+      "participant_mae_mean": 2.0537,
+      "participant_mae_median": 1.9853,
+      "participant_mae_min": 0.7359,
+      "participant_mae_max": 5.8741,
+      "participant_mae_std": 1.1018
+    },
+    "by_coverage_quantile": [
+      {
+        "bin": "Q1",
+        "n": 80,
+        "mean_residual": -0.5647,
+        "mae": 1.8529
+      },
+      {
+        "bin": "Q2",
+        "n": 54,
+        "mean_residual": -0.2803,
+        "mae": 1.6482
+      },
+      {
+        "bin": "Q3",
+        "n": 104,
+        "mean_residual": -0.049,
+        "mae": 1.8118
+      },
+      {
+        "bin": "Q4",
+        "n": 80,
+        "mean_residual": 0.5668,
+        "mae": 1.4847
+      }
+    ],
+    "by_missingness_quantile": [
+      {
+        "bin": "Q1",
+        "n": 80,
+        "mean_residual": -0.2148,
+        "mae": 1.9303
+      },
+      {
+        "bin": "Q2",
+        "n": 79,
+        "mean_residual": 0.1129,
+        "mae": 1.5421
+      },
+      {
+        "bin": "Q3",
+        "n": 79,
+        "mean_residual": -0.0132,
+        "mae": 1.4964
+      },
+      {
+        "bin": "Q4",
+        "n": 80,
+        "mean_residual": -0.1343,
+        "mae": 1.8747
+      }
+    ],
+    "pooled_mae": 1.7121,
+    "pooled_mean_residual_bias": -0.0631
+  },
+  "paired_vs_dummy_median": {
+    "primary_metric": "participant_macro_mae",
+    "participant_macro_mae_extra_trees": 2.0537,
+    "participant_macro_mae_dummy_median": 2.064,
+    "paired_difference_dummy_minus_et": 0.0102,
+    "paired_difference_pct": 0.5,
+    "bootstrap_ci95_low": -0.067,
+    "bootstrap_ci95_high": 0.0912,
+    "bootstrap_frac_extra_trees_better": 0.583,
+    "n_bootstrap": 2000,
+    "n_participants": 22,
+    "excludes_zero": false,
+    "post_selection_bias": "Extra Trees was chosen as the best of 14 (model x feature-set) candidates on these same OOF predictions, so this interval is optimistic and too narrow; the true generalisation gap is likely smaller and the comparison is exploratory."
+  },
+  "permutation_importance": {
+    "status": "deferred",
+    "has_fitted_fold_models": false,
+    "reason": "No fitted fold models are persisted and Phase-7.1 forbids retraining, so validation-fold permutation importance cannot be computed now; defer to a phase that can refit fold models."
+  },
+  "recommendations": [
+    "Fatigue variance is 38% between- and 62% within-participant: within-participant variation dominates, so Phase 8 should add temporal dynamics (rolling/lagged sensor windows) to capture state changes over time.",
+    "Strongest single-feature associations are weak (pooled |rho|=0.2898, within-participant |rho|=0.2359); no single predictor explains fatigue, so Phase 8 should engineer richer domain/temporal features rather than rely on one channel.",
+    "Pooled mean residual is -0.0631 (systematic bias ~0 suggests miscalibration is not the main issue); Phase 9 should prioritise variance reduction (regularised/non-linear models with grouped validation) over simple re-centring.",
+    "Residuals vary across sensor-coverage and missingness quartiles, so Phase 8 should add data-quality features (coverage, gap length) and Phase 9 should consider quality-aware sample weighting.",
+    "The Extra Trees vs Dummy-Median gap is only ~0.5% and not statistically established, so Phase 9 should treat all candidates as exploratory and require a separate, untouched evaluation before any model is selected."
+  ],
+  "caveats": [
+    "All feature-target relationships are observed associations, not causal explanations.",
+    "No holdout evaluation; no retraining, tuning or split changes.",
+    "Participant-level diagnostics are stored only in gitignored data/interim/."
+  ],
+  "runtime_seconds": 0.5,
+  "traced_peak_memory_mb": 6.05,
+  "summary": {
+    "between_fraction": 0.3766,
+    "within_fraction": 0.6234,
+    "pooled_max_abs_rho": 0.2898,
+    "pooled_mae_extra_trees": 1.7121,
+    "paired_difference_pct": 0.5,
+    "paired_ci95": [
+      -0.067,
+      0.0912
+    ],
+    "paired_excludes_zero": false,
+    "dummy_benchmark": {
+      "dummy_mean": 2.0772,
+      "dummy_median": 2.064
+    },
+    "permutation_importance": "deferred",
+    "process_peak_rss_mb": 212.2
+  },
+  "git": {
+    "head": "36b94868c564bde50530e8d6cbb5a43f2d505830"
+  }
+}
