@@ -1,0 +1,154 @@
+{
+  "audit": {
+    "responses": 400,
+    "invalid_answers": 1,
+    "valid_days": 366,
+    "consecutive_pairs": 279,
+    "paired_people": 22,
+    "development_people": 22,
+    "eligible_origins": 318,
+    "no_next_label": 74,
+    "pairs_without_origin_features": 35,
+    "evaluated_pairs": 244,
+    "people": 22,
+    "folds": [
+      {
+        "train_people": 21,
+        "valid_people": 1,
+        "train_rows": null,
+        "valid_rows": null
+      },
+      {
+        "train_people": 21,
+        "valid_people": 1,
+        "train_rows": null,
+        "valid_rows": null
+      },
+      {
+        "train_people": 18,
+        "valid_people": 4,
+        "train_rows": 207,
+        "valid_rows": 37
+      },
+      {
+        "train_people": 14,
+        "valid_people": 8,
+        "train_rows": 205,
+        "valid_rows": 39
+      },
+      {
+        "train_people": 14,
+        "valid_people": 8,
+        "train_rows": 206,
+        "valid_rows": 38
+      }
+    ],
+    "feasible": true,
+    "predictors": 36,
+    "missing_cells": 115,
+    "feature_cells": 8784,
+    "missing_by_feature": {
+      "HR_mean": 0,
+      "HR_median": 0,
+      "HR_std": 0,
+      "HRV_mean": 1,
+      "HRV_median": 1,
+      "HRV_std": 1,
+      "RESP_mean": 0,
+      "RESP_median": 0,
+      "RESP_std": 0,
+      "SkinTemperature_mean": 0,
+      "SkinTemperature_median": 0,
+      "SkinTemperature_std": 0,
+      "Steps_mean": 0,
+      "Steps_median": 0,
+      "Steps_std": 0,
+      "ActivityCounts_mean": 0,
+      "ActivityCounts_median": 0,
+      "ActivityCounts_std": 0,
+      "EnergyExpenditure_mean": 0,
+      "EnergyExpenditure_median": 0,
+      "EnergyExpenditure_std": 0,
+      "HR_mean_3h": 11,
+      "HRV_mean_3h": 26,
+      "RESP_mean_3h": 11,
+      "SkinTemperature_mean_3h": 11,
+      "Steps_mean_3h": 11,
+      "ActivityCounts_mean_3h": 11,
+      "EnergyExpenditure_mean_3h": 11,
+      "ActivityClass_active_frac": 5,
+      "ActivityClass_frac_walking": 5,
+      "ActivityClass_frac_running": 5,
+      "ActivityClass_frac_resting": 5,
+      "pre_assessment_coverage": 0,
+      "missing_frac_continuous": 0,
+      "assessment_hour": 0,
+      "assessment_dow": 0
+    },
+    "rows_with_missing": 31,
+    "local_hours_min_median_max": [
+      0.3,
+      21.0,
+      23.58
+    ]
+  },
+  "metrics": {
+    "dummy_median": {
+      "participant_macro_mae": 1.9224,
+      "participant_macro_rmse": 2.1161,
+      "pooled_rmse": 2.1271,
+      "pooled_r2": -0.0627,
+      "improvement": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "dummy_mean": {
+      "participant_macro_mae": 1.9605,
+      "participant_macro_rmse": 2.1382,
+      "pooled_rmse": 2.0985,
+      "pooled_r2": -0.0343,
+      "improvement": -0.0381,
+      "ci95": [
+        -0.0985,
+        0.0232
+      ]
+    },
+    "persistence": {
+      "participant_macro_mae": 1.3387,
+      "participant_macro_rmse": 1.6439,
+      "pooled_rmse": 1.7485,
+      "pooled_r2": 0.2819,
+      "improvement": 0.5837,
+      "ci95": [
+        0.0325,
+        1.1302
+      ]
+    },
+    "ridge": {
+      "participant_macro_mae": 1.9987,
+      "participant_macro_rmse": 2.1808,
+      "pooled_rmse": 2.2333,
+      "pooled_r2": -0.1714,
+      "improvement": -0.0763,
+      "ci95": [
+        -0.2609,
+        0.1067
+      ]
+    },
+    "extra_trees": {
+      "participant_macro_mae": 1.9561,
+      "participant_macro_rmse": 2.1178,
+      "pooled_rmse": 2.0972,
+      "pooled_r2": -0.0331,
+      "improvement": -0.0336,
+      "ci95": [
+        -0.1146,
+        0.0392
+      ]
+    }
+  },
+  "seconds": 1.7,
+  "peak_rss_mb": 183.71484375
+}

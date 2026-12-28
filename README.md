@@ -26,7 +26,7 @@ phases, and limitations.
 data/       raw -> interim -> processed
 src/fatigue data, features, models, explain, recommend, monitoring, utils
 app/        Streamlit dashboard
-notebooks/  EDA only
+notebooks/  lightweight analysis and aggregate visualizations
 scripts/    pipeline entrypoints
 tests/      pytest suite
 docs/       roadmap, data dictionary, model card
@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 9 are complete.** The pipeline covers data validation,
+**Phases 0 through 10 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -80,6 +80,15 @@ configurations with nested grouped validation. Participant-macro MAE was
 inconclusive (95% interval −0.0686 to 0.1094), and pooled R² was −0.0531.
 Prior exploration on these same development participants may bias results
 upward. The holdout remains reserved for approved final evaluation.
+
+[Phase 10](reports/phase10_forecast_report.md) evaluated 244 consecutive-day
+pairs from 22 development participants. At local day close, carrying forward
+the latest valid Q1 yielded participant-macro MAE of 1.3387 for the next
+day’s final valid Q1, compared with 1.9224 for the training median.
+Persistence requires today’s self-report. Neither Ridge nor ExtraTrees beat
+the median on this metric, so these results do not support sensor-only
+forecasting. The [analysis notebook](notebooks/07_forecasting_analysis.ipynb)
+shows coverage and uncertainty using only the aggregate report.
 
 ## After v1.0
 

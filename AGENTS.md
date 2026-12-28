@@ -5,7 +5,8 @@ GenkiX is a wellness research prototype. Never claim clinical validity or invent
 ## Architecture
 
 - Preserve completed milestones. Check Git status, recent history, the relevant sections of `docs/ROADMAP.md`, `docs/DATA_DICTIONARY.md` and aggregate reports before editing. Phase 7.2 covers Temporal Feature Engineering. Phase 8 covers Fatigue Classification.
-- Keep CLI entry points in `scripts/`. Use `src/fatigue/data/` for loading, validation, cleaning, EDA and feature engineering, and `src/fatigue/models/` for splits, pipelines, regression and diagnostics. Keep notebooks for EDA.
+- Keep CLI entry points in `scripts/`. Use `src/fatigue/data/` for loading, validation, cleaning, EDA and feature engineering, and `src/fatigue/models/` for splits, pipelines, regression, classification, forecasting and diagnostics.
+- Keep core logic and tests in reusable Python modules. Use lightweight companion notebooks for exploration, explanations and aggregate visualizations. Import existing modules and read saved aggregate reports. Never duplicate pipeline logic, retrain in notebooks or retain participant-level notebook outputs. Validate cells in order and review saved outputs for privacy.
 - Keep participant data, split assignments and predictions in gitignored data directories. Store private outputs under `data/interim/`. Publish only privacy-reviewed aggregates in `reports/` and `reports/figures/`.
 
 ## Extensibility

@@ -143,7 +143,8 @@ GenkiX/
 │  ├─ DATA_DICTIONARY.md  # confirmed schema (Phase 1)
 │  └─ MODEL_CARD.md       # intended use, limits, metrics (Phase 16)
 ├─ notebooks/
-│  └─ 01_exploratory_data_analysis.ipynb  # thin companion; reusable logic lives in src/
+│  ├─ 01_exploratory_data_analysis.ipynb
+│  └─ 07_forecasting_analysis.ipynb  # aggregate support and paired comparisons
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
@@ -169,7 +170,8 @@ GenkiX/
 │  ├─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
 │  ├─ build_temporal.py      # Phase 7.2 development-only temporal features
 │  ├─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
-│  └─ optimize_regression.py  # Phase 9 nested Q1 optimization
+│  ├─ optimize_regression.py  # Phase 9 nested Q1 optimization
+│  └─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
 └─ tests/
    └─ test_*.py
 ```
@@ -195,8 +197,8 @@ proceeds without review.
 | 7.2 | Temporal Feature Engineering | temporal/rolling feature set |
 | 8 | Fatigue Classification | genuine Q2/Q3/Q4 classes and grouped classification baselines |
 | 9 | Q1 regression optimization | nested grouped tuning, weighting and feature comparisons |
-| 10 | Supervised classification evaluation | fatigue-category models + grouped validation metrics |
-| 11 | Model comparison | consistent-protocol leaderboard |
+| 10 | Exploratory fatigue forecasting | next-day Q1 feasibility and grouped forecasts |
+| 11 | Model comparison | consistent-protocol leaderboard including Phase 8 grouped classification evaluation |
 | 12 | Hyperparameter optimization | tuned models + trial logs |
 | 13 | Explainable AI (SHAP) | global/local explainability |
 | 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
@@ -333,7 +335,7 @@ proceeds without review.
 | 7.2 — Temporal Feature Engineering | ✅ Completed | `feat: implement leakage-safe temporal fatigue features` |
 | 8 — Fatigue Classification | ✅ Completed | `feat: implement grouped fatigue classification pipeline` |
 | 9 — Q1 regression optimization | ✅ Completed | `feat: implement participant-aware fatigue model optimization` |
-| 10 — Supervised classification evaluation | ⏳ Planned | — |
+| 10 — Exploratory fatigue forecasting | ✅ Completed | `feat: assess next-day fatigue forecasting feasibility` |
 | 11 — Model comparison | ⏳ Planned | — |
 | 12 — Hyperparameter optimization | ⏳ Planned | — |
 | 13 — Explainable AI (SHAP) | ⏳ Planned | — |
@@ -453,6 +455,29 @@ may have influenced the grid and made performance estimates optimistic.
 
 Predictions stay in gitignored `data/interim/phase9_oof_predictions.parquet`.
 The holdout remains locked. Rare classes preclude reliable classification tuning.
+
+**Phase 10.** Run `.venv\Scripts\python.exe -B scripts/forecast_q1.py`.
+The [forecasting report](../reports/phase10_forecast_report.md) and JSON
+counterpart cover 244 consecutive pairs from 22 development participants.
+The forecast is issued at local day close for the last valid Q1 on the next
+calendar day. No next-day sensor coverage is required. The pairing and cutoff
+checks are independent of the predictor representation. Future sequence
+models must preserve these boundaries and participant folds.
+
+Persistence requires the origin-day Q1 at inference. If that score is
+unavailable, the persistence result does not apply. The interval to the
+target varies with response time. Days without next-day follow-up cannot
+be scored, so performance may differ on days with missing reports.
+Persistence's participant-macro
+MAE was 1.3387 versus 1.9224 for the training median, a paired improvement
+of 0.5837 (95% bootstrap interval 0.0325 to 1.1302). Ridge and ExtraTrees
+both underperformed the median. These results are conditional on follow-up
+and exploratory given two single-participant validation folds. They do not
+establish sensor-only forecasting ability. Predictions stay in gitignored
+`data/interim/phase10_forecast_oof.parquet`. No holdout evaluation was run.
+The [forecasting notebook](../notebooks/07_forecasting_analysis.ipynb)
+reads the saved aggregate JSON to visualize eligibility, validation support
+and paired uncertainty. Python modules own alignment, fitting and scoring.
 
 ## 12. Expansion strategy after v1.0
 
