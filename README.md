@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 12 are complete.** The pipeline covers data validation,
+**Phases 0 through 13 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -108,6 +108,14 @@ The [synthetic notebook](notebooks/09_recommendation_analysis.ipynb) shows
 how the engine prioritizes suggestions and withholds them when evidence
 is insufficient or contradictory. The 16 designed scenarios verify rule
 behavior. They cannot establish real-world benefit or clinical validity.
+
+[Phase 13](reports/phase13_replay_report.md) replayed 512,117 sensor events
+from 22 development participants. All 161 predictors matched offline values
+at 318 known assessment cutoffs. The [simulation notebook](notebooks/10_realtime_simulation.ipynb)
+summarizes the replay. These retrospective checks establish feature parity
+only. Continuous fatigue prediction remains unsupported. The simulator
+withheld all scores because model performance was weak and no fitted
+pipeline was approved for inference.
 
 ## After v1.0
 

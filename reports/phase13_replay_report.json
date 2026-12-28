@@ -1,0 +1,25 @@
+{
+  "scope": "simulated development replay",
+  "participants": 22,
+  "sensors": 512117,
+  "sensor_outcomes": {
+    "buffered": 512117
+  },
+  "assessment_outcomes": {
+    "unreliable_model": 318
+  },
+  "recommendations": {
+    "abstained": 318
+  },
+  "speed": 60.0,
+  "elapsed_seconds": 819725.0,
+  "peak_buffer": 5527,
+  "parity": {
+    "rows": 318,
+    "predictors": 161,
+    "missing_cells": 2157,
+    "maximum_absolute_error": 0.0
+  },
+  "seconds": 14.63,
+  "peak_rss_mb": 256.91796875
+}

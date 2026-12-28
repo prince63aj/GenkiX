@@ -146,7 +146,8 @@ GenkiX/
 │  ├─ 01_exploratory_data_analysis.ipynb
 │  ├─ 07_forecasting_analysis.ipynb  # aggregate support and paired comparisons
 │  ├─ 08_explainable_ai.ipynb        # aggregate validation explanations
-│  └─ 09_recommendation_analysis.ipynb # synthetic wellness examples
+│  ├─ 09_recommendation_analysis.ipynb # synthetic wellness examples
+│  └─ 10_realtime_simulation.ipynb # aggregate replay audit
 ├─ src/fatigue/
 │  ├─ __init__.py
 │  ├─ config.py
@@ -155,7 +156,7 @@ GenkiX/
 │  ├─ models/     {preprocessing, baselines, advanced, diagnostics, train, evaluate, tune, compare}.py  # Phases 5-7.1
 │  ├─ explain/    {regression, plots}.py
 │  ├─ recommend/  {wellness_rules, scenarios}.py
-│  ├─ monitoring/ realtime_sim.py
+│  ├─ monitoring/ {replay, simulation}.py
 │  └─ utils/      io.py
 ├─ app/
 │  └─ streamlit_app.py
@@ -175,7 +176,8 @@ GenkiX/
 │  ├─ optimize_regression.py  # Phase 9 nested Q1 optimization
 │  ├─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
 │  ├─ explain_regression.py   # Phase 11 validation explanations
-│  └─ validate_recommendations.py # Phase 12 synthetic validation
+│  ├─ validate_recommendations.py # Phase 12 synthetic validation
+│  └─ replay_wearables.py     # Phase 13 simulated event stream
 └─ tests/
    └─ test_*.py
 ```
@@ -204,10 +206,10 @@ proceeds without review.
 | 10 | Exploratory fatigue forecasting | next-day Q1 feasibility and grouped forecasts |
 | 11 | Explainable AI | validation permutation, group stability, SHAP and sensitivity |
 | 12 | Adaptive wellness recommendations | deterministic rules, source attribution and abstention |
-| 13 | Model comparison and explanation review | consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
+| 13 | Simulated real-time monitoring | deterministic replay, feature parity and gated assessment events |
 | 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
 | 15 | Personalized recommendation integration | connect the rule engine to personalized assessment |
-| 16 | Simulated real-time monitoring | replay-based stream demo |
+| 16 | Replay integration and model comparison | stream demo, consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
 | 17 | Interactive Streamlit dashboard | multi-tab app |
 | 18 | Model serialization | versioned bundle + model card |
 | 19 | Testing & documentation | pytest suite + docs |
@@ -342,10 +344,10 @@ proceeds without review.
 | 10 — Exploratory fatigue forecasting | ✅ Completed | `feat: assess next-day fatigue forecasting feasibility` |
 | 11 — Explainable AI | ✅ Completed | `feat: implement fatigue model explainability pipeline` |
 | 12 — Adaptive wellness recommendations | ✅ Completed | `feat: implement adaptive wellness recommendation engine` |
-| 13 — Model comparison and explanation review | ⏳ Planned | — |
+| 13 — Simulated real-time monitoring | ✅ Completed | `feat: implement simulated real-time wearable monitoring` |
 | 14 — Personalized fatigue assessment | ⏳ Planned | — |
 | 15 — Personalized recommendation integration | ⏳ Planned | — |
-| 16 — Simulated real-time monitoring | ⏳ Planned | — |
+| 16 — Replay integration and model comparison | ⏳ Planned | — |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | — |
 | 18 — Model serialization | ⏳ Planned | — |
 | 19 — Testing & documentation | ⏳ Planned | — |
@@ -530,6 +532,33 @@ without usable steps. Neither measure is a confidence score. The sources
 support general suggestions, while rule eligibility and priority are project
 choices. Phase 9 remains the reference for hyperparameter optimization and
 the saved candidate grid. Future model comparisons should retain trial logs.
+
+**Phase 13.** Run `.venv\Scripts\python.exe -B scripts/replay_wearables.py --speed 60`.
+The [aggregate audit](../reports/phase13_replay_report.md) and
+[notebook](../notebooks/10_realtime_simulation.ipynb) cover 512,117 cleaned
+sensor events from 22 development participants. The virtual clock divides
+elapsed event time by the speed multiplier without sleeping. Each participant
+retains at most 5,760 minute rows. Ties process sensors before assessment
+markers. Rejected events cannot revise a closed cutoff.
+
+The replay reproduced 161 predictors at 318 retrospective assessment cutoffs,
+including all missing positions. The source reads timing metadata without Q1
+answers. Offline reference features enter only the separate parity check.
+Timing availability in live use and absolute sensor alignment remain uncertain.
+An assessment marker and adequate coverage are required for inference.
+The current models are weak and no approved pipeline is available, so all
+assessments abstained. No continuous fatigue estimate is supported.
+Repeated runs produced byte-identical private assessment logs. Exact
+comparison verified all 51,198 feature cells, including 2,157 missing
+positions. Sensor events alone cannot request a prediction. A future
+approved pipeline would still require an explicit assessment marker,
+adequate coverage and compatible predictor names.
+
+`Replay.process` accepts typed minute or assessment events and returns a
+serializable dashboard event plus an optional private feature frame. Keep
+participant events and frames private. Assessment logs stay in gitignored
+`data/interim/phase13_replay.jsonl`. The recommendation engine receives only
+observed context. The explanation field carries the aggregate Phase 11 caveat.
 
 ## 12. Expansion strategy after v1.0
 
