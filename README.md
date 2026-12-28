@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 8 are complete.** The pipeline covers data validation,
+**Phases 0 through 9 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -72,4 +72,11 @@ regression results above predate this extension.
 using each question's own cutoff and the same frozen participant folds.
 The most-frequent dummy had lower ordinal error than every learned model on
 both exhaustion questions. Only two participants reported “Always” for each
-question, limiting conclusions about that class. Phase 9 remains pending.
+question, limiting conclusions about that class.
+
+[Phase 9](reports/phase9_optimization_report.md) evaluated 24 Q1 regression
+configurations with nested grouped validation. Participant-macro MAE was
+2.0454 versus 2.0640 for the median baseline. The paired improvement was
+inconclusive (95% interval −0.0686 to 0.1094), and pooled R² was −0.0531.
+Prior exploration on these same development participants may bias results
+upward. The holdout remains reserved for approved final evaluation.

@@ -1,0 +1,331 @@
+{
+  "assessments": 318,
+  "participants": 22,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "grid": [
+    {
+      "model": "Ridge",
+      "view": "original",
+      "weighting": "unweighted",
+      "setting": 100
+    },
+    {
+      "model": "Ridge",
+      "view": "original",
+      "weighting": "balanced",
+      "setting": 100
+    },
+    {
+      "model": "Ridge",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 100
+    },
+    {
+      "model": "Ridge",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 1000
+    },
+    {
+      "model": "Ridge",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 100
+    },
+    {
+      "model": "Ridge",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 1000
+    },
+    {
+      "model": "Ridge",
+      "view": "compact",
+      "weighting": "unweighted",
+      "setting": 100
+    },
+    {
+      "model": "Ridge",
+      "view": "compact",
+      "weighting": "balanced",
+      "setting": 100
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "original",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "original",
+      "weighting": "balanced",
+      "setting": 5
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 15
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 5
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 15
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "compact",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "ExtraTrees",
+      "view": "compact",
+      "weighting": "balanced",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "original",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "original",
+      "weighting": "balanced",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "combined",
+      "weighting": "unweighted",
+      "setting": 15
+    },
+    {
+      "model": "RandomForest",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "combined",
+      "weighting": "balanced",
+      "setting": 15
+    },
+    {
+      "model": "RandomForest",
+      "view": "compact",
+      "weighting": "unweighted",
+      "setting": 5
+    },
+    {
+      "model": "RandomForest",
+      "view": "compact",
+      "weighting": "balanced",
+      "setting": 5
+    }
+  ],
+  "selected": {
+    "nested": [
+      9,
+      3,
+      22,
+      13,
+      11
+    ],
+    "Ridge": [
+      3,
+      3,
+      7,
+      5,
+      3
+    ],
+    "ExtraTrees": [
+      9,
+      9,
+      13,
+      13,
+      11
+    ],
+    "RandomForest": [
+      19,
+      16,
+      22,
+      16,
+      19
+    ],
+    "original": [
+      9,
+      9,
+      8,
+      9,
+      8
+    ],
+    "combined": [
+      3,
+      3,
+      13,
+      13,
+      11
+    ],
+    "compact": [
+      14,
+      22,
+      22,
+      15,
+      22
+    ],
+    "unweighted": [
+      3,
+      3,
+      22,
+      3,
+      11
+    ],
+    "balanced": [
+      9,
+      9,
+      13,
+      13,
+      21
+    ]
+  },
+  "metrics": {
+    "dummy_median": {
+      "participant_macro_mae": 2.064,
+      "participant_macro_rmse": 2.2868,
+      "pooled_rmse": 2.1985,
+      "pooled_r2": -0.1493,
+      "improvement": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "nested": {
+      "participant_macro_mae": 2.0454,
+      "participant_macro_rmse": 2.2449,
+      "pooled_rmse": 2.1044,
+      "pooled_r2": -0.0531,
+      "improvement": 0.0185,
+      "ci95": [
+        -0.0686,
+        0.1094
+      ]
+    },
+    "Ridge": {
+      "participant_macro_mae": 2.086,
+      "participant_macro_rmse": 2.3202,
+      "pooled_rmse": 2.1562,
+      "pooled_r2": -0.1055,
+      "improvement": -0.022,
+      "ci95": [
+        -0.1469,
+        0.1007
+      ]
+    },
+    "ExtraTrees": {
+      "participant_macro_mae": 2.0762,
+      "participant_macro_rmse": 2.2853,
+      "pooled_rmse": 2.1282,
+      "pooled_r2": -0.077,
+      "improvement": -0.0122,
+      "ci95": [
+        -0.0885,
+        0.0692
+      ]
+    },
+    "RandomForest": {
+      "participant_macro_mae": 2.137,
+      "participant_macro_rmse": 2.3327,
+      "pooled_rmse": 2.1538,
+      "pooled_r2": -0.103,
+      "improvement": -0.073,
+      "ci95": [
+        -0.2078,
+        0.0651
+      ]
+    },
+    "original": {
+      "participant_macro_mae": 2.0685,
+      "participant_macro_rmse": 2.2908,
+      "pooled_rmse": 2.1323,
+      "pooled_r2": -0.0812,
+      "improvement": -0.0046,
+      "ci95": [
+        -0.1076,
+        0.0982
+      ]
+    },
+    "combined": {
+      "participant_macro_mae": 2.0718,
+      "participant_macro_rmse": 2.2824,
+      "pooled_rmse": 2.1128,
+      "pooled_r2": -0.0615,
+      "improvement": -0.0079,
+      "ci95": [
+        -0.087,
+        0.0783
+      ]
+    },
+    "compact": {
+      "participant_macro_mae": 2.221,
+      "participant_macro_rmse": 2.4458,
+      "pooled_rmse": 2.1872,
+      "pooled_r2": -0.1376,
+      "improvement": -0.1571,
+      "ci95": [
+        -0.3472,
+        0.0285
+      ]
+    },
+    "unweighted": {
+      "participant_macro_mae": 2.0674,
+      "participant_macro_rmse": 2.263,
+      "pooled_rmse": 2.1107,
+      "pooled_r2": -0.0593,
+      "improvement": -0.0035,
+      "ci95": [
+        -0.092,
+        0.0925
+      ]
+    },
+    "balanced": {
+      "participant_macro_mae": 2.1022,
+      "participant_macro_rmse": 2.3186,
+      "pooled_rmse": 2.1432,
+      "pooled_r2": -0.0923,
+      "improvement": -0.0382,
+      "ci95": [
+        -0.1475,
+        0.0706
+      ]
+    }
+  },
+  "seconds": 29.97,
+  "peak_rss_mb": 176.5546875
+}

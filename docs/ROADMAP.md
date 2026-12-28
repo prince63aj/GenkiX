@@ -168,7 +168,8 @@ GenkiX/
 │  ├─ train_advanced.py      # Phase 7 advanced (regularized + ensemble) models
 │  ├─ run_diagnostics.py     # Phase 7.1 regression performance diagnostics
 │  ├─ build_temporal.py      # Phase 7.2 development-only temporal features
-│  └─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
+│  ├─ train_classification.py # Phase 8 grouped Q2/Q3/Q4 classification
+│  └─ optimize_regression.py  # Phase 9 nested Q1 optimization
 └─ tests/
    └─ test_*.py
 ```
@@ -193,7 +194,7 @@ proceeds without review.
 | 7.1 | Model performance diagnostics | within/between variance, residuals, paired bootstrap |
 | 7.2 | Temporal Feature Engineering | temporal/rolling feature set |
 | 8 | Fatigue Classification | genuine Q2/Q3/Q4 classes and grouped classification baselines |
-| 9 | Supervised regression | fatigue-score models + metrics |
+| 9 | Q1 regression optimization | nested grouped tuning, weighting and feature comparisons |
 | 10 | Supervised classification evaluation | fatigue-category models + grouped validation metrics |
 | 11 | Model comparison | consistent-protocol leaderboard |
 | 12 | Hyperparameter optimization | tuned models + trial logs |
@@ -331,7 +332,7 @@ proceeds without review.
 | 7.1 — Model performance diagnostics | ✅ Completed | `feat: implement fatigue regression performance diagnostics` |
 | 7.2 — Temporal Feature Engineering | ✅ Completed | `feat: implement leakage-safe temporal fatigue features` |
 | 8 — Fatigue Classification | ✅ Completed | `feat: implement grouped fatigue classification pipeline` |
-| 9 — Supervised regression | ⏳ Planned | — |
+| 9 — Q1 regression optimization | ✅ Completed | `feat: implement participant-aware fatigue model optimization` |
 | 10 — Supervised classification evaluation | ⏳ Planned | — |
 | 11 — Model comparison | ⏳ Planned | — |
 | 12 — Hyperparameter optimization | ⏳ Planned | — |
@@ -426,6 +427,31 @@ contain every class. Pooled balanced accuracy for the strongest learned model
 versus the measured most-frequent dummy was 0.3723 vs 0.3333 for Q2,
 0.2343 vs 0.2000 for Q3 and 0.1638 vs 0.1542 for Q4. No learned model beat
 the dummy on ordinal MAE. Predictions stay in gitignored
-`data/interim/phase8_predictions.parquet`. Phase 9 remains pending.
+`data/interim/phase8_predictions.parquet`.
+
+**Phase 9.** Run `.venv\Scripts\python.exe -B scripts/optimize_regression.py`
+after Phases 6 and 7.2. The [optimization report](../reports/phase9_optimization_report.md)
+and matching JSON cover 24 predefined configurations, five frozen outer folds
+and three inner participant folds. Each outer fold selected a different configuration.
+Participant-macro MAE was 2.0454 versus 2.0640 for the median dummy. The paired
+gain of 0.0185 was inconclusive (95% participant bootstrap interval −0.0686 to
+0.1094). Pooled R² remained negative (−0.0531). All restricted searches had
+higher macro MAE than the dummy, including participant-balanced training
+(2.1022) and unweighted training (2.0674). The combined feature set had more
+settings, so the feature comparisons do not isolate the temporal contribution.
+Restricted macro MAE was 2.0685 for original, 2.0718 for combined and 2.2210
+for compact predictors. Prior exploration of these development participants
+may have influenced the grid and made performance estimates optimistic.
+
+| Outer fold | Selected model | Predictors | Training weights | Parameter |
+|---|---|---|---|---|
+| 0 | ExtraTrees | Original | Balanced | Minimum leaf 5 |
+| 1 | Ridge | Combined | Unweighted | Alpha 1000 |
+| 2 | RandomForest | Compact | Unweighted | Minimum leaf 5 |
+| 3 | ExtraTrees | Combined | Balanced | Minimum leaf 15 |
+| 4 | ExtraTrees | Combined | Unweighted | Minimum leaf 15 |
+
+Predictions stay in gitignored `data/interim/phase9_oof_predictions.parquet`.
+The holdout remains locked. Rare classes preclude reliable classification tuning.
 
 *This roadmap is maintained as development progresses.*
