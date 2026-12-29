@@ -590,7 +590,16 @@ and Phase 17 each require separate approval.
 
 **Phase 16.1.** [Discovery and replay validation](../reports/phase16_validation.md#phase-161-discovery-audit)
 separates development checks from 28 restricted comparisons. The ten-minute
-single-client run passed at 960×640. The original holdout lock remains in force.
+single-client run passed at 960×640. The original holdout lock remained in force.
+
+**Phase 16.3.** The [authorized final evaluation](../reports/phase16_3_holdout.md)
+stopped at Phase 4 reconstruction before fitting or scoring. Further access
+requires renewed approval. Abstention remains in force.
+
+**Phase 16.3.1–16.3.2.** [Reconstruction diagnostics and correction](../reports/phase16_3_1_diagnostics.md)
+confirmed a lossless seconds-to-milliseconds difference in the day key.
+The corrected comparison passed on all 389 rows without outcomes. The
+original abort stands. Evaluation and inference remain locked.
 
 ## 12. Expansion strategy after v1.0
 

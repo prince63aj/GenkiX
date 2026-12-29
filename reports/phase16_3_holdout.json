@@ -1,0 +1,36 @@
+{
+  "phase": "16.3",
+  "revision": "657939ceac33765cbfff31a35a1572fd61a0809c",
+  "status": "aborted_before_scoring",
+  "stop_reason": "Exact Phase 4 reconstructed table equality failed",
+  "checks": {
+    "mixed_suite_passed": 186,
+    "synthetic_scoring_tests_passed": 4,
+    "phase4_file_checksum": true,
+    "phase4_saved_content_hash": true,
+    "phase5_fold_hash": true,
+    "unique_key_alignment": true,
+    "utc_basis": true,
+    "sensor_identity": true,
+    "reconstruction_equal": false,
+    "development_prediction_reconciliation": null
+  },
+  "final_fits": 0,
+  "predictions_frozen": false,
+  "scored_assessments": 0,
+  "metrics": null,
+  "gain": null,
+  "ci95": null,
+  "positive_evidence": null,
+  "abstention": true,
+  "inference_enabled": false,
+  "preflight_seconds": 11.581,
+  "aborted_runner_wall_seconds": 8.446,
+  "evaluation_peak_mib": null,
+  "limitations": [
+    "Exact equality checks include dtypes. The reason for the study mismatch is unknown.",
+    "Five paired participant clusters would give unstable conditional intervals.",
+    "Sensor UTC alignment and units remain uncertain."
+  ],
+  "next_step": "Renewed approval required before further cohort checks or another evaluation."
+}

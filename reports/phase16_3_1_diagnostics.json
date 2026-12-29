@@ -1,0 +1,35 @@
+{
+  "phase": "16.3.1",
+  "base": "657939c",
+  "scope": "Frozen keys, timing metadata and predictors only",
+  "assessments": 389,
+  "columns": 132,
+  "predictors": 128,
+  "predictor_cells": 49792,
+  "missing_predictor_cells": 1374,
+  "schema_names_match": true,
+  "column_order_matches": true,
+  "dtype_mismatches": {
+    "day": [
+      "datetime64[s]",
+      "datetime64[ms]"
+    ]
+  },
+  "affected_predictor_families": [],
+  "timezone": "naive midnight on both sides",
+  "offset_mismatches": 0,
+  "missingness_mismatches": 0,
+  "value_mismatches": 0,
+  "rows_with_value_mismatches": 0,
+  "max_abs_numeric_difference": 0,
+  "cutoff_mismatches": 0,
+  "max_cutoff_difference_seconds": 0,
+  "strict_equality_before": false,
+  "strict_equality_after_lossless_day_cast": true,
+  "day_roundtrip_exact": true,
+  "outcomes_read": false,
+  "evaluation_rerun": false,
+  "protocol_changed": false,
+  "conclusion": "Parquet timestamp resolution mismatch on the day key. No predictor discrepancy.",
+  "recommendation": "Verify lossless day conversion in comparison copies before exact equality. Approval pending."
+}
