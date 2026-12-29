@@ -1,0 +1,75 @@
+{
+  "metrics": {
+    "extra_trees": {
+      "macro_mae": 2.1013739999984002,
+      "macro_rmse": 2.323346576923757,
+      "pooled_rmse": 2.2916624653196087,
+      "pooled_r2": -0.5334745520057276
+    },
+    "ridge": {
+      "macro_mae": 2.0097240468302164,
+      "macro_rmse": 2.3218938388358654,
+      "pooled_rmse": 2.2472094129127504,
+      "pooled_r2": -0.47455970130810776
+    },
+    "median": {
+      "macro_mae": 2.086612576064909,
+      "macro_rmse": 2.309451567869395,
+      "pooled_rmse": 2.3256075989352443,
+      "pooled_r2": -0.5792400370713624
+    },
+    "mean": {
+      "macro_mae": 2.1257966527896492,
+      "macro_rmse": 2.3377753862565243,
+      "pooled_rmse": 2.370109714276179,
+      "pooled_r2": -0.6402580231057409
+    }
+  },
+  "gain": -0.014761423933491447,
+  "ci95": [
+    -0.11922529315202582,
+    0.07745102779192718
+  ],
+  "positive_evidence": false,
+  "assessments": 71,
+  "participants": 5,
+  "development_rows": 318,
+  "development_participants": 22,
+  "predictors": 128,
+  "revision": "3039cc786e9253e3a8df4fa2df05a0de1aeaa6e0",
+  "bootstrap": {
+    "seed": 42,
+    "draws": 5000,
+    "clusters": 5,
+    "interval": "linear percentile"
+  },
+  "abstention": true,
+  "inference_enabled": false,
+  "preflight_seconds": 8.32079540000268,
+  "evaluation_seconds": 7.460417700000107,
+  "evaluation_peak_mib": 247.19140625,
+  "phase": "16.3.3",
+  "protocol_revision": "657939ceac33765cbfff31a35a1572fd61a0809c",
+  "status": "completed",
+  "holdout_status": "permanently_consumed",
+  "further_evaluation_allowed": false,
+  "primary": "extra_trees",
+  "comparator": "median",
+  "gain_definition": "Median baseline macro MAE minus Extra Trees macro MAE",
+  "acceptance_rule": "Both gain and lower 95% confidence bound must be positive",
+  "checks": {
+    "input_checksums_matched": 89,
+    "tests_passed": 197,
+    "tests_skipped": 0,
+    "reconstruction_exact_after_lossless_day_alignment": true,
+    "development_folds_reconciled": 5,
+    "participant_disjoint": true,
+    "predictions_per_method": 71,
+    "prediction_seal_verified": true
+  },
+  "limitations": [
+    "Five participant clusters give unstable intervals conditional on training.",
+    "Sensor clock alignment and units remain uncertain.",
+    "No deployment or clinical validation."
+  ]
+}

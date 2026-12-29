@@ -59,6 +59,15 @@ function Wellness({topic}:{topic:string}){
   <div aria-live="polite">{message}<Decisions actions={actions}/></div>
  </section>
 }
+function FinalResult(){
+ return <>
+  <div className="eyebrow">Final holdout · 71 assessments · 5 participants</div>
+  <h2>Predictive acceptance failed</h2>
+  <p>Extra Trees had higher participant-macro MAE than the median baseline (2.1014 vs 2.0866). Lower is better.</p>
+  <p>Gain was −0.0148 Q1 points (95% CI −0.1192 to 0.0775). The interval includes zero and is uncertain with only five participants.</p>
+  <p>Research only. Fatigue predictions remain disabled. My check-in records your own answers.</p>
+ </>
+}
 export function Analysis({page,summary,selected,setSelected,frames,topic}:{topic:string;page:string;summary:Summary|null;selected:Channel;setSelected:(v:Channel)=>void;frames:Frame[]}){
  const [model,setModel]=useState('extra_trees'),[kind,setKind]=useState<'groups'|'features'|'shap'>('groups')
  if(page==='Wellness')return <Wellness topic={topic}/>
@@ -66,10 +75,11 @@ export function Analysis({page,summary,selected,setSelected,frames,topic}:{topic
   <p>Simulated minute readings · up to 60 minutes ending at the replay cursor</p>
   <div className="tabs">{keys.map(k=><button key={k} aria-pressed={selected===k} onClick={()=>setSelected(k)}>{channels[k].name}</button>)}</div>
   <h3>{frames.at(-1)?.[selected]??'—'} {channels[selected].unit}</h3><Chart id={selected} rows={frames} large/></section>
- if(!summary)return <section className="sheet">Aggregate results unavailable. Check the local API.</section>
+ if(!summary)return <section className="sheet">{page==='Fatigue analysis'&&<FinalResult/>}Development results unavailable. Check the local API.</section>
  const m=summary.xai[model]
  const q=summary.quality
  return <section className="sheet">
+ {page==='Fatigue analysis'&&<FinalResult/>}
  <div className="eyebrow">Development aggregates · {summary.participants} participants</div>
  {page==='Fatigue analysis'&&<>
   <h2>Same-day fatigue</h2><p>Q1 · {summary.assessments} assessments. The nested model’s improvement was inconclusive. Negative pooled R² and prior exploration limit generalization. Live scores are withheld.</p>

@@ -1,11 +1,17 @@
-# GenkiX — AI-Powered Fatigue Prediction and Adaptive Wellness System
+# GenkiX — Fatigue research and wellness check-ins
 
-An industry-oriented, end-to-end machine-learning prototype that estimates
-fatigue from wearable physiological and physical-activity data, explains the
-contributing factors, and recommends personalized adaptive wellness routines.
+GenkiX is a research prototype for exploring wearable data and daily fatigue
+self-reports. The dashboard supports personal check-ins, rule-based wellness
+suggestions and synthetic replay. It provides no clinical advice or predicted
+fatigue scores.
 
-> **Disclaimer:** GenkiX is a **wellness research prototype**, not a medical
-> diagnostic device. It does not provide clinical advice.
+**Final evaluation complete. Predictive acceptance failed.** On 71 assessments
+from five held-out participants, Extra Trees had participant-macro MAE 2.1014
+versus 2.0866 for the median baseline. Gain was −0.0148 Q1 points
+(paired 95% CI [−0.1192, 0.0775]). Abstention is mandatory.
+The holdout is permanently consumed. No further tuning, model substitution
+or evaluation reruns may use this cohort. See the [model card](docs/MODEL_CARD.md)
+and [final results](reports/phase16_3_3_holdout.md).
 
 ## Key facts
 
@@ -15,7 +21,7 @@ contributing factors, and recommends personalized adaptive wellness routines.
   daily PRO labels).
 - **Approach:** Q1 fatigue-score regression and classification of genuine
   Q2 daily change and Q3/Q4 exhaustion responses.
-- **Validation:** participant-level grouped cross-validation (no data leakage).
+- **Validation:** participant-grouped development folds and one final independent holdout comparison.
 
 ## Project structure
 
@@ -49,7 +55,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 15 are complete.** The pipeline covers data validation,
+**Phases 0 through 16 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -60,8 +66,7 @@ UTC. Absolute alignment and some sensor units remain unverified.
 Frozen five-fold GroupKFold validation uses 318 assessments from 22 participants.
 Extra Trees achieved participant-macro MAE of 2.0537 versus 2.064 for the
 median baseline. The exploratory gain of about 0.5% is inconclusive because
-the paired bootstrap interval includes zero. The 71 assessments from five
-holdout participants remain reserved for approved final evaluation.
+the paired bootstrap interval includes zero. These are development results.
 
 [Phase 7.2](reports/phase7_2_temporal_report.md) adds 33 development-only
 temporal predictors for 161 total. Personal baselines require three consecutive
@@ -79,7 +84,7 @@ configurations with nested grouped validation. Participant-macro MAE was
 2.0454 versus 2.0640 for the median baseline. The paired improvement was
 inconclusive (95% interval −0.0686 to 0.1094), and pooled R² was −0.0531.
 Prior exploration on these same development participants may bias results
-upward. The holdout remains reserved for approved final evaluation.
+upward. Nested selection was excluded from the final comparison.
 
 [Phase 10](reports/phase10_forecast_report.md) evaluated 244 consecutive-day
 pairs from 22 development participants. At local day close, carrying forward

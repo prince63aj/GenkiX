@@ -5,6 +5,12 @@ committed aggregate reports from Phases 8, 9, 10, 11 and 13. My check-in
 accepts separate self-reports.
 No participant files, model fitting, remote services or GPU installation are required.
 
+**Research only.** The [final holdout comparison](../reports/phase16_3_3_holdout.md)
+failed the predictive acceptance rule. The cohort is permanently consumed.
+Inference must abstain. Fatigue analysis shows the final result separately
+from the development tables. The JSON download covers development aggregates.
+My check-in and the wellness rules use self-reports independently of these models.
+
 ## Run the production build
 
 From the repository root in PowerShell, use the existing Python 3.13 environment

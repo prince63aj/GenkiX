@@ -66,7 +66,7 @@ export function AssessmentPanel({go}:{go:Goto}){
   <div className="assess-grid">
    <div className="gauge"><svg viewBox="0 0 120 66"><path d="M8 59a52 52 0 0 1 104 0" fill="none" stroke="#12646c" strokeLinecap="round" strokeWidth="10"/></svg>
     <span><b>—</b>Not estimated</span></div>
-   <div className="abstention"><b><TriangleAlert size={16}/>Inference abstained</b><span>No approved model for live inference</span></div>
+   <div className="abstention"><b><TriangleAlert size={16}/>Inference abstained</b><span>Final model check failed · Research only</span></div>
   </div>
  </button>
 }
@@ -103,7 +103,8 @@ export function Provenance(){
 }
 export function Reports({summary:s,go}:{summary:Summary|null;go:Goto}){
  return <section className="sheet">
-  <h2>Aggregate reports</h2><p>Development results only. No participant-level readings, predictions or check-ins are included.</p>
+  <h2>Aggregate reports</h2><p>Fatigue analysis includes the final holdout result. Predictive acceptance failed. Inference remains disabled.</p>
+  <p>The download contains development aggregates only. It excludes individual readings, predictions and check-ins.</p>
   {['Fatigue analysis','Forecasting','Explainability','Data quality'].map(name=>
    <button key={name} className="back" onClick={()=>go(name)}><FileText size={16}/>{name} ↗</button>)}
   {s&&<a href="/api/summary" download="genkix-aggregates.json">Download aggregate JSON</a>}

@@ -1,12 +1,32 @@
 # GenkiX Q1 model card and frozen final protocol
 
-Phase 16 v1, frozen against b05ef8c before access. Evaluation remains locked.
-Research only. Estimate the last valid daily Q1 self-report (1–10) at its
-assessment cutoff. No continuous use, diagnosis or personalized inference.
-The [development comparison](../reports/phase16_validation.md) shows no
-established benefit. Sensor units and UTC alignment remain uncertain.
+## Final decision · Phase 16.4
 
-## One authorized evaluation
+**Research only. Predictive acceptance failed. Abstention is mandatory.**
+The task was to estimate the last valid daily Q1 self-report (1–10) at
+its assessment cutoff. No personal scores, live forecasts, diagnosis or
+clinical recommendations are authorized. Personal check-ins record answers
+and provide separate rule-based wellness suggestions.
+
+The [final evaluation](../reports/phase16_3_3_holdout.md) covered 71
+assessments from five participants. Extra Trees had participant-macro MAE
+2.1014 versus 2.0866 for the development median. Gain was −0.0148 Q1
+points (paired 95% CI [−0.1192, 0.0775]). Both gain and its lower bound were negative.
+Ridge had lower observed MAE (2.0097) and remains descriptive. All pooled
+R² values were negative. The five-cluster interval is unstable and excludes
+training variability. Sensor units and UTC alignment remain uncertain.
+
+**Holdout permanently consumed.** No further tuning, model substitution or
+evaluation reruns may use this cohort. The CLI is retired. Future validation
+requires independent data. The [earlier abort](../reports/phase16_3_holdout.md)
+occurred before scoring. The [timestamp fix](../reports/phase16_3_1_diagnostics.md)
+aligned only the comparison copy's day precision.
+
+## Historical protocol · authorization exhausted
+
+The rules below were frozen at 657939c against the Phase 7 implementation
+in b05ef8c. They document the completed evaluation at 3039cc7. The final
+closure above supersedes the earlier conditional rerun provision.
 
 1. Require separate explicit approval. Record code revision, package versions,
    seed and input checksums privately. Verify frozen Phase 5 keys, unique

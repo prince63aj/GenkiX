@@ -2,8 +2,8 @@
 import {afterEach,expect,it,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen} from '@testing-library/react'
 import {defaults,readLayout,Transport} from './App'
-import {AssessmentPanel} from './Overview'
-import {Counter} from './Panels'
+import {AssessmentPanel,Reports} from './Overview'
+import {Analysis,Counter} from './Panels'
 import {clock,validFrames,type Frame,type ReplayState} from './data'
 
 afterEach(()=>{cleanup();localStorage.clear()})
@@ -46,5 +46,19 @@ it('preserves abstention without a score',()=>{
  render(<AssessmentPanel go={open}/>)
  fireEvent.click(screen.getByText('Inference abstained'))
  expect(open).toHaveBeenCalledOnce()
- expect(screen.getByText(/No approved model/)).toBeTruthy()
+ expect(screen.getByText(/Final model check failed/)).toBeTruthy()
+})
+it('keeps final acceptance separate from unavailable development data',()=>{
+ render(<Analysis page="Fatigue analysis" summary={null} selected="HR" setSelected={vi.fn()} frames={[]} topic=""/>)
+ expect(screen.getByText('Predictive acceptance failed')).toBeTruthy()
+ expect(screen.getByText(/2.1014 vs 2.0866/)).toBeTruthy()
+ expect(screen.getByText(/−0.0148 Q1 points/)).toBeTruthy()
+ expect(screen.getByText(/Fatigue predictions remain disabled/)).toBeTruthy()
+})
+it('identifies the download as development only and keeps report navigation',()=>{
+ const go=vi.fn()
+ render(<Reports summary={null} go={go}/>)
+ expect(screen.getByText(/download contains development aggregates only/)).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:/Fatigue analysis/}))
+ expect(go).toHaveBeenCalledWith('Fatigue analysis')
 })

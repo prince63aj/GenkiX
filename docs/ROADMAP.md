@@ -8,14 +8,10 @@
 
 ## 1. Project Overview and Objectives
 
-GenkiX is an industry-oriented, AI-powered system that analyzes wearable
-physiological and physical-activity data to:
-
-1. **Estimate** current fatigue levels (continuous score + category).
-2. **Forecast** fatigue **only** at the temporal resolution supported by the
-   ground-truth labels (no unsupported short-term claims).
-3. **Explain** which physiological/behavioural factors drive fatigue.
-4. **Recommend** personalized, adaptive wellness routines.
+GenkiX is a research prototype. It evaluated same-day self-reports,
+next-day forecasts and model explanations. Predictive acceptance failed.
+The dashboard retains synthetic replay, personal check-ins and rule-based
+wellness suggestions. Fatigue inference must abstain.
 
 **Primary objective:** a reproducible, well-documented, laptop-friendly research
 prototype that demonstrates an end-to-end ML pipeline on genuine labeled data.
@@ -350,7 +346,7 @@ proceeds without review.
 | 14 — Interactive 3D dashboard | ✅ Completed | `feat: implement interactive 3D GenkiX dashboard` |
 | 14.1 — Dashboard motion enhancement | ✅ Completed | `feat: enhance dashboard holographic animations and motion` |
 | 15 — Personalized assessment and recommendation integration | ✅ Completed | `feat: integrate personalized fatigue assessments and wellness recommendations` |
-| 16 — System testing and final validation | Partial validation, holdout locked | [Results and limitations](../reports/phase16_validation.md) |
+| 16 — System testing and final validation | Complete · predictive acceptance failed · holdout permanently consumed | [System limitations](../reports/phase16_validation.md) · [Holdout results](../reports/phase16_3_3_holdout.md) |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | Scope review pending |
 | 18 — Model serialization | ⏳ Planned | — |
 | 19 — Testing & documentation | ⏳ Planned | — |
@@ -462,7 +458,7 @@ may have influenced the grid and made performance estimates optimistic.
 | 4 | ExtraTrees | Combined | Unweighted | Minimum leaf 15 |
 
 Predictions stay in gitignored `data/interim/phase9_oof_predictions.parquet`.
-The holdout remains locked. Rare classes preclude reliable classification tuning.
+The holdout was locked during development. Rare classes preclude reliable classification tuning.
 
 **Phase 10.** Run `.venv\Scripts\python.exe -B scripts/forecast_q1.py`.
 The [forecasting report](../reports/phase10_forecast_report.md) and JSON
@@ -585,21 +581,34 @@ the [synthetic API report](../reports/phase15_assessment_report.md).
 Phase 17 scope review remains open.
 
 **Phase 16.** See the [model card and frozen protocol](MODEL_CARD.md)
-and [defect register](../reports/phase16_defects.md). Final evaluation
-and Phase 17 each require separate approval.
+and [defect register](../reports/phase16_defects.md). Phase 17 has not started.
 
 **Phase 16.1.** [Discovery and replay validation](../reports/phase16_validation.md#phase-161-discovery-audit)
 separates development checks from 28 restricted comparisons. The ten-minute
 single-client run passed at 960×640. The original holdout lock remained in force.
 
 **Phase 16.3.** The [authorized final evaluation](../reports/phase16_3_holdout.md)
-stopped at Phase 4 reconstruction before fitting or scoring. Further access
-requires renewed approval. Abstention remains in force.
+stopped at Phase 4 reconstruction before fitting or scoring. Renewed approval
+was required for Phase 16.3.3.
 
 **Phase 16.3.1–16.3.2.** [Reconstruction diagnostics and correction](../reports/phase16_3_1_diagnostics.md)
 confirmed a lossless seconds-to-milliseconds difference in the day key.
 The corrected comparison passed on all 389 rows without outcomes. The
-original abort stands. Evaluation and inference remain locked.
+original abort was preserved pending renewed authorization.
+
+**Phase 16.3.3.** The [one-time renewed evaluation](../reports/phase16_3_3_holdout.md)
+completed at 3039cc7 under the protocol frozen at 657939c. Extra Trees
+participant-macro MAE was 2.1014 versus 2.0866 for the median baseline.
+Gain was −0.0148 with a paired 95% interval of [−0.1192, 0.0775].
+The primary criterion was not met. Ridge remains descriptive. Abstention
+continues, inference is disabled and no rerun or Phase 17 work is authorized.
+
+**Phase 16.4.** Final results approved. The holdout is permanently consumed.
+No further tuning, model substitution or evaluation reruns may use this
+cohort. Abstention is mandatory. Five clusters limit uncertainty estimates,
+and sensor units and clock alignment remain unresolved. The desktop RAM
+guard stopped the full-size soak. Only a smaller single-client run completed.
+Concurrent load remains unverified. Opt-in check-in history is unencrypted.
 
 ## 12. Expansion strategy after v1.0
 
@@ -616,7 +625,7 @@ options. They add no v1.0 milestones or dependencies.
 | MLOps | Version data schemas, models and evaluation results. Test drift detection and rollback without exposing participant records. |
 
 Prefer compatible feature and prediction formats so a new model can reuse
-the recommendation and application layers. Evaluate changes on development
-data and reserve locked holdouts for approved final evaluations.
+the recommendation and application layers. Any future evaluation needs
+independent data and a new protocol.
 
 *This roadmap is maintained as development progresses.*
