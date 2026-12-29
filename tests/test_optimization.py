@@ -8,6 +8,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fatigue.models import optimization as opt
 
@@ -68,12 +70,16 @@ class OptimizationTests(unittest.TestCase):
         self.assertEqual(scores["perfect"]["ci95"], [1., 1.])
         self.assertEqual(scores["perfect"]["pooled_r2"], 1)
 
-    @unittest.skipUnless(opt.OUTPUT.exists(), "Run Phase 9 first")
-    def test_saved_oof_and_privacy(self):
+    @requires_cohort
+    def test_saved_predictions_match_source_views(self):
         views, meta = opt.load_data()
         saved = pd.read_parquet(opt.OUTPUT)
         pd.testing.assert_frame_equal(saved[meta.columns], meta)
         self.assertEqual([x.shape for x in views.values()], [(318, 128), (318, 161), (318, 36)])
+
+    @unittest.skipUnless(opt.OUTPUT.exists(), "Run Phase 9 first")
+    def test_saved_oof_and_privacy(self):
+        saved = pd.read_parquet(opt.OUTPUT)
         report = json.loads(opt.REPORT.with_suffix(".json").read_text(encoding="utf-8"))
         self.assertEqual(len(report["selected"]), 9)
         for name, indices in report["selected"].items():

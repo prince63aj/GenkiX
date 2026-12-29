@@ -9,7 +9,7 @@ Tests are split into:
 * **Unit tests** on the pure preprocessing functions, using synthetic
   in-memory data (fast, no raw-data dependency).
 * **Integration / integrity tests** that inspect the *saved* Phase 2 outputs.
-  These are skipped automatically when the pipeline has not been run yet.
+  Checks on raw or mixed-cohort artifacts require separate approval.
 
 The tests assert the scientifically important guarantees:
 schema harmonisation never fabricates values, zeros follow the documented
@@ -23,10 +23,13 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from tests.validation_support import requires_cohort
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
@@ -137,7 +140,7 @@ class TestDayCoverage(unittest.TestCase):
 
 class TestCleanSensorFile(unittest.TestCase):
     def _write(self, text: str) -> Path:
-        d = tempfile.mkdtemp()
+        d = self.enterContext(tempfile.TemporaryDirectory())
         p = Path(d) / "subjectID_99.csv"
         p.write_text(text, encoding="utf-8")
         return p
@@ -152,6 +155,7 @@ class TestCleanSensorFile(unittest.TestCase):
         ]
         path = self._write("\n".join([header, *lines]) + "\n")
         cleaned, stats, coverage = clean_sensor_file(path)
+        pd.testing.assert_frame_equal(cleaned, clean_sensor_file(path)[0])
 
         self.assertEqual(stats["n_rows_raw"], 4)
         self.assertEqual(stats["n_rows_empty"], 1)
@@ -222,10 +226,21 @@ class TestLabelPolicy(unittest.TestCase):
         self.assertEqual(d1["Q4_mental_ord"], 1.0)
         self.assertEqual(d1["Q5_sport"], "Yes")
 
+    def test_synthetic_q1_boundaries(self):
+        from fatigue.data.preprocess import Q1_PREFIX, clean_pro
+
+        rows = pd.DataFrame(dict(
+            SubjectID=1, DateTime=pd.date_range("2020-01-01", periods=5),
+            Timezone="UTC", PROquestion=Q1_PREFIX, PROanswer_choice=None,
+            PROanswer_value=[0, 1, 10, 11, "invalid"],
+        ))
+        with patch("fatigue.data.preprocess.load_pro", return_value=rows):
+            pro, stats = clean_pro()
+        self.assertEqual(pro.Q1_value.dropna().tolist(), [1, 10])
+        self.assertEqual(stats["questions"]["Q1"]["invalid_or_missing"], 3)
+
+    @requires_cohort
     def test_clean_pro_enforces_q1_range(self):
-        pro_path = RAW_DIR / "fatiguePROs.csv"
-        if not pro_path.exists():
-            self.skipTest("raw PRO data not available")
         from fatigue.data.preprocess import clean_pro
 
         pro, stats = clean_pro(RAW_DIR)
@@ -408,20 +423,16 @@ class TestTargetSpecificAlignment(unittest.TestCase):
         self.assertGreater(q2_cut, q1_cut)  # Q2 answered later -> later cutoff
 
 
+@requires_cohort
 class TestDeterminism(unittest.TestCase):
     def test_sensor_cleaning_is_deterministic(self):
         path = RAW_DIR / "subjectID_1.csv"
-        if not path.exists():
-            self.skipTest("raw data not available")
         a, _, _ = clean_sensor_file(path)
         b, _, _ = clean_sensor_file(path)
         pd.testing.assert_frame_equal(a, b)
 
 
-@unittest.skipUnless(
-    (PROCESSED_DIR / "participant_day.parquet").exists(),
-    "Phase 2 outputs not generated yet (run scripts/preprocess_dataset.py)",
-)
+@requires_cohort
 class TestOutputIntegrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -482,7 +493,6 @@ class TestTimezoneReconciliation(unittest.TestCase):
             (PROJECT_ROOT / "reports" / "phase2_preprocessing_report.json").read_text("utf-8")
         )
         cls.tz = cls.report["timezone"]
-        cls.pday = pd.read_parquet(PROCESSED_DIR / "participant_day.parquet")
 
     def test_reconciled_counts_are_arithmetically_consistent(self):
         tz = self.tz
@@ -503,7 +513,9 @@ class TestTimezoneReconciliation(unittest.TestCase):
         # the subset flag must agree with the only-UTC residual.
         self.assertEqual(tz["utc_is_subset_of_local"], tz["eligible_only_utc"] == 0)
 
+    @requires_cohort
     def test_report_reconciles_with_saved_outputs(self):
+        self.pday = pd.read_parquet(PROCESSED_DIR / "participant_day.parquet")
         utc = self.pday["ELIGIBLE"].to_numpy()
         local = self.pday["ELIGIBLE_LOCAL"].to_numpy()
         self.assertEqual(int(utc.sum()), self.tz["eligible_sensor_as_utc"])
@@ -512,7 +524,9 @@ class TestTimezoneReconciliation(unittest.TestCase):
         self.assertEqual(int((utc & ~local).sum()), self.tz["eligible_only_utc"])
         self.assertEqual(int((local & ~utc).sum()), self.tz["eligible_only_local"])
 
+    @requires_cohort
     def test_sets_not_nested_but_rowwise_contained(self):
+        self.pday = pd.read_parquet(PROCESSED_DIR / "participant_day.parquet")
         # At the assessment level the sets are NOT nested (the coverage
         # denominator differs between bases) ...
         self.assertFalse(self.tz["utc_is_subset_of_local"])
@@ -587,10 +601,9 @@ class TestPublicReportPrivacy(unittest.TestCase):
             self.assertIn(key, p2["timezone"])
         # headline scientific findings preserved.
         self.assertGreater(p2["summary"]["n_eligible_assessments"], 0)
-        self.assertEqual(
-            p2["summary"]["n_eligible_assessments"],
-            int(pd.read_parquet(PROCESSED_DIR / "participant_day.parquet")["ELIGIBLE"].sum()),
-        )
+        # TestOutputIntegrity.test_report_matches_outputs checks the private table.
+        self.assertEqual(p2["summary"]["n_eligible_assessments"],
+                         p2["timezone"]["eligible_sensor_as_utc"])
 
 
 if __name__ == "__main__":

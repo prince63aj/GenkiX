@@ -6,8 +6,8 @@ Run with the stdlib runner (no extra dependency required):
 
 * **Unit tests** on the pure helpers (statistics, sums, recent-window
   sufficiency, predictor separation, dictionary coverage, content hashing).
-* **Integration tests** that inspect the *saved* feature Parquet and report;
-  they are skipped automatically before the pipeline has been run.
+* **Integration tests** that inspect the mixed-cohort feature table and
+  report require separate approval.
 
 They assert the scientifically important Phase-4 guarantees: exactly **389**
 unique assessment rows from **27** participants, a valid 1-10 Q1 target, **no
@@ -25,14 +25,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from fatigue.data.features import (  # noqa: E402
+    CONTINUOUS_CHANNELS,
     FEATURE_PARQUET,
     FEATURE_REPORT_JSON,
     NON_PREDICTOR_COLUMNS,
     TARGET_COLUMN,
+    _assessment_feature_row,
     _content_hash,
     _recent_mean,
     _stats,
@@ -90,6 +94,26 @@ class TestPredictorSeparation(unittest.TestCase):
 
 
 class TestFeatureDictionary(unittest.TestCase):
+    def test_synthetic_assessment_schema_cutoff_and_validation(self):
+        day = pd.Timestamp("2020-01-01")
+        times = pd.date_range(day, periods=122, freq="min").to_numpy(dtype="datetime64[us]")
+        channels = {c: np.arange(len(times), dtype=float) for c in CONTINUOUS_CHANNELS}
+        channels["HRV"][:] = np.nan
+        assessment = pd.Series(dict(SubjectID=1, day=day, cutoff_utc=day + pd.Timedelta(hours=2),
+                                    value=1, tz_offset_hours=0))
+        row = _assessment_feature_row(times, times.astype("datetime64[D]"), channels,
+                                      np.ones(len(times)), assessment)
+        frame = pd.DataFrame([row])
+        self.assertEqual(set(row), set(feature_dictionary()))
+        self.assertEqual(len(predictor_columns(frame)), 128)
+        self.assertEqual(row["HR_max"], 120)
+        self.assertTrue(np.isnan(row["HRV_mean_1h"]))
+        self.assertTrue(validate_features(frame, expected_rows=1, expected_subjects=1)["passed"])
+        with self.assertRaisesRegex(RuntimeError, "duplicate"):
+            validate_features(pd.concat([frame, frame]), expected_rows=2, expected_subjects=1)
+        with self.assertRaisesRegex(RuntimeError, "out-of-scale"):
+            validate_features(frame.assign(Q1_fatigue=11), expected_rows=1, expected_subjects=1)
+
     def test_dictionary_covers_channels_and_activity(self):
         d = feature_dictionary()
         for c in ("HR", "HRV", "Steps"):
@@ -120,7 +144,7 @@ class TestContentHash(unittest.TestCase):
 # =============================================================================
 # Integration tests - saved Phase 4 outputs
 # =============================================================================
-@unittest.skipUnless(FEATURE_PARQUET.exists(), "feature Parquet not built (run scripts/build_features.py)")
+@requires_cohort
 class TestSavedFeatureTable(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

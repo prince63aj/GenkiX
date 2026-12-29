@@ -47,6 +47,22 @@ class DashboardTests(unittest.TestCase):
                 self.assertNotIn("participant", rows[-1])
         self.assertEqual(synthetic_frames()[-1].reason, "unreliable_model")
 
+    def test_disconnect_and_replay_recovery(self):
+        cursor = {"minute": 93}
+        with self.client.websocket_connect("/api/replay") as first:
+            first.send_json(cursor)
+            before = first.receive_json()
+            first.close(code=1001)
+        with self.client.websocket_connect("/api/replay") as resumed:
+            resumed.send_text("{")
+            self.assertIn("error", resumed.receive_json())
+            resumed.send_json(cursor)
+            self.assertEqual(resumed.receive_json(), before)
+            resumed.send_json({"minute": 94})
+            after = resumed.receive_json()["frames"]
+            self.assertEqual(after[:-1], before["frames"][1:])
+            self.assertEqual(after[-1]["minute"], 94)
+
     def test_bad_commands_and_cross_origin_rejected(self):
         with self.assertRaises(WebSocketDisconnect):
             with self.client.websocket_connect("/api/replay", headers={"origin": "https://example.com"}):

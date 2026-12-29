@@ -212,7 +212,7 @@ proceeds without review.
 | 14 | Interactive 3D dashboard | synthetic replay, aggregate views and wellness scenarios |
 | 14.1 | Dashboard motion enhancement | holographic effects, replay transitions and motion preferences |
 | 15 | Personalized assessment and recommendation integration | Q1–Q4 self-reports, personal trends, local privacy controls and Phase 12 rules |
-| 16 | Replay integration and model comparison | stream demo, consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
+| 16 | System testing and final validation | Replay, model comparison, system checks and frozen evaluation protocol |
 | 17 | Interactive Streamlit dashboard | multi-tab app (original scope pending review) |
 | 18 | Model serialization | versioned bundle + model card |
 | 19 | Testing & documentation | pytest suite + docs |
@@ -350,7 +350,7 @@ proceeds without review.
 | 14 — Interactive 3D dashboard | ✅ Completed | `feat: implement interactive 3D GenkiX dashboard` |
 | 14.1 — Dashboard motion enhancement | ✅ Completed | `feat: enhance dashboard holographic animations and motion` |
 | 15 — Personalized assessment and recommendation integration | ✅ Completed | `feat: integrate personalized fatigue assessments and wellness recommendations` |
-| 16 — Replay integration and model comparison | ⏳ Planned | — |
+| 16 — System testing and final validation | Partial validation, holdout locked | [Results and limitations](../reports/phase16_validation.md) |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | Scope review pending |
 | 18 — Model serialization | ⏳ Planned | — |
 | 19 — Testing & documentation | ⏳ Planned | — |
@@ -583,6 +583,14 @@ No personal baseline, severity threshold or prediction is inferred.
 Run `.venv\Scripts\python.exe -B scripts/validate_assessments.py` for
 the [synthetic API report](../reports/phase15_assessment_report.md).
 Phase 17 scope review remains open.
+
+**Phase 16.** See the [model card and frozen protocol](MODEL_CARD.md)
+and [defect register](../reports/phase16_defects.md). Final evaluation
+and Phase 17 each require separate approval.
+
+**Phase 16.1.** [Discovery and replay validation](../reports/phase16_validation.md#phase-161-discovery-audit)
+separates development checks from 28 restricted comparisons. The ten-minute
+single-client run passed at 960×640. The original holdout lock remains in force.
 
 ## 12. Expansion strategy after v1.0
 

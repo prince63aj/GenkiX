@@ -7,8 +7,8 @@ Run with the stdlib runner:
 * **Unit tests** on the pure helpers (deterministic participant splits, GroupKFold
   assignment, pipeline construction, X/y/group/metadata separation, per-fold
   fitting) using tiny synthetic frames.
-* **Integration tests** inspecting the *saved* split artifacts and report; they
-  are skipped automatically before ``scripts/build_ml_splits.py`` has been run.
+* **Integration tests** inspect development outputs and the aggregate report.
+  Mixed-cohort split checks require separate approval.
 
 They assert the Phase-5 guarantees: predictors exclude identifiers/target/metadata,
 preprocessing is fitted on training-fold rows only, all-missing columns and
@@ -26,9 +26,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from fatigue.config import INTERIM_DIR
 from fatigue.data.features import TARGET_COLUMN  # noqa: E402
 from fatigue.models.preprocessing import (  # noqa: E402
     ASSESSMENT_SPLIT_PARQUET,
@@ -148,10 +151,7 @@ class TestPipelines(unittest.TestCase):
 # =============================================================================
 # Integration tests - saved Phase 5 outputs
 # =============================================================================
-@unittest.skipUnless(
-    ASSESSMENT_SPLIT_PARQUET.exists() and PARTICIPANT_SPLIT_JSON.exists(),
-    "split artifacts not built (run scripts/build_ml_splits.py)",
-)
+@requires_cohort
 class TestSavedSplits(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -169,7 +169,39 @@ class TestSavedSplits(unittest.TestCase):
         self.assertTrue((ho["fold"] == -1).all())
         self.assertEqual(dev[GROUP_COLUMN].nunique(), len(self.parts["dev"]))
 
-    def test_splits_reproducible_and_hash_matches(self):
+
+class TestDevelopmentArtifacts(unittest.TestCase):
+    """Cross-check saved development outputs independently of the private manifest."""
+
+    @unittest.skipUnless((INTERIM_DIR / "phase7_oof_predictions.parquet").exists(),
+                         "Phase 7 development predictions unavailable")
+    def test_saved_development_folds(self):
+        reference = pd.read_parquet(INTERIM_DIR / "phase7_oof_predictions.parquet")
+        keys = ["SubjectID", "day"]
+        self.assertEqual(len(reference), 318)
+        self.assertFalse(reference.duplicated(keys).any())
+        self.assertFalse(reference[keys + ["fold"]].isna().any().any())
+        folds = reference[["SubjectID", "fold"]].drop_duplicates()
+        self.assertEqual(len(folds), 22)
+        self.assertTrue(folds.SubjectID.is_unique)
+        self.assertEqual(set(folds.fold), set(range(5)))
+        mapping = folds.set_index("SubjectID").fold
+        for artifact in ("phase6_oof_predictions", "phase8_predictions", "phase9_oof_predictions",
+                         "phase10_forecast_oof", "phase11_local_explanations", "phase7_2_temporal_dev"):
+            with self.subTest(artifact=artifact):
+                path = INTERIM_DIR / (artifact + ".parquet")
+                if not path.exists():
+                    self.skipTest("Development artifact unavailable")
+                saved = pd.read_parquet(path)
+                self.assertTrue(set(saved.SubjectID) == set(mapping.index))
+                if artifact != "phase7_2_temporal_dev":
+                    self.assertTrue(saved.SubjectID.map(mapping).eq(saved.fold).all())
+                if artifact in ("phase6_oof_predictions", "phase9_oof_predictions", "phase7_2_temporal_dev"):
+                    self.assertTrue(reference[keys].equals(saved[keys]))
+
+
+class TestSplitReport(unittest.TestCase):
+    def test_report_validation_and_leakage_status(self):
         if not REPORT_JSON.exists():
             self.skipTest("phase5 report not generated")
         report = json.loads(REPORT_JSON.read_text("utf-8"))

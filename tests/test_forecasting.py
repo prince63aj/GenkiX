@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fatigue.models import forecasting as f
 
@@ -71,8 +73,8 @@ class ForecastTests(unittest.TestCase):
                     self.assertIn("pooled_rmse", "".join(output["text"]))
                     self.assertNotIn("SubjectID", "".join(output["text"]))
 
-    @unittest.skipUnless(f.OUTPUT.exists(), "Run forecast_q1.py first")
-    def test_saved_predictions_and_aggregate_metrics(self):
+    @requires_cohort
+    def test_saved_predictions_match_source_and_manifest(self):
         X, rows, audit = f.audit()
         self.assertTrue(audit["feasible"])
         self.assertEqual(len(rows), audit["eligible_origins"] - audit["no_next_label"])
@@ -83,6 +85,13 @@ class ForecastTests(unittest.TestCase):
         pd.testing.assert_frame_equal(saved[rows.columns.intersection(saved)],
                                       rows[rows.columns.intersection(saved)])
         self.assertTrue(saved.SubjectID.map(f.development_folds()).equals(saved.fold))
+        report = json.loads(f.REPORT.with_suffix(".json").read_text(encoding="utf-8"))
+        self.assertEqual(report["audit"], audit)
+
+    @unittest.skipUnless(f.OUTPUT.exists(), "Run forecast_q1.py first")
+    def test_saved_predictions_and_aggregate_metrics(self):
+        saved = pd.read_parquet(f.OUTPUT)
+        self.assertEqual(len(saved), 244)
         for k, valid in saved.groupby("fold"):
             train = saved.loc[saved.fold != k, "y_true"]
             np.testing.assert_allclose(valid.dummy_mean, train.mean())
@@ -90,7 +99,6 @@ class ForecastTests(unittest.TestCase):
         pred = {c: saved[c].to_numpy() for c in ("dummy_mean", "persistence", "ridge", "extra_trees")}
         self.assertTrue(np.isfinite(np.column_stack(list(pred.values()))).all())
         report = json.loads(f.REPORT.with_suffix(".json").read_text(encoding="utf-8"))
-        self.assertEqual(report["audit"], audit)
         self.assertEqual(report["metrics"], f.summarize(saved.y_true.to_numpy(),
                          saved.SubjectID.to_numpy(), saved.dummy_median.to_numpy(), pred))
         for suffix in (".json", ".md"):

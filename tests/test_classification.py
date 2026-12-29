@@ -1,11 +1,15 @@
 """Phase 8 cutoff, fold, score and privacy checks."""
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
+
+from tests.validation_support import requires_cohort
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fatigue.models.classification import (
@@ -15,6 +19,25 @@ from fatigue.models.classification import (
 
 
 class ClassificationTests(unittest.TestCase):
+    def test_synthetic_manifest_rejects_changed_fold(self):
+        people = list(range(1000, 1022))
+        folds = {person: person % 5 for person in people}
+        rows = pd.DataFrame({"SubjectID": np.resize(people, 318), "split": "dev"})
+        rows["fold"] = rows.SubjectID.map(folds)
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = Path(folder) / "manifest.json"
+            table = Path(folder) / "assignments.parquet"
+            manifest.write_text(json.dumps(dict(frozen=True, dev=people, fold_of_participant=folds)),
+                                encoding="utf-8")
+            rows.to_parquet(table, index=False)
+            with patch("fatigue.models.classification.PARTICIPANT_SPLIT_JSON", manifest), \
+                    patch("fatigue.models.classification.ASSESSMENT_SPLIT_PARQUET", table):
+                self.assertEqual(development_folds(), folds)
+                rows.loc[0, "fold"] = 1
+                rows.to_parquet(table, index=False)
+                with self.assertRaisesRegex(ValueError, "Inconsistent frozen"):
+                    development_folds()
+
     def test_own_cutoff_and_future_perturbation(self):
         day = pd.Timestamp("2020-01-01")
         pro = pd.DataFrame(dict(SubjectID=1, question=["Q2", "Q2", "Q3", "Q4"],
@@ -58,11 +81,15 @@ class ClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "crosses"):
             evaluate(None, pd.DataFrame(dict(SubjectID=[1, 1], fold=[0, 1])), "Q2")
 
-    @unittest.skipUnless(OUTPUT.exists(), "Run Phase 8 first")
-    def test_frozen_predictions_and_reports(self):
+    @requires_cohort
+    def test_predictions_match_frozen_manifest(self):
         folds = development_folds()
         pred = pd.read_parquet(OUTPUT)
         self.assertTrue(pred.SubjectID.map(folds).equals(pred.fold))
+
+    @unittest.skipUnless(OUTPUT.exists(), "Run Phase 8 first")
+    def test_frozen_predictions_and_reports(self):
+        pred = pd.read_parquet(OUTPUT)
         self.assertFalse(pred.duplicated(["question", "SubjectID", "day"]).any())
         report = json.loads(REPORT.with_suffix(".json").read_text(encoding="utf-8"))
         for suffix in (".md", ".json"):

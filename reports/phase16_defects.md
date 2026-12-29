@@ -1,0 +1,12 @@
+# Phase 16 defect register
+
+| ID | Evidence and impact | Disposition |
+|---|---|---|
+| V16-1 | Nine file errors and one class setup error exposed missing test isolation. | Test isolation fixed. Both runs passed 158 tests with 28 explicit restrictions. Source and split certification remain pending separate approval. [Full accounting](phase16_validation.md#phase-161-discovery-audit). |
+| V16-2 | Windows asyncio reported connection reset 10054 after Edge closed. | No service failure reproduced. Normal disconnect and two forced transport losses recovered, including replay and abstention. Original warning remains possible. |
+| V16-3 | Process-tree termination denied during initial harness teardown. | Resolved in validation harness. Graceful shutdown verified after guarded stop, sustained run and forced disconnects. |
+| V16-4 | Vite warned about the 975.40 kB minified Human chunk. | Performance concern on slower clients. No redesign in this phase. |
+| V16-5 | System memory guard stopped the initial desktop soak at 100.2 s. | Smaller viewport passed ten minutes. Full desktop endurance and concurrent load remain unverified. |
+
+No material product failure reproduced in executed checks. Only tests and
+documentation changed. No holdout access or study model retraining.

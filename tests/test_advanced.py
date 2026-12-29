@@ -25,10 +25,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from fatigue.data.features import NON_PREDICTOR_COLUMNS  # noqa: E402
+from fatigue.data.features import NON_PREDICTOR_COLUMNS, feature_dictionary, predictor_columns
 from fatigue.models.advanced import (  # noqa: E402
     LINEAR_MODELS,
     OOF_PARQUET,
@@ -44,8 +46,8 @@ from fatigue.models.preprocessing import GROUP_COLUMN  # noqa: E402
 
 class TestDomainSubset(unittest.TestCase):
     def test_subset_is_deterministic_nonempty_and_predictor_only(self):
-        X, *_ = load_dev_set()
-        cols = list(X.columns)
+        cols = predictor_columns(pd.DataFrame(columns=list(feature_dictionary())))
+        self.assertEqual(len(cols), 128)
         sub = domain_feature_subset(cols)
         self.assertTrue(sub)
         self.assertEqual(sub, domain_feature_subset(cols))          # deterministic
@@ -54,6 +56,12 @@ class TestDomainSubset(unittest.TestCase):
         self.assertFalse(set(sub) & set(NON_PREDICTOR_COLUMNS))     # no ids/target/metadata
         # subset does not depend on the target at all
         self.assertNotIn("Q1_fatigue", sub)
+
+    @requires_cohort
+    def test_domain_matches_saved_schema(self):
+        X, *_ = load_dev_set()
+        self.assertEqual(set(X), set(feature_dictionary()) - set(NON_PREDICTOR_COLUMNS))
+        self.assertEqual(domain_feature_subset(list(X)), domain_feature_subset(list(feature_dictionary())))
 
 
 class TestModelConstruction(unittest.TestCase):
@@ -113,6 +121,7 @@ class TestSavedOutputs(unittest.TestCase):
         for c in pred_cols:
             self.assertFalse(self.oof[c].isna().any())
 
+    @requires_cohort
     def test_holdout_participants_are_absent(self):
         _, _, groups, _, _, parts, _ = load_dev_set()
         holdout = set(int(s) for s in parts["holdout"])

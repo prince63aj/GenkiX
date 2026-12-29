@@ -8,6 +8,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fatigue.data.temporal import (CHANNELS, KEY, OUTPUT, REPORT, build_temporal,
                                    development_rows, participant_features)
@@ -98,14 +100,20 @@ class TemporalTests(unittest.TestCase):
         pd.testing.assert_frame_equal(a, b)
         self.assertEqual(a.HR_prev_day_mean.tolist(), [1, 3])
 
-    @unittest.skipUnless(OUTPUT.exists(), "Build Phase 7.2 first")
-    def test_saved_extension_and_aggregate_report(self):
+    @requires_cohort
+    def test_extension_matches_source_rows(self):
         base = development_rows()
         saved = pd.read_parquet(OUTPUT)
         self.assertNotIn("Q1_fatigue", base)
-        self.assertEqual(saved.shape, (318, 35))
         pd.testing.assert_frame_equal(saved[KEY], base[KEY])
         self.assertEqual(set(saved).intersection(base), set(KEY))
+
+    @unittest.skipUnless(OUTPUT.exists(), "Build Phase 7.2 first")
+    def test_saved_extension_and_aggregate_report(self):
+        saved = pd.read_parquet(OUTPUT)
+        self.assertEqual(saved.shape, (318, 35))
+        self.assertFalse(saved.duplicated(KEY).any())
+        self.assertNotIn("Q1_fatigue", saved)
         report = json.loads(REPORT.with_suffix(".json").read_text(encoding="utf-8"))
         self.assertEqual(report["missing_counts"], saved.drop(columns=KEY).isna().sum().to_dict())
         self.assertNotIn("SubjectID", json.dumps(report))

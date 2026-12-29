@@ -24,6 +24,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
@@ -110,6 +112,7 @@ class TestSavedOutputs(unittest.TestCase):
         for name in MODEL_ORDER:
             self.assertFalse(self.oof[f"pred_{name}"].isna().any())
 
+    @requires_cohort
     def test_holdout_participants_are_absent(self):
         _, _, groups, _, _, parts, _ = load_dev_set()
         self.assertEqual(set(np.unique(groups)) & set(int(s) for s in parts["holdout"]), set())

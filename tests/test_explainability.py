@@ -8,6 +8,8 @@ from unittest.mock import Mock
 import numpy as np
 import pandas as pd
 
+from tests.validation_support import requires_cohort
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fatigue.explain import regression as xai
 
@@ -47,6 +49,11 @@ class ExplanationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "overlapping"):
             xai.explain_model("ridge", pd.DataFrame({"HR_mean": [1, 2]}), meta)
 
+    @requires_cohort
+    def test_explanations_match_frozen_manifest(self):
+        data = pd.read_parquet(xai.PRIVATE)
+        self.assertTrue(data.SubjectID.map(xai.development_folds()).equals(data.fold))
+
     @unittest.skipUnless(xai.PRIVATE.exists(), "Build Phase 11 first")
     def test_oof_identity_shap_and_sensitivity(self):
         data = pd.read_parquet(xai.PRIVATE)
@@ -56,7 +63,6 @@ class ExplanationTests(unittest.TestCase):
         for name in xai.MODELS:
             part = data.loc[data.model == name].reset_index(drop=True)
             pd.testing.assert_frame_equal(part[xai.KEY], saved[xai.KEY])
-            self.assertTrue(part.SubjectID.map(xai.development_folds()).equals(part.fold))
             np.testing.assert_allclose(part.prediction, saved[f"pred_{name}@full"])
             shap = part.filter(regex="^shap_")
             self.assertEqual(shap.shape, (318, 128))
