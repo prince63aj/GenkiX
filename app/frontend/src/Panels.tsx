@@ -1,12 +1,11 @@
-import {useEffect,useState} from 'react'
+import {useState} from 'react'
 import {Area,AreaChart,ResponsiveContainer,Tooltip,XAxis,YAxis,CartesianGrid} from 'recharts'
-import {animate} from 'motion/react'
 import {Info} from 'lucide-react'
 import {channels,keys,type Channel,type Frame,type Metrics,type Summary} from './data'
 
 export function Chart({id,rows,large=false}:{id:Channel;rows:Frame[];large?:boolean}){
  const color=channels[id].color
- return <div className={large?'plot large':'plot'}>
+ return <div className={large?'plot large':'plot'} data-tick={(rows.at(-1)?.minute??0)%2}>
  <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
   <AreaChart data={rows} margin={{left:large?0:1,right:large?18:1,top:8,bottom:0}}>
    <defs><linearGradient id={'fade'+id+large} x1="0" x2="0" y1="0" y2="1">
@@ -22,13 +21,7 @@ export function Chart({id,rows,large=false}:{id:Channel;rows:Frame[];large?:bool
  </ResponsiveContainer></div>
 }
 export function Counter({value,effects}:{value:number;effects:boolean}){
- const [visible,setVisible]=useState(value)
- useEffect(()=>{
-  if(!effects){setVisible(value);return}
-  const animation=animate(visible,value,{duration:.2,onUpdate:v=>setVisible(Math.round(v*10)/10)})
-  return ()=>animation.stop()
- },[value,effects])
- return <>{visible}</>
+ return <b key={value} className={effects?'counter':''}>{value}</b>
 }
 function Scores({data}:{data:Metrics}){
  return <div className="scroll"><table><thead><tr><th>Method</th><th>Macro MAE</th><th>RMSE</th><th>R²</th><th>Gain 95% CI</th></tr></thead>

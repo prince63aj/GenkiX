@@ -4,7 +4,7 @@ import {channels,keys,type Frame,type Channel} from './data'
 
 import {Spark} from './Overview'
 const Human=lazy(()=>import('./Human'))
-export type SceneProps={effects:boolean;auto:boolean;pins:boolean;selected:Channel;onSelect:(k:Channel)=>void;reset:number;onFail:()=>void}
+export type SceneProps={effects:boolean;auto:boolean;pins:boolean;selected:Channel;onSelect:(k:Channel)=>void;reset:number;onFail:()=>void;onManual:()=>void}
 class Boundary extends Component<{children:ReactNode;fallback:ReactNode},{failed:boolean}>{
  state={failed:false}
  static getDerivedStateFromError(){return {failed:true}}
@@ -45,13 +45,14 @@ export function Stage({effects,selected,onSelect,auto,setAuto,rows,open}:{effect
   window.addEventListener('keydown',keyboard)
   return ()=>window.removeEventListener('keydown',keyboard)
  },[setAuto])
- const props={effects,pins,selected,onSelect,auto,reset,onFail:()=>setFailed(true)}
+ const props={effects,pins,selected,onSelect,auto:auto&&effects,reset,onFail:()=>setFailed(true),onManual:()=>setAuto(false)}
  return <div ref={root} className={'stage '+(expanded?'expanded':'')}>
    <div className="floor"/><div className="orbital"/><div className="platform"/>
+   {effects&&<div className="dust" aria-hidden="true"/>}
    <div className="stage-tag"><b>{simple?'2D sensor map':'3D Biometric Explorer'}</b>
     <button aria-pressed={pins} disabled={simple} onClick={()=>setPins(!pins)}>Sensor markers</button>
    </div>
-   <div className="scene">{simple?fallback:<Boundary fallback={fallback}><Suspense fallback={<span className="loading">Loading mesh…</span>}><Human {...props}/></Suspense></Boundary>}</div>
+   <div className="scene">{simple?fallback:<Boundary fallback={fallback}><Suspense fallback={<span className="loading" role="status">Loading mesh…</span>}><Human {...props}/></Suspense></Boundary>}</div>
    {!simple&&<div className="guide">
     <span><Mouse/><b>Drag</b>Rotate</span><span><Mouse/><b>Scroll</b>Zoom</span>
     <span><Move/><b>Shift + drag</b>Pan</span><button onClick={resetCamera}><RefreshCcw/><b>R</b>Reset</button>
@@ -63,9 +64,9 @@ export function Stage({effects,selected,onSelect,auto,setAuto,rows,open}:{effect
     <Spark rows={rows} id={selected}/>
    </button>
    <div className="scene-tools">
-    <button className="auto" aria-label="Toggle auto-rotation" title="Auto-rotate" aria-pressed={auto&&!simple} disabled={simple} onClick={()=>setAuto(!auto)}>Auto rotate<i/></button>
+    <button className="auto" aria-label="Toggle auto-rotation" title="Auto-rotate" aria-pressed={auto&&!simple&&effects} disabled={simple||!effects} onClick={()=>setAuto(!auto)}>Auto rotate<i/></button>
     <button aria-label="Reset camera" title="Reset camera" disabled={simple} onClick={resetCamera}><RefreshCcw size={15}/></button>
-    <button className="mode" aria-label="Toggle 2D fallback" disabled={failed} onClick={()=>setFlat(!flat)}><span className={!simple?'on':''}>3D</span><span className={simple?'on':''}>SVG</span></button>
+    <button className="mode" aria-label="Toggle 2D fallback" disabled={failed} onClick={()=>{setAuto(false);setFlat(!flat)}}><span className={!simple?'on':''}>3D</span><span className={simple?'on':''}>SVG</span></button>
    </div>
    <div className="expand">
     <button aria-label="Fullscreen sensor map" title="Fullscreen" onClick={async()=>{

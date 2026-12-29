@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {Activity,ArrowLeft,Bell,BrainCircuit,ChartSpline,ChevronDown,FileText,GripHorizontal,House,Leaf,Menu,Network,Pause,Play,Radio,RotateCcw,Settings,ShieldCheck,SkipBack,SkipForward,SlidersHorizontal,Square,X} from 'lucide-react'
 import GridLayout,{type Layout} from 'react-grid-layout'
-import {motion,useReducedMotion} from 'motion/react'
 import {Stage} from './Stage'
 import {Analysis,Chart} from './Panels'
 import {MetricsStrip,Physiology,Stream,AssessmentPanel,ForecastPanel,XaiPanel,WellnessPanel,Provenance,Reports} from './Overview'
@@ -65,8 +64,10 @@ export default function App(){
  const [settings,setSettings]=useState(false)
  const [selected,setSelected]=useState<Channel>('HR')
  const [auto,setAuto]=useState(false)
- const reduced=useReducedMotion()
- const [effects,setEffects]=useState(!reduced)
+ const [preference]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)'))
+ const [reduced,setReduced]=useState(preference.matches)
+ const [motionEnabled,setMotionEnabled]=useState(true)
+ const effects=motionEnabled&&!reduced
  const [edit,setEdit]=useState(false)
  const [layout,setLayout]=useState(readLayout)
  const [notice,setNotice]=useState('')
@@ -87,7 +88,30 @@ export default function App(){
   window.addEventListener('resize',resize)
   return ()=>{ro.disconnect();window.removeEventListener('resize',resize)}
  },[])
- useEffect(()=>{if(reduced){setEffects(false);setAuto(false)}},[reduced])
+ useEffect(()=>{
+  const update=()=>setReduced(preference.matches)
+  preference.addEventListener('change',update)
+  return ()=>preference.removeEventListener('change',update)
+ },[preference])
+ useEffect(()=>{if(!effects)setAuto(false)},[effects])
+ useEffect(()=>{
+  if(!effects)return
+  const shell=container.current!.closest('.shell')!
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)entry.target.toggleAttribute('data-offscreen',!entry.isIntersecting)
+  })
+  const panels=shell.querySelectorAll('.widget,.sheet,.wave,.metrics')
+  panels.forEach(el=>observer.observe(el))
+  const visibility=()=>shell.toggleAttribute('data-hidden',document.hidden)
+  visibility()
+  document.addEventListener('visibilitychange',visibility)
+  return ()=>{
+   observer.disconnect()
+   panels.forEach(el=>el.removeAttribute('data-offscreen'))
+   shell.removeAttribute('data-hidden')
+   document.removeEventListener('visibilitychange',visibility)
+  }
+ },[effects,page,compact,width>0,!!summary])
  function navigate(p:string){setPage(p);setAlerts(false);setTopic('');setMobile(false);setSettings(false);setEdit(false);window.scrollTo(0,0)}
  function persist(next:Layout[]){
   setLayout(next)
@@ -134,7 +158,8 @@ export default function App(){
     {alerts&&<div role="status" className="settings card"><b>Replay · {r.connection}</b>Simulated signals only. Continuous fatigue prediction is unavailable.<button onClick={()=>navigate('Fatigue analysis')}>View model limitations ↗</button></div>}
     {settings&&<div className="settings card">
      <div className="flex justify-between items-center"><b>Display</b><button aria-label="Close settings" onClick={()=>setSettings(false)}><X size={18}/></button></div>
-     <label><input type="checkbox" checked={effects} onChange={e=>{setEffects(e.target.checked);setAuto(false)}}/> Animated effects</label>
+     <label><input type="checkbox" checked={effects} disabled={reduced} onChange={e=>setMotionEnabled(e.target.checked)}/> Animated effects</label>
+     <small>{reduced?'System reduced motion is active. ':''}Scans, connections and pulses are decorative. Replay controls the readings.</small>
      <button onClick={()=>{persist(defaults);setEdit(false);setSettings(false)}}><RotateCcw size={15}/> Reset layout</button>
      <small>Only widget positions and sizes are stored on this device.</small>
     </div>}
@@ -143,7 +168,7 @@ export default function App(){
    {notice&&<p role="status">{notice}</p>}
    {r.connection==='offline'&&<div className="warning" role="alert">Replay offline. Playback paused. <button onClick={r.reconnect}>Reconnect</button></div>}
    {failed&&<div className="warning">Aggregate results unavailable. <button onClick={load}>Retry</button></div>}
-   <motion.div key={home?'Overview':page} initial={effects?{opacity:0,y:6}:false} animate={{opacity:1,y:0}} transition={{duration:.2}}>
+   <div className="view" key={home?'Overview':page}>
    {home?<><MetricsStrip summary={summary} go={navigate}/>
    {edit&&!compact&&<div className="editing-hint">Drag handles to move panels · Resize from a lower corner · Reset in settings</div>}
    {width>0&&(compact?<div className="stack">{panels}<Transport replay={r}/></div>:<GridLayout className={edit?'editing':''} width={width} cols={20} margin={[10,9]} containerPadding={[0,0]}
@@ -160,7 +185,7 @@ export default function App(){
     <Chart id={selected} rows={rows} large/>
    </section>}
    {!home&&<footer><span>Simulated data · For research only</span><span>Continuous fatigue prediction unavailable</span></footer>}
-   </motion.div>
+   </div>
    </div>
   </main>
  </div>

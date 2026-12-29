@@ -39,7 +39,7 @@ requests. Restart the Python server after backend edits.
   Hotspots are illustrative navigation anchors, not validated device placements.
   Drag to rotate, wheel or pinch to zoom, right-drag or use two fingers to pan.
   Use the model controls for auto-rotation, reset, 2D view and fullscreen.
-- The 3D scene loads on demand with a 30 FPS ceiling and capped pixel ratio.
+- The 3D scene loads on demand with a 30 FPS target and capped pixel ratio.
   Display settings control effects. Reduced-motion preferences disable default
   animations. WebGL2 failure falls back to the SVG map.
 - Edit layout on wide workspaces (1010 px or more). Drag the handles or resize
@@ -52,6 +52,21 @@ requests. Restart the Python server after backend edits.
   produces a fatigue score. The only assessment marker is at the last simulated
   minute, when inference abstains. No continuous or live forecast is supported.
   Aggregate performance, uncertainty and explanations describe development data.
+
+## Motion controls
+
+Display settings → Animated effects controls motion for this session.
+System reduced motion overrides the switch, including changes while the page
+is open. Enable Auto rotate separately. Dragging, panning, zooming or
+resetting the camera stops automatic rotation.
+
+The [platform, scan, particles and flowing connections](../reports/figures/phase14_1-motion.png)
+are decorative. They can move while replay is paused. They convey no
+physiological state, sensor relationship or signal quality. The charts fade
+on replay updates and counters show the exact received values throughout.
+Scrolling the map out of view or hiding the tab suspends its render loop.
+This leaves playback under the user's control. The [mobile layout](../reports/figures/phase14_1-mobile.png)
+retains the same controls.
 
 ## Interfaces
 
@@ -99,14 +114,14 @@ step counts and aggregate forecast errors. The reference's participant ID,
 live status, projected trajectory and timed advice would misrepresent the demo.
 The gauge stays empty, including at the last replay marker.
 
-The production build separates Recharts for independent caching. The entry
-bundle fell from 924 to 468 kB minified, with 453 kB of charts still required
-on the overview. The lazy 3D bundle remains about 981 kB and triggers Vite's
+The production build separates Recharts for independent caching. Phase 14.1
+uses a 340 kB minified entry bundle and 453 kB of charts on the overview.
+The lazy 3D bundle is about 975 kB and triggers Vite's
 500 kB warning. The overview requests it when the WebGL map mounts.
 
-One local headless Edge run at 1440 × 900 measured 29.97 WebGL frames/s
-over six seconds of playback. The test counts animation frames with indexed
-canvas draws. Sampled Windows working sets were 776 MiB for Edge processes
-and 74 MiB for the API including its launcher. Samples were taken separately,
+One local headless Edge run at 1440 × 900 measured 30.1 WebGL frames/s
+over six seconds of playback with auto-rotation. The test counts animation frames
+with indexed canvas draws. Sampled Windows working sets were 844 MiB for Edge
+processes and 77 MiB for the API including its launcher. Samples were taken separately,
 can include shared memory and do not measure peak usage or GPU memory.
 Other browsers and devices may differ.

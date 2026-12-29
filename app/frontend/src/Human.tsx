@@ -1,5 +1,5 @@
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
-import {OrbitControls,useGLTF,Html} from '@react-three/drei'
+import {OrbitControls,useGLTF} from '@react-three/drei'
 import {useEffect,useMemo,useRef} from 'react'
 import * as T from 'three'
 import {channels,keys,type Channel} from './data'
@@ -24,7 +24,7 @@ void main(){
  float key=max(0.,dot(normal, normalize(vec3(-.7,.7,.45))));
  float fade=.36*smoothstep(-.22,.45,p.x-.22*p.y);
  vec3 blue=mix(vec3(.01,.75,1.),vec3(.16,.42,1.),fade);
- float scan=exp(-abs(p.y-(mod(time*.36,2.4)-1.2))*38.)*effects;
+ float scan=exp(-abs(p.y-sin(time*.62)*1.04)*38.)*effects;
  float grid=.5+.5*cos(p.y*720.);
  vec3 color=blue*(.13+.23*key+rim*1.32+scan*.56+grid*.06);
  color+=vec3(.06,.42,.53)*rim*rim;
@@ -34,23 +34,59 @@ const positions:Record<Channel,[number,number,number]>={
  HR:[.106,.52,.089],HRV:[-.31,.20,.13],RESP:[-.117,.416,.085],
  SkinTemperature:[.308,.19,.15],Steps:[.145,-.52,0]
 }
-function Clock({fps}:{fps:number}){
+// Fixed visual paths follow the body. Their speed is independent of the replay.
+const links=new Float32Array(keys.filter(k=>k!=='HR').flatMap(k=>[...positions.HR,...positions[k]]))
+const linkVertex=`
+varying float along;
+void main(){
+ along=float(gl_VertexID % 2);
+ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+}`
+const linkFragment=`
+uniform float time;
+varying float along;
+void main(){
+ float glow=smoothstep(.58,1.,fract(along*3.-time*.85));
+ gl_FragColor=vec4(.35,.97,1.,.27+.7*glow);
+}`
+function Clock({fps,onFail}:{fps:number;onFail:()=>void}){
  const advance=useThree(s=>s.advance)
+ const canvas=useThree(s=>s.gl.domElement)
+ const seconds=useRef(0)
  useEffect(()=>{
-  let id=0,last=0,seconds=0
+  canvas.addEventListener('webglcontextlost',onFail)
+  return ()=>canvas.removeEventListener('webglcontextlost',onFail)
+ },[canvas,onFail])
+ useEffect(()=>{
+  let id=0,last=0,visible=false
   const loop=(now:number)=>{
    if(now-last>=1000/fps-.7){
-    seconds+=Math.min(.1,(now-last)/1000);last=now
-    advance(seconds)
+    seconds.current+=Math.min(.1,(now-last)/1000);last=now
+    advance(seconds.current)
    }
    id=requestAnimationFrame(loop)
   }
-  id=requestAnimationFrame(loop)
-  return ()=>cancelAnimationFrame(id)
- },[advance,fps])
+  const resume=()=>{
+   cancelAnimationFrame(id)
+   last=performance.now()
+   if(visible&&!document.hidden)id=requestAnimationFrame(loop)
+  }
+  const observer=new IntersectionObserver(entries=>{
+   visible=entries[entries.length-1].isIntersecting
+   resume()
+  })
+  observer.observe(canvas)
+  document.addEventListener('visibilitychange',resume)
+  return ()=>{
+   observer.disconnect()
+   document.removeEventListener('visibilitychange',resume)
+   cancelAnimationFrame(id)
+  }
+ },[advance,canvas,fps])
  return null
 }
-function Body({effects,auto,pins,onSelect,selected,reset}:SceneProps){
+type Markers=React.RefObject<Partial<Record<Channel,HTMLButtonElement>>>
+function Body({effects,auto,pins,reset,onManual,markers}:SceneProps & {markers:Markers}){
  const {scene}=useGLTF('/human.glb')
  const geometry=useMemo(()=>{
   const g=(scene.children[0] as T.Mesh).geometry.clone()
@@ -71,6 +107,10 @@ function Body({effects,auto,pins,onSelect,selected,reset}:SceneProps){
  },[scene])
  const uniforms=useMemo(()=>({time:{value:0},effects:{value:0}}),[])
  const ring=useRef<T.Mesh>(null)
+ const body=useRef<T.Group>(null)
+ const projected=useMemo(()=>new T.Vector3(),[])
+ const platform=useRef<T.Group>(null)
+ useEffect(()=>()=>geometry.dispose(),[geometry])
  const camera=useThree(s=>s.camera)
  const size=useThree(s=>s.size)
  const controls=useRef<React.ComponentRef<typeof OrbitControls>>(null)
@@ -84,23 +124,44 @@ function Body({effects,auto,pins,onSelect,selected,reset}:SceneProps){
  useFrame(({clock})=>{
   uniforms.effects.value=effects?1:0
   uniforms.time.value=clock.elapsedTime
-  if(ring.current)ring.current.position.y=effects?Math.sin(clock.elapsedTime*.65)*.64:0
+  const t=clock.elapsedTime
+  if(body.current)body.current.position.y=.03+(effects?Math.sin(t*.9)*.012:0)
+  // Keep accessible controls in the dashboard tree across canvas remounts.
+  if(pins&&body.current){
+   body.current.updateWorldMatrix(true,false)
+   camera.updateMatrixWorld()
+   for(const key of keys){
+    const el=markers.current[key]
+    if(!el)continue
+    projected.fromArray(positions[key]).applyMatrix4(body.current.matrixWorld).project(camera)
+    const x=(1+projected.x)*size.width/2,y=(1-projected.y)*size.height/2
+    el.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'
+    el.style.visibility=Math.abs(projected.z)<=1?'visible':'hidden'
+   }
+  }
+  if(ring.current)ring.current.position.y=Math.sin(t*.62)*1.04
+  if(platform.current)platform.current.rotation.y=effects?t*.24:0
  })
  return <>
-  <OrbitControls ref={controls} enablePan enableZoom enableDamping autoRotate={auto} autoRotateSpeed={1.35}
+  <OrbitControls ref={controls} enablePan enableZoom enableDamping={effects} autoRotate={auto} autoRotateSpeed={.72} onStart={onManual}
     minDistance={1.25} maxDistance={9} makeDefault/>
-  <group position={[0,.03,.065]}>
+  <group ref={body} position={[0,.03,.065]}>
    <mesh geometry={geometry}><shaderMaterial uniforms={uniforms} vertexShader={vertex} fragmentShader={fragment} transparent/></mesh>
    <mesh geometry={geometry}><meshBasicMaterial wireframe color="#22baff" transparent opacity={.105} depthWrite={false} blending={T.AdditiveBlending}/></mesh>
-   {pins&&keys.map(key=><Html key={key} position={positions[key]} center zIndexRange={[5,2]}>
-    <button type="button" title={channels[key].name} aria-label={'Inspect '+channels[key].name}
-     className={'spot '+(key===selected?'chosen':'')} style={{color:channels[key].color}}
-     onClick={()=>onSelect(key)}/>
-   </Html>)}
-  </group>
-  {effects&&<mesh ref={ring} rotation={[-Math.PI/2,0,0]}>
+   {pins&&effects&&<lineSegments renderOrder={2}>
+    <bufferGeometry><bufferAttribute attach="attributes-position" args={[links,3]}/></bufferGeometry>
+    <shaderMaterial uniforms={uniforms} vertexShader={linkVertex} fragmentShader={linkFragment}
+     transparent depthTest={false} depthWrite={false}/>
+   </lineSegments>}
+   {effects&&<mesh ref={ring} rotation={[-Math.PI/2,0,0]}>
    <ringGeometry args={[.68,.689,96]}/><meshBasicMaterial color="#58daff" transparent opacity={.64} side={T.DoubleSide}/>
-  </mesh>}
+   </mesh>}
+  </group>
+  <group ref={platform}>
+   {[0,Math.PI].map(angle=><mesh key={angle} position={[0,-1.005,0]} rotation={[-Math.PI/2,0,angle]}>
+    <ringGeometry args={[.695,.717,48,1,0,1.3]}/><meshBasicMaterial color={angle?'#ba94ff':'#5bffef'} side={T.DoubleSide}/>
+   </mesh>)}
+  </group>
   {[.44,.56,.61,.8,.824].map((radius,i)=><mesh key={radius} position={[0,-1.01,0]} rotation={[-Math.PI/2,0,0]}>
    <ringGeometry args={[radius,radius+(i===1?.018:.005),120]}/>
    <meshBasicMaterial color={i%2?'#9a6fff':'#30deff'} transparent opacity={.68} side={T.DoubleSide}/>
@@ -108,9 +169,13 @@ function Body({effects,auto,pins,onSelect,selected,reset}:SceneProps){
  </>
 }
 export default function Human(props:SceneProps){
- return <Canvas frameloop="never" dpr={[1,1.5]} gl={{antialias:true,alpha:true}} camera={{fov:38,position:[0,0,3.42]}}
-   onCreated={({gl})=>gl.domElement.addEventListener('webglcontextlost',props.onFail,{once:true})}>
-  <Clock fps={props.effects||props.auto?30:15}/>
-  <Body {...props}/>
+ const markers=useRef<Partial<Record<Channel,HTMLButtonElement>>>({})
+ return <><Canvas frameloop="never" dpr={[1,1.5]} gl={{antialias:true,alpha:true}} camera={{fov:38,position:[0,0,3.42]}}>
+  <Clock fps={props.effects?30:15} onFail={props.onFail}/>
+  <Body {...props} markers={markers}/>
  </Canvas>
+ {props.pins&&keys.map(key=><button key={key} type="button" title={channels[key].name}
+   ref={el=>{markers.current[key]=el??undefined}} aria-label={'Inspect '+channels[key].name}
+   className={'spot '+(key===props.selected?'chosen':'')} style={{color:channels[key].color}}
+   onClick={()=>props.onSelect(key)}/>)}</>
 }

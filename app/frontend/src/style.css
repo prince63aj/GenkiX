@@ -103,6 +103,7 @@ input{accent-color:var(--cyan)}
 .scene>div:first-child:not(.silhouette){position:absolute!important;inset:0}
 .scene canvas{cursor:grab}
 .scene canvas:active{cursor:grabbing}
+.scene>.spot{position:absolute;left:0;top:0;visibility:hidden;z-index:4}
 .stage-tag,.scene-tools,.expand{position:absolute;display:flex;z-index:7;align-items:center;gap:6px;font-size:clamp(11px,.82vw,14px)}
 .stage-tag{top:12px;left:13px}
 .stage-tag b,.stage-tag button,.mode,.auto,.scene-tools button,.expand button{padding:6px 11px;border:1px solid #17516c;border-radius:25px;background:#041625}
@@ -294,4 +295,37 @@ fieldset select{margin-left:10px}
  .hot-readout strong{display:none}
  .hot-readout{top:16%}
 }
+.effects .dust{
+ position:absolute;inset:-12%;pointer-events:none;opacity:.48;
+ background:radial-gradient(circle,#a3ffff 1px,transparent 1.6px) 0 0/83px 101px,
+            radial-gradient(circle,#7ebaff .8px,transparent 1.4px) 27px 14px/119px 73px;
+ mask-image:radial-gradient(ellipse,black 35%,transparent 70%);
+ animation:drift 18s ease-in-out infinite alternate
+}
+.effects .brand svg path{stroke-dasharray:94 8;animation:trace 5s linear infinite}
+.effects .loading,.effects fieldset:disabled .primary{animation:breathe 1.4s ease-in-out infinite}
+.effects .wellness-panel button svg{animation:float-icon 5s ease-in-out infinite}
+.effects .wellness-panel button:nth-child(2) svg{animation-delay:-1s}
+.effects .wellness-panel button:nth-child(3) svg{animation-delay:-2s}
+.effects .wellness-panel button:nth-child(4) svg{animation-delay:-3s}
+.effects .wellness-panel button,.effects .metric,.effects .card{
+ transition:box-shadow .2s,border-color .2s,background-color .2s,filter .2s,translate .2s
+}
+.effects :is(.metric,.wellness-panel button):is(:hover,:focus-visible){translate:0 -2px}
+.effects .card:hover{box-shadow:inset 0 0 24px #00eaff14,0 0 15px #00eaff14}
+.effects .view{animation:appear .2s ease-out}
+.effects .counter{display:inline-block;font-weight:inherit;font-variant-numeric:tabular-nums;animation:appear .12s ease-out}
+/* Fade only the ink. Axes, tooltip values and sample coordinates stay exact. */
+.effects [data-tick] :is(polyline,.recharts-line-curve,.recharts-area){animation:ink-even .12s ease-out}
+.effects [data-tick="1"] :is(polyline,.recharts-line-curve,.recharts-area){animation-name:ink-odd}
+@keyframes ink-even{from{opacity:.74}}
+@keyframes ink-odd{from{opacity:.74}}
+@keyframes appear{from{opacity:.65;translate:0 3px}}
+@keyframes trace{to{stroke-dashoffset:-102}}
+@keyframes float-icon{50%{transform:translateY(-2px) scale(1.06)}}
+@keyframes drift{to{transform:translate3d(18px,-42px,0)}}
+@keyframes breathe{50%{opacity:.55}}
+.shell:not(.effects) *,.shell:not(.effects) *::before,.shell:not(.effects) *::after{transition:none!important}
+:is([data-hidden],[data-offscreen]),:is([data-hidden],[data-offscreen]) *,
+:is([data-hidden],[data-offscreen]) *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

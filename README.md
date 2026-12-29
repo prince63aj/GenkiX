@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 14 are complete.** The pipeline covers data validation,
+**Phases 0 through 14.1 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -122,6 +122,8 @@ pipeline was approved for inference.
 and frontend dependencies before running the full suite. The dashboard uses
 synthetic wearable readings and aggregate development reports only. The
 interactive 3D figure is a navigation aid. Fatigue inference stays withheld.
+Phase 14.1 adds [motion controls](app/README.md#motion-controls) and respects
+system reduced-motion preferences.
 Review the [desktop](reports/figures/phase14-desktop.png),
 [mobile](reports/figures/phase14-mobile.png) and
 [SVG fallback](reports/figures/phase14-svg.png) captures alongside the

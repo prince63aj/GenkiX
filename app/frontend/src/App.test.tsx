@@ -3,9 +3,18 @@ import {afterEach,expect,it,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen} from '@testing-library/react'
 import {defaults,readLayout,Transport} from './App'
 import {AssessmentPanel} from './Overview'
+import {Counter} from './Panels'
 import {clock,validFrames,type Frame,type ReplayState} from './data'
 
 afterEach(()=>{cleanup();localStorage.clear()})
+it('shows the exact received value throughout a motion transition',()=>{
+ const {container,rerender}=render(<Counter value={74} effects/>)
+ rerender(<Counter value={88.25} effects/>)
+ expect(container.textContent).toBe('88.25')
+ rerender(<Counter value={0} effects={false}/>)
+ expect(container.textContent).toBe('0')
+ expect(container.querySelector('.counter')).toBeNull()
+})
 it('restores geometry only and rejects invalid persisted coordinates',()=>{
  localStorage.setItem('genkix.layout.v2', JSON.stringify(defaults.map(v=>({...v,secret:3}))))
  expect(readLayout()).toEqual(defaults)

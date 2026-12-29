@@ -26,7 +26,7 @@ export function MetricsStrip({summary:s,go}:{summary:Summary|null;go:Goto}){
 export function Spark({rows,id}:{rows:Frame[];id:Channel}){
  const values=rows.map(row=>row[id])
  const lo=Math.min(...values),span=Math.max(.01,Math.max(...values)-lo)
- return <svg className="spark" viewBox="0 0 150 40" preserveAspectRatio="none" aria-hidden="true" style={{color:channels[id].color}}>
+ return <svg className="spark" data-tick={(rows.at(-1)?.minute??0)%2} viewBox="0 0 150 40" preserveAspectRatio="none" aria-hidden="true" style={{color:channels[id].color}}>
   <polyline points={values.map((v,i)=>[150*i/Math.max(values.length-1,1),34-(v-lo)/span*28].join(',')).join(' ')} stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" strokeLinecap="round" fill="none" vectorEffect="non-scaling-stroke"/>
  </svg>
 }
@@ -46,7 +46,7 @@ export function Stream({rows,go}:{rows:Frame[];go:Goto}){
  return <section className="card dashpanel stream">
   <h2><Radio/><button onClick={()=>go('Sensors')}>Signal stream</button><small>Minute replay</small></h2>
   <div className="legend">{signals.map((id,i)=><span key={id}><i style={{background:channels[id].color}}/>{['HR ','HRV ','Temp ',''][i]}{channels[id].unit}</span>)}</div>
-  <div className="min-h-0 flex-1">
+  <div className="min-h-0 flex-1" data-tick={(rows.at(-1)?.minute??0)%2}>
    <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
     <LineChart data={rows} margin={{left:-30,right:14,bottom:-3,top:2}}>
      <CartesianGrid stroke="#173346" vertical={false}/>
@@ -78,7 +78,7 @@ export function ForecastPanel({s,go}:{s:Summary|null;go:Goto}){
     <b>{m.participant_macro_mae.toFixed(2)}</b>
     <i style={{height:100*m.participant_macro_mae/3+'%'}}/>
     {['Median','Mean','Prior Q1','Ridge','Trees'][i]}
-   </span>)}</div>:<small>Waiting for aggregate results</small>}
+   </span>)}</div>:<small className="loading">Waiting for aggregate results</small>}
  </button>
 }
 export function XaiPanel({s,go}:{s:Summary|null;go:Goto}){

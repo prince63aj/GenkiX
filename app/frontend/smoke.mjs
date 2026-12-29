@@ -43,8 +43,27 @@ try {
  assert.equal(await page.locator('.spot').count(),5)
  const pulses=()=>page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='pulse'&&a.playState==='running').length)
  assert.ok(await pulses()>=5)
+ const auto=button('Toggle auto-rotation')
+ await auto.click()
+ await button('Display settings').click()
+ const motion=page.getByLabel('Animated effects')
+ await motion.uncheck()
+ await page.waitForSelector('.dust',{state:'detached'})
+ assert.equal(await pulses(),0)
+ assert.ok(await auto.isDisabled())
+ assert.equal(await auto.getAttribute('aria-pressed'),'false')
+ await motion.check()
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.waitForSelector('.effects',{state:'detached'})
+ assert.ok(await motion.isDisabled())
+ assert.ok(await auto.isDisabled())
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await page.waitForSelector('.effects')
+ await button('Close settings').click()
+ await page.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='float-icon'&&a.playState==='running'))
  await page.getByText('Synthetic demo',{exact:true}).first().waitFor({state:'attached'})
  await button('Play').click()
+ await auto.click()
  console.log('WebGL FPS',await page.evaluate(async()=>{
   const start=performance.now(),n=window.framesDrawn
   await new Promise(resolve=>setTimeout(resolve,6000))
@@ -55,6 +74,8 @@ try {
  console.log('Edge working set MiB',execFileSync('powershell.exe',['-NoProfile','-Command',
   '(Get-Process -Id '+ids.join(',')+' -ErrorAction SilentlyContinue | Measure-Object WorkingSet64 -Sum).Sum / 1MB'
  ],{encoding:'utf8'}))
+ await page.screenshot({path:join(tmpdir(),'genkix-motion.png')})
+ await button('Reset camera').click()
  await button('Stop and rewind').click()
  await page.locator('input[type=range]').fill('59')
  const point=async()=>page.locator('.spot').first().boundingBox()
@@ -71,6 +92,7 @@ try {
  const area=await page.locator('canvas').boundingBox()
  const x=area.x+area.width*.35,y=area.y+area.height*.58
  for(const gesture of ['rotate','pan','zoom']){
+  if(gesture==='rotate')await auto.click()
   const before=await point()
   await page.mouse.move(x,y)
   if(gesture==='zoom')await page.mouse.wheel(0,-250)
@@ -82,6 +104,7 @@ try {
   }
   await page.waitForTimeout(500)
   assert.notDeepEqual(await point(),before,gesture)
+  assert.equal(await auto.getAttribute('aria-pressed'),'false')
  }
  await button('Reset camera').click()
  await button('Next minute').click()
@@ -153,6 +176,17 @@ try {
  assert.ok(tag.x+tag.width<(await page.locator('.expand').boundingBox()).x)
  await page.waitForTimeout(500)
  await page.screenshot({path:join(tmpdir(),'genkix-mobile.png'),fullPage:true})
+ await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
+ await page.waitForSelector('.human[data-offscreen]',{state:'attached'})
+ await page.waitForTimeout(250)
+ const stopped=await page.evaluate(()=>window.framesDrawn)
+ await page.waitForTimeout(500)
+ assert.equal(await page.evaluate(()=>window.framesDrawn),stopped)
+ assert.equal(await pulses(),0)
+ await page.evaluate(()=>window.scrollTo(0,0))
+ await page.waitForFunction(n=>window.framesDrawn>n+2,stopped)
+ await page.waitForFunction(()=>document.getAnimations().filter(a=>a.animationName==='pulse'&&a.playState==='running').length===5)
+ await button('Inspect Heart rate').waitFor()
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)
  assert.ok((await page.locator('.transport').boundingBox()).y<(await page.locator('.widget.physiology').boundingBox()).y)
  await page.addInitScript(()=>{

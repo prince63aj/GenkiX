@@ -209,6 +209,7 @@ proceeds without review.
 | 12 | Adaptive wellness recommendations | deterministic rules, source attribution and abstention |
 | 13 | Simulated real-time monitoring | deterministic replay, feature parity and gated assessment events |
 | 14 | Interactive 3D dashboard | synthetic replay, aggregate views and wellness scenarios |
+| 14.1 | Dashboard motion enhancement | holographic effects, replay transitions and motion preferences |
 | 15 | Personalized recommendation integration | connect the rule engine to personalized assessment once available |
 | 16 | Replay integration and model comparison | stream demo, consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
 | 17 | Interactive Streamlit dashboard | multi-tab app (original scope pending review) |
@@ -347,6 +348,7 @@ proceeds without review.
 | 12 — Adaptive wellness recommendations | ✅ Completed | `feat: implement adaptive wellness recommendation engine` |
 | 13 — Simulated real-time monitoring | ✅ Completed | `feat: implement simulated real-time wearable monitoring` |
 | 14 — Interactive 3D dashboard | ✅ Completed | `feat: implement interactive 3D GenkiX dashboard` |
+| 14.1 — Dashboard motion enhancement | ✅ Completed | `feat: enhance dashboard holographic animations and motion` |
 | 15 — Personalized recommendation integration | ⏳ Planned | Requires personalized assessment |
 | 16 — Replay integration and model comparison | ⏳ Planned | — |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | Scope review pending |
@@ -568,6 +570,10 @@ Only layout geometry persists locally. Development metrics, explanations
 and replay quality come from aggregate reports. No participant logs or
 holdout records are served. The final synthetic marker abstains. The wellness
 view runs separate fictional check-ins with attributed suggestions.
+
+**Phase 14.1.** [Motion controls](../app/README.md#motion-controls) apply
+to the presentation layer only. The replay, inference gates, data sources
+and evaluation protocol remain unchanged.
 
 **Scope decision pending.** The original Phase 14 personalized fatigue
 assessment remains outstanding. Phase 15 originally covered recommendation
