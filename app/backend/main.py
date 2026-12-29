@@ -1,4 +1,4 @@
-"""Local-only dashboard. Public inputs are synthetic frames and allowlisted aggregates."""
+"""Loopback dashboard with a stateless self-report endpoint and separate demo APIs."""
 from datetime import datetime, timedelta
 from functools import lru_cache
 import json
@@ -6,7 +6,9 @@ from math import sin
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Response, WebSocket, WebSocketDisconnect
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -16,7 +18,7 @@ from fatigue.explain.regression import load_report
 from fatigue.monitoring.replay import Assessment, Inference, Replay, SensorEvent
 from fatigue.recommend.wellness_rules import Recommendation, WellnessContext, recommend
 
-app = FastAPI(title="GenkiX synthetic dashboard", docs_url=None, redoc_url=None)
+app = FastAPI(title="GenkiX local dashboard", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 LENGTH = 240
 WINDOW = 60
@@ -33,6 +35,38 @@ class Cursor(Request):
 class CheckIn(Request):
     q1: int | None = Field(default=None, ge=1, le=10)
     screen_work: bool = False
+
+
+Frequency = Literal["Never", "Sometimes", "Regularly", "Often", "Always"]
+
+
+class SelfReport(Request):
+    q1: int = Field(ge=1, le=10)
+    q2: Literal["Better", "Same", "Worse"]
+    q3: Frequency
+    q4: Frequency
+    screen_work: bool | None = None
+
+
+class AssessmentResult(BaseModel):
+    source: Literal["self_report"] = "self_report"
+    prediction: None = None
+    decisions: list[Recommendation]
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, exc):
+    # Default validation details can include submitted answers or unknown fields.
+    return JSONResponse({"detail": "Invalid request. Check the required fields and choices."},
+                        status_code=422, headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/assessments", response_model=AssessmentResult)
+def assess(case: SelfReport, response: Response):
+    """Validate one check-in without receiving history, identifiers or replay frames."""
+    response.headers["Cache-Control"] = "no-store"
+    context = WellnessContext(q1=case.q1, screen_work=case.screen_work)
+    return AssessmentResult(decisions=list(recommend(context)))
 
 
 class Frame(BaseModel):

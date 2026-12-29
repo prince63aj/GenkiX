@@ -27,7 +27,13 @@ function Scores({data}:{data:Metrics}){
  return <div className="scroll"><table><thead><tr><th>Method</th><th>Macro MAE</th><th>RMSE</th><th>R²</th><th>Gain 95% CI</th></tr></thead>
  <tbody>{Object.entries(data).map(([k,m])=><tr key={k}><td>{k.replaceAll('_',' ')}</td><td>{m.participant_macro_mae}</td><td>{m.pooled_rmse}</td><td>{m.pooled_r2}</td><td>{m.ci95.join(' to ')}</td></tr>)}</tbody></table></div>
 }
-type Decision={status:string;recommendation:string|null;rationale:string;limitations:string[];source:string}
+export type Decision={status:string;recommendation:string|null;rationale:string;limitations:string[];source:string}
+export function Decisions({actions}:{actions:Decision[]}){
+ return <>{actions.map((a,i)=><article key={i}>
+  <small>{a.status}</small><h3>{a.recommendation||'No action'}</h3><p>{a.rationale}</p>
+  <p>{a.limitations.join(' ')}</p>{a.source.startsWith('https://')?<a target="_blank" rel="noreferrer" href={a.source}>{new URL(a.source).hostname} ↗</a>:a.source}
+ </article>)}</>
+}
 function Wellness({topic}:{topic:string}){
  const [q,setQ]=useState(({screen:'5',priorities:'4',relax:'2'} as Record<string,string>)[topic]??''),[screen,setScreen]=useState(topic==='screen')
  const [actions,setActions]=useState<Decision[]>([])
@@ -50,10 +56,7 @@ function Wellness({topic}:{topic:string}){
    <label className="flex items-center gap-2 my-5"><input type="checkbox" checked={screen} onChange={e=>setScreen(e.target.checked)}/>Screen work reported</label>
    <button className="primary" onClick={run}>{waiting?'Checking…':'Run wellness rules'}</button>
   </fieldset>
-  <div aria-live="polite">{message}{actions.map((a,i)=><article key={i}>
-   <small>{a.status}</small><h3>{a.recommendation||'No action'}</h3><p>{a.rationale}</p>
-   <p>{a.limitations.join(' ')}</p>{a.source.startsWith('https://')?<a target="_blank" rel="noreferrer" href={a.source}>{new URL(a.source).hostname} ↗</a>:a.source}
-  </article>)}</div>
+  <div aria-live="polite">{message}<Decisions actions={actions}/></div>
  </section>
 }
 export function Analysis({page,summary,selected,setSelected,frames,topic}:{topic:string;page:string;summary:Summary|null;selected:Channel;setSelected:(v:Channel)=>void;frames:Frame[]}){

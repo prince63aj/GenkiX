@@ -2,12 +2,15 @@ import {useEffect,useRef,useState} from 'react'
 import {Activity,ArrowLeft,Bell,BrainCircuit,ChartSpline,ChevronDown,FileText,GripHorizontal,House,Leaf,Menu,Network,Pause,Play,Radio,RotateCcw,Settings,ShieldCheck,SkipBack,SkipForward,SlidersHorizontal,Square,X} from 'lucide-react'
 import GridLayout,{type Layout} from 'react-grid-layout'
 import {Stage} from './Stage'
+import {ClipboardCheck} from 'lucide-react'
+import {Personal} from './Personal'
+import {useHistory} from './history'
 import {Analysis,Chart} from './Panels'
 import {MetricsStrip,Physiology,Stream,AssessmentPanel,ForecastPanel,XaiPanel,WellnessPanel,Provenance,Reports} from './Overview'
 import {channels,clock,LIMIT,useReplay,type Channel,type ReplayState,type Summary} from './data'
 
 const views=[
- ['Overview',House],['Live replay',Activity],['Fatigue analysis',BrainCircuit],['Forecasting',ChartSpline],
+ ['Overview',House],['My check-in',ClipboardCheck],['Live replay',Activity],['Fatigue analysis',BrainCircuit],['Forecasting',ChartSpline],
  ['Explainability',Network],['Wellness',Leaf],['Data quality',ShieldCheck],['Sensors',Radio],['Reports',FileText]
 ] as const
 export const defaults:Layout[]=[
@@ -57,6 +60,8 @@ export default function App(){
  const [summary,setSummary]=useState<Summary|null>(null)
  const [failed,setFailed]=useState(false)
  const [page,setPage]=useState('Overview')
+ const personal=page==='My check-in'
+ const history=useHistory()
  const [collapsed,setCollapsed]=useState(false)
  const [mobile,setMobile]=useState(false)
  const [topic,setTopic]=useState('')
@@ -150,24 +155,24 @@ export default function App(){
      <span>Genki<em>X</em></span>
     </button>
     <h1>{home?'Fatigue & Wellness Monitoring System':page}</h1>
-    <span className="badge">Simulation Mode</span>
+    <span className="badge">{personal?'Self-report':'Simulation Mode'}</span>
     <button className="tool bell" aria-label="System status" aria-expanded={alerts} onClick={()=>{setSettings(false);setAlerts(!alerts)}}><Bell/></button>
     {home&&!compact&&<button className="tool customize" aria-label="Edit layout" title="Edit layout" aria-pressed={edit} onClick={()=>setEdit(!edit)}>{edit?'Done':<SlidersHorizontal/>}</button>}
     <button className="tool" aria-label="Display settings" aria-expanded={settings} onClick={()=>{setAlerts(false);setSettings(!settings)}}><Settings/></button>
-    <button className="profile" onClick={()=>navigate('Data quality')}><b>S</b><span>Synthetic demo</span><ChevronDown size={14}/></button>
+    {!personal&&<button className="profile" onClick={()=>navigate('Data quality')}><b>S</b><span>Synthetic demo</span><ChevronDown size={14}/></button>}
     {alerts&&<div role="status" className="settings card"><b>Replay · {r.connection}</b>Simulated signals only. Continuous fatigue prediction is unavailable.<button onClick={()=>navigate('Fatigue analysis')}>View model limitations ↗</button></div>}
     {settings&&<div className="settings card">
      <div className="flex justify-between items-center"><b>Display</b><button aria-label="Close settings" onClick={()=>setSettings(false)}><X size={18}/></button></div>
      <label><input type="checkbox" checked={effects} disabled={reduced} onChange={e=>setMotionEnabled(e.target.checked)}/> Animated effects</label>
      <small>{reduced?'System reduced motion is active. ':''}Scans, connections and pulses are decorative. Replay controls the readings.</small>
      <button onClick={()=>{persist(defaults);setEdit(false);setSettings(false)}}><RotateCcw size={15}/> Reset layout</button>
-     <small>Only widget positions and sizes are stored on this device.</small>
+     <small>Layout is stored locally. Manage optional history storage in My check-in.</small>
     </div>}
    </header>
    <div ref={container} className="workspace">
    {notice&&<p role="status">{notice}</p>}
-   {r.connection==='offline'&&<div className="warning" role="alert">Replay offline. Playback paused. <button onClick={r.reconnect}>Reconnect</button></div>}
-   {failed&&<div className="warning">Aggregate results unavailable. <button onClick={load}>Retry</button></div>}
+   {!personal&&r.connection==='offline'&&<div className="warning" role="alert">Replay offline. Playback paused. <button onClick={r.reconnect}>Reconnect</button></div>}
+   {!personal&&failed&&<div className="warning">Aggregate results unavailable. <button onClick={load}>Retry</button></div>}
    <div className="view" key={home?'Overview':page}>
    {home?<><MetricsStrip summary={summary} go={navigate}/>
    {edit&&!compact&&<div className="editing-hint">Drag handles to move panels · Resize from a lower corner · Reset in settings</div>}
@@ -175,7 +180,7 @@ export default function App(){
     rowHeight={(Math.max(555,Math.min(950,height-280))-207)/24} layout={layout} maxRows={96}
     isDraggable={edit} isResizable={edit} draggableHandle=".grip" onDragStop={persist} onResizeStop={persist}>{panels}</GridLayout>)}
    </>:<><button className="back" onClick={()=>navigate('Overview')}><ArrowLeft size={16}/>Overview</button>
-   {page==='Reports'?<Reports summary={summary} go={navigate}/>:<Analysis topic={topic} page={page} summary={summary} selected={selected} setSelected={setSelected} frames={rows}/>}</>}
+   {personal?<Personal history={history}/>:page==='Reports'?<Reports summary={summary} go={navigate}/>:<Analysis topic={topic} page={page} summary={summary} selected={selected} setSelected={setSelected} frames={rows}/>}</>}
    {home&&<div className="dock">{!compact&&<Transport replay={r}/>}<Provenance/></div>}
    {page==='Sensors'&&<Transport replay={r}/>}
    {page==='Live replay'&&<section className="sheet mt-4">
@@ -184,7 +189,7 @@ export default function App(){
     <p>{rows.at(-1)?.status==='abstained'?'Assessment marker reached. Prediction withheld because model reliability is insufficient.':'Select a sensor on the model to inspect its recent history. Only the final minute carries a simulated assessment marker.'}</p>
     <Chart id={selected} rows={rows} large/>
    </section>}
-   {!home&&<footer><span>Simulated data · For research only</span><span>Continuous fatigue prediction unavailable</span></footer>}
+   {!home&&<footer><span>{personal?'Self-reported answers':'Simulated data'} · For research only</span><span>Continuous fatigue prediction unavailable</span></footer>}
    </div>
    </div>
   </main>

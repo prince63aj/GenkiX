@@ -160,7 +160,7 @@ GenkiX/
 │  └─ utils/      io.py
 ├─ app/
 │  ├─ frontend/  React, Three.js, charts and replay controls
-│  └─ backend/   FastAPI aggregate and synthetic-demo endpoints
+│  └─ backend/   FastAPI aggregates, synthetic demo and stateless self-reports
 ├─ models/          # serialized artifacts + metadata (gitignored)
 ├─ reports/figures/ # exported plots
 ├─ scripts/
@@ -178,7 +178,8 @@ GenkiX/
 │  ├─ forecast_q1.py          # Phase 10 next-day feasibility and evaluation
 │  ├─ explain_regression.py   # Phase 11 validation explanations
 │  ├─ validate_recommendations.py # Phase 12 synthetic validation
-│  └─ replay_wearables.py     # Phase 13 simulated event stream
+│  ├─ replay_wearables.py     # Phase 13 simulated event stream
+│  └─ validate_assessments.py # Phase 15 synthetic API validation
 └─ tests/
    └─ test_*.py
 ```
@@ -210,12 +211,11 @@ proceeds without review.
 | 13 | Simulated real-time monitoring | deterministic replay, feature parity and gated assessment events |
 | 14 | Interactive 3D dashboard | synthetic replay, aggregate views and wellness scenarios |
 | 14.1 | Dashboard motion enhancement | holographic effects, replay transitions and motion preferences |
-| 15 | Personalized recommendation integration | connect the rule engine to personalized assessment once available |
+| 15 | Personalized assessment and recommendation integration | Q1–Q4 self-reports, personal trends, local privacy controls and Phase 12 rules |
 | 16 | Replay integration and model comparison | stream demo, consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
 | 17 | Interactive Streamlit dashboard | multi-tab app (original scope pending review) |
 | 18 | Model serialization | versioned bundle + model card |
 | 19 | Testing & documentation | pytest suite + docs |
-| 20 | Optional edge deployment | lightweight inference |
 
 ---
 
@@ -349,12 +349,11 @@ proceeds without review.
 | 13 — Simulated real-time monitoring | ✅ Completed | `feat: implement simulated real-time wearable monitoring` |
 | 14 — Interactive 3D dashboard | ✅ Completed | `feat: implement interactive 3D GenkiX dashboard` |
 | 14.1 — Dashboard motion enhancement | ✅ Completed | `feat: enhance dashboard holographic animations and motion` |
-| 15 — Personalized recommendation integration | ⏳ Planned | Requires personalized assessment |
+| 15 — Personalized assessment and recommendation integration | ✅ Completed | `feat: integrate personalized fatigue assessments and wellness recommendations` |
 | 16 — Replay integration and model comparison | ⏳ Planned | — |
 | 17 — Interactive Streamlit dashboard | ⏳ Planned | Scope review pending |
 | 18 — Model serialization | ⏳ Planned | — |
 | 19 — Testing & documentation | ⏳ Planned | — |
-| 20 — Optional edge deployment | ⏳ Planned | — |
 
 **Phase 5 note.** The holdout is a **frozen, deterministic, group-size-aware**
 participant-disjoint split: 5 participants holding **71/389 (18.2 %)** of
@@ -566,7 +565,7 @@ observed context. The explanation field carries the aggregate Phase 11 caveat.
 **Phase 14.** The [local dashboard](../app/README.md) uses a
 [CC0 mesh](../app/ASSETS.md), a 30 FPS rendering cap and an SVG fallback.
 The WebSocket serves a trailing window of at most 60 synthetic minute readings.
-Only layout geometry persists locally. Development metrics, explanations
+The replay stores only layout geometry locally. Development metrics, explanations
 and replay quality come from aggregate reports. No participant logs or
 holdout records are served. The final synthetic marker abstains. The wellness
 view runs separate fictional check-ins with attributed suggestions.
@@ -575,12 +574,15 @@ view runs separate fictional check-ins with attributed suggestions.
 to the presentation layer only. The replay, inference gates, data sources
 and evaluation protocol remain unchanged.
 
-**Scope decision pending.** The original Phase 14 personalized fatigue
-assessment remains outstanding. Phase 15 originally covered recommendation
-integration only. The proposal to add assessment as a separate first step in
-Phase 15 requires approval before implementation. Replacing Phase 17's
-Streamlit app with a React integration review also requires explicit approval.
-See the [visual checks and measurements](../app/README.md#visual-review).
+**Phase 15.** The approved scope combines personalized assessment and
+recommendation integration in place of the optional v1.0 edge work.
+[My check-in](../app/README.md#my-check-in) validates Q1–Q4 and shows
+session history with optional local persistence and deletion. Only the
+current Q1 and optional screen-work report enter the existing rules.
+No personal baseline, severity threshold or prediction is inferred.
+Run `.venv\Scripts\python.exe -B scripts/validate_assessments.py` for
+the [synthetic API report](../reports/phase15_assessment_report.md).
+Phase 17 scope review remains open.
 
 ## 12. Expansion strategy after v1.0
 
@@ -589,6 +591,7 @@ options. They add no v1.0 milestones or dependencies.
 
 | Future option | What to verify before adoption |
 |---|---|
+| Optional Edge AI (Advanced GenkiX) | Revisit lightweight inference after v1.0 with approved models, privacy checks and a device resource budget. |
 | Additional datasets | Map units, timestamps, participant keys and label meanings during ingestion. Validate each dataset independently before pooling. |
 | Deep learning and Transformers | Check that sequence coverage and participant counts support the model. Compare against simple baselines under grouped validation and measure memory and latency. |
 | Retrieval-augmented generation (RAG) | Evaluate source quality and citation accuracy. Keep private sensor records out of retrieval indexes. |

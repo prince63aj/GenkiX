@@ -1,0 +1,117 @@
+// Run in a fresh, isolated Edge context with fictional inputs only.
+import {chromium} from 'playwright-core'
+import {strict as assert} from 'node:assert'
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader']})
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:960}})
+ page.setDefaultTimeout(10000)
+ const errors=[],payloads=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('request',r=>{
+  if(r.url().endsWith('/api/assessments'))payloads.push(r.postDataJSON())
+  if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8000/'))errors.push('Off-origin request')
+ })
+ const button=name=>page.getByRole('button',{name,exact:true})
+ const saved=()=>page.evaluate(()=>localStorage.getItem('genkix.assessments.v1'))
+ const storage=page.getByLabel('Save history on this device')
+ const open=async()=>{
+  await button('My check-in').click()
+  await page.locator('.questionnaire').waitFor()
+  assert.equal(await page.locator('.badge').innerText(),'Self-report')
+ }
+ const fill=async(q1,q2,q3,q4)=>{
+  for(const [i,value] of [q1,q2,q3,q4].entries())
+   await page.locator('input[name=q'+(i+1)+'][value="'+value+'"]').check()
+ }
+ const submit=async()=>{
+  await button('Record check-in').click()
+  await page.locator('.outcome article').first().waitFor()
+ }
+ const capture=async name=>{
+  // Mark the evidence without changing the production application.
+  await page.evaluate(()=>window.scrollTo(0,0))
+  const note=await page.addStyleTag({content:'.back::after{content:"  ·  Synthetic test inputs";color:#ffdc80}'})
+  await page.waitForTimeout(350)
+  await page.screenshot({path:join(tmpdir(),'genkix-'+name+'.png'),fullPage:true})
+  await note.evaluate(el=>el.remove())
+ }
+ await page.goto('http://127.0.0.1:8000')
+ await open()
+ assert.ok(await button('Record check-in').isDisabled())
+ const start=performance.now()
+ await fill(1,'Better','Never','Never')
+ await submit()
+ await page.getByText('No action',{exact:true}).waitFor()
+ assert.equal(await saved(),null)
+ await button('New check-in').click()
+ await fill(5,'Worse','Sometimes','Regularly')
+ await submit()
+ assert.equal(await page.locator('article a').count(),2)
+ await page.locator('nav').getByRole('button',{name:'Overview'}).click()
+ await open()
+ assert.equal(await page.locator('.history li').count(),2)
+ await fill(3,'Better','Sometimes','Never')
+ await submit()
+ console.log('Three check-ins including UI actions (ms)',Math.round(performance.now()-start))
+ await button('New check-in').click()
+ await fill(4,'Same','Sometimes','Often')
+ await page.getByLabel(/doing screen work/).check()
+ await capture('assessment')
+ await submit()
+ assert.match(await page.locator('article a').first().getAttribute('href'),/^https:\/\/www\.hse\.gov\.uk\//)
+ assert.deepEqual(payloads.at(-1),{q1:4,q2:'Same',q3:'Sometimes',q4:'Often',screen_work:true})
+ await button('Physical').click()
+ await page.locator('.trends').getByText(/Q3/).waitFor()
+ await capture('guidance')
+ await button('Mental').click()
+ await page.locator('.trends').getByText(/Q4/).waitFor()
+ await button('Fatigue').click()
+ assert.equal(await saved(),null)
+ await page.setViewportSize({width:390,height:844})
+ await capture('personal-mobile')
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)
+ await button('New check-in').click()
+ await fill(3,'Better','Regularly','Sometimes')
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)
+ await page.setViewportSize({width:1440,height:960})
+ const cdp=await browser.newBrowserCDPSession()
+ const ids=(await cdp.send('SystemInfo.getProcessInfo')).processInfo.map(p=>p.id)
+ console.log('Edge working set MiB',execFileSync('powershell.exe',['-NoProfile','-Command',
+  '(Get-Process -Id '+ids.join(',')+' -ErrorAction SilentlyContinue | Measure-Object WorkingSet64 -Sum).Sum / 1MB'
+ ],{encoding:'utf8'}))
+ await page.reload()
+ await open()
+ assert.equal(await page.locator('.history li').count(),0)
+ await storage.check()
+ await fill(6,'Worse','Often','Often')
+ await submit()
+ assert.equal(JSON.parse(await saved()).length,1)
+ await page.reload()
+ await open()
+ assert.ok(await storage.isChecked())
+ assert.equal(await page.locator('.history li').count(),1)
+ await button('Delete check-in 1').click()
+ assert.deepEqual(JSON.parse(await saved()),[])
+ await fill(3,'Same','Never','Sometimes')
+ await submit()
+ await storage.uncheck()
+ assert.equal(await saved(),null)
+ assert.equal(await page.locator('.history li').count(),1)
+ await storage.check()
+ await button('Delete all history').click()
+ await button('Confirm deletion').click()
+ assert.equal(await saved(),null)
+ assert.equal(await page.locator('.history li').count(),0)
+ assert.equal(await page.locator('.outcome').count(),0)
+ await page.route('**/api/assessments',route=>route.fulfill({status:503}))
+ await fill(4,'Same','Sometimes','Often')
+ await button('Record check-in').click()
+ await page.getByText(/not recorded/).waitFor()
+ assert.equal(await page.locator('.history li').count(),0)
+ assert.deepEqual(errors,[])
+ console.log('Assessment browser checks passed')
+}finally{await browser.close()}

@@ -1,7 +1,8 @@
 # GenkiX dashboard
 
-Local research demonstration. The application uses synthetic minute readings and
-only the committed aggregate reports from Phases 8, 9, 10, 11 and 13.
+Local research demonstration. The replay uses synthetic minute readings and
+committed aggregate reports from Phases 8, 9, 10, 11 and 13. My check-in
+accepts separate self-reports.
 No participant files, model fitting, remote services or GPU installation are required.
 
 ## Run the production build
@@ -44,14 +45,49 @@ requests. Restart the Python server after backend edits.
   animations. WebGL2 failure falls back to the SVG map.
 - Edit layout on wide workspaces (1010 px or more). Drag the handles or resize
   from the lower right corner. Reset layout in Display settings. Compact screens use a
-  fixed touch layout. Only widget IDs and geometry persist in local storage.
+  fixed touch layout. Layout storage contains only widget IDs and geometry.
 - The wellness tab runs hypothetical cases only. Do not enter identifying or
   personal information. Rules preserve source links, limitations and abstentions.
 - Synthetic motion and sensor readings demonstrate timing and interaction.
   They have no validated physiological relationship. The dashboard never
-  produces a fatigue score. The only assessment marker is at the last simulated
+  predicts a fatigue score. The only replay assessment marker is at the last simulated
   minute, when inference abstains. No continuous or live forecast is supported.
   Aggregate performance, uncertainty and explanations describe development data.
+
+## My check-in
+
+Open **My check-in** in the sidebar. Answer all four questions using the
+[original scales](../docs/DATA_DICTIONARY.md). Q1 is the reported fatigue
+score from 1 to 10. Q2 records perceived change since yesterday. Q3 and Q4
+record physical and mental exhaustion frequency. Check screen work only
+when relevant. Unchecked means unspecified. Select **Record check-in**.
+
+Only Q1 and the optional screen-work response enter the Phase 12 rules.
+The result shows the submitted Q1, optional actions, rationale, limitations
+and sources, or an explicit abstention. The rules do not use a past entry,
+replay data or a model output. The history shows each accepted check-in
+with its local submission time, including multiple entries on the same day.
+Charts show the most recent 30 responses by order, without filling gaps or
+assigning fatigue categories. Frequency labels preserve their original order.
+
+### History and privacy
+
+- History survives navigation within this page. By default it lives in
+  memory and clears on reload or close. The local API validates one submission
+  at a time. It retains no history and provides no history lookup.
+- **Save history on this device** opts the browser profile into storing
+  all current and future answers, screen-work context and timestamps under
+  `genkix.assessments.v1`. Storage is unencrypted, shared across tabs at
+  the same origin and separate from the layout. Use a private profile.
+  Changing host or port changes which saved copy is accessible.
+- Turn saving off to remove the saved copy and keep the open session.
+  The trash icon deletes one entry. **Delete all history** requires
+  confirmation and also disables saving. If the browser blocks deletion,
+  the open session clears but a saved copy may remain. Retry deletion or
+  clear site data in the browser before reloading.
+- The Wellness tab remains a fictional scenario tool. Only synthetic fixtures
+  are used for screenshots and reports. No responses go to an external
+  service. Following a source link opens the publisher's site.
 
 ## Motion controls
 
@@ -72,6 +108,13 @@ retains the same controls.
 
 - `GET /api/summary` projects reviewed aggregates into typed response models.
   No path parameter or participant lookup is supported.
+- `POST /api/assessments` accepts a JSON object with integer `q1` (1–10),
+  `q2` (Better, Same, Worse), `q3` and `q4` (Never, Sometimes, Regularly,
+  Often, Always), and optional boolean or null `screen_work`. Unknown keys
+  and invalid values yield HTTP 422 without echoing the input. The response
+  identifies `self_report`, returns a null prediction and includes the
+  existing recommendation decisions. Success and validation responses use
+  `Cache-Control: no-store`. Do not pass answers in URLs.
 - `POST /api/wellness` accepts a synthetic Q1 integer from 1 to 10 or null,
   and an optional boolean `screen_work`. Extra fields are rejected.
 - `WS /api/replay` accepts one JSON cursor such as `{"minute":59}` and responds
@@ -87,18 +130,24 @@ retains the same controls.
 
 ```powershell
 .venv\Scripts\python.exe -B -m unittest discover -s tests -p test_dashboard.py
+.venv\Scripts\python.exe -B scripts/validate_assessments.py
 .venv\Scripts\python.exe -B -m unittest discover -s tests
 Push-Location app/frontend
 npm.cmd test
 npm.cmd run build
 node smoke.mjs
+node assessments.mjs
 Pop-Location
 ```
 
-The browser check needs a running production server and installed Microsoft
-Edge. It uses Playwright Core without downloading another browser, exercises
-WebGL controls and fallback, and writes desktop/mobile screenshots to the
+The browser checks need a running production server and installed Microsoft
+Edge. They use Playwright Core without downloading another browser, exercise
+WebGL controls and fallback, and write desktop/mobile screenshots to the
 OS temporary directory. See [asset licenses](ASSETS.md).
+
+The [assessment checks](../reports/phase15_assessment_report.md) publish
+aggregate counts only. The browser test uses an isolated context, labels
+synthetic screenshots and tests navigation, persistence, deletion and errors.
 
 ## Visual review
 

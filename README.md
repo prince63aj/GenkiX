@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 14.1 are complete.** The pipeline covers data validation,
+**Phases 0 through 15 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -119,7 +119,7 @@ pipeline was approved for inference.
 
 [Phase 14](app/README.md) adds the local interactive dashboard. Follow the
 [setup and test instructions](app/README.md) for the additional locked API
-and frontend dependencies before running the full suite. The dashboard uses
+and frontend dependencies before running the full suite. The replay uses
 synthetic wearable readings and aggregate development reports only. The
 interactive 3D figure is a navigation aid. Fatigue inference stays withheld.
 Phase 14.1 adds [motion controls](app/README.md#motion-controls) and respects
@@ -127,13 +127,21 @@ system reduced-motion preferences.
 Review the [desktop](reports/figures/phase14-desktop.png),
 [mobile](reports/figures/phase14-mobile.png) and
 [SVG fallback](reports/figures/phase14-svg.png) captures alongside the
-[performance notes](app/README.md#visual-review). The original personalized
-assessment milestone remains open. See the [roadmap](docs/ROADMAP.md)
-before starting Phase 15.
+[performance notes](app/README.md#visual-review).
+
+**Phase 15** adds [My check-in](app/README.md#my-check-in), a separate
+Q1–Q4 self-report with personal trends and attributed Phase 12 wellness
+suggestions. History clears on reload by default. Saving on this device
+requires consent and uses unencrypted browser storage. Avoid shared profiles.
+See the [synthetic checks](reports/phase15_assessment_report.md),
+[questionnaire](reports/figures/phase15-assessment.png),
+[guidance](reports/figures/phase15-guidance.png) and
+[mobile view](reports/figures/phase15-personal-mobile.png).
 
 ## After v1.0
 
 GenkiX will finish the [current roadmap](docs/ROADMAP.md) before expanding.
+Optional Edge AI is deferred to Advanced GenkiX after v1.0.
 Keeping data preparation, inference, recommendations and the app independent
 will let future datasets and models reuse the same interfaces. Possible
 extensions include deep learning and Transformers for longer sensor histories,

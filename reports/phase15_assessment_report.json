@@ -1,0 +1,13 @@
+{
+  "synthetic_scenarios": 24,
+  "outcomes": {
+    "abstained": 2,
+    "suggested": 5,
+    "rejected": 17
+  },
+  "actions_by_rule": {
+    "priorities": 5,
+    "relax": 3,
+    "reported_screen_break": 2
+  }
+}
