@@ -25,10 +25,10 @@ phases, and limitations.
 ```text
 data/       raw -> interim -> processed
 src/fatigue data, features, models, explain, recommend, monitoring, utils
-app/        Streamlit dashboard
+app/        React and Three.js dashboard with a FastAPI backend
 notebooks/  lightweight analysis and aggregate visualizations
 scripts/    pipeline entrypoints
-tests/      pytest suite
+tests/      Python unittest suite
 docs/       roadmap, data dictionary, model card
 ```
 
@@ -49,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Status
 
-**Phases 0 through 13 are complete.** The pipeline covers data validation,
+**Phases 0 through 14 are complete.** The pipeline covers data validation,
 preprocessing, exploratory analysis, feature engineering, grouped regression
 experiments and [performance diagnostics](reports/phase7_1_diagnostics_report.md).
 
@@ -116,6 +116,18 @@ summarizes the replay. These retrospective checks establish feature parity
 only. Continuous fatigue prediction remains unsupported. The simulator
 withheld all scores because model performance was weak and no fitted
 pipeline was approved for inference.
+
+[Phase 14](app/README.md) adds the local interactive dashboard. Follow the
+[setup and test instructions](app/README.md) for the additional locked API
+and frontend dependencies before running the full suite. The dashboard uses
+synthetic wearable readings and aggregate development reports only. The
+interactive 3D figure is a navigation aid. Fatigue inference stays withheld.
+Review the [desktop](reports/figures/phase14-desktop.png),
+[mobile](reports/figures/phase14-mobile.png) and
+[SVG fallback](reports/figures/phase14-svg.png) captures alongside the
+[performance notes](app/README.md#visual-review). The original personalized
+assessment milestone remains open. See the [roadmap](docs/ROADMAP.md)
+before starting Phase 15.
 
 ## After v1.0
 

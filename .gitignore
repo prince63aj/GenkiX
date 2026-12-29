@@ -36,3 +36,10 @@ reports/figures/*
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Dashboard build and local tooling
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/coverage/
+# Local design input contains a participant-style identifier.
+/docs/design/dashboard_reference.png

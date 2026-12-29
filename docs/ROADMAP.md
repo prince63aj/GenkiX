@@ -102,7 +102,7 @@ data is not committed to Git.
      └───────────────┴─────────┬─────────┴────────────────────┘
                                ▼
                  ┌───────────────────────────────┐
-                 │   Streamlit dashboard (app/)   │
+                 │  React + FastAPI dashboard     │
                  └───────────────────────────────┘
 ```
 
@@ -120,7 +120,7 @@ monitoring`, with thin orchestration in `scripts/` and presentation in `app/`.
 | ML | scikit-learn |
 | Visualization | Matplotlib, Seaborn (static EDA), Plotly (interactive) |
 | Explainability | SHAP |
-| App | Streamlit |
+| App | React, TypeScript, Tailwind, React Three Fiber, FastAPI and WebSocket |
 | Serialization | joblib |
 | VCS | Git + GitHub |
 | Optional | optuna (HPO), pytest (tests; Phase 2 uses the stdlib `unittest` runner) |
@@ -159,7 +159,8 @@ GenkiX/
 │  ├─ monitoring/ {replay, simulation}.py
 │  └─ utils/      io.py
 ├─ app/
-│  └─ streamlit_app.py
+│  ├─ frontend/  React, Three.js, charts and replay controls
+│  └─ backend/   FastAPI aggregate and synthetic-demo endpoints
 ├─ models/          # serialized artifacts + metadata (gitignored)
 ├─ reports/figures/ # exported plots
 ├─ scripts/
@@ -207,10 +208,10 @@ proceeds without review.
 | 11 | Explainable AI | validation permutation, group stability, SHAP and sensitivity |
 | 12 | Adaptive wellness recommendations | deterministic rules, source attribution and abstention |
 | 13 | Simulated real-time monitoring | deterministic replay, feature parity and gated assessment events |
-| 14 | Personalized fatigue assessment | per-subject baselines/thresholds |
-| 15 | Personalized recommendation integration | connect the rule engine to personalized assessment |
+| 14 | Interactive 3D dashboard | synthetic replay, aggregate views and wellness scenarios |
+| 15 | Personalized recommendation integration | connect the rule engine to personalized assessment once available |
 | 16 | Replay integration and model comparison | stream demo, consistent-protocol leaderboard including Phase 8 grouped classification and review of global/local explanations |
-| 17 | Interactive Streamlit dashboard | multi-tab app |
+| 17 | Interactive Streamlit dashboard | multi-tab app (original scope pending review) |
 | 18 | Model serialization | versioned bundle + model card |
 | 19 | Testing & documentation | pytest suite + docs |
 | 20 | Optional edge deployment | lightweight inference |
@@ -242,7 +243,7 @@ proceeds without review.
 | Regression | MAE / RMSE / R² reported vs. baseline |
 | Classification | Accuracy / Precision / Recall / F1 / ROC-AUC reported vs. baseline |
 | Explainability | Verify SHAP additivity on validation rows and report ranking stability across folds |
-| App | Streamlit boots; all tabs render with real artifacts |
+| App | Production build, typed API tests, synthetic playback and aggregate-only browser checks |
 | Reproducibility | Fixed `random_state`; pipeline reruns produce identical outputs |
 | Tests | `pytest` suite passes |
 
@@ -345,10 +346,10 @@ proceeds without review.
 | 11 — Explainable AI | ✅ Completed | `feat: implement fatigue model explainability pipeline` |
 | 12 — Adaptive wellness recommendations | ✅ Completed | `feat: implement adaptive wellness recommendation engine` |
 | 13 — Simulated real-time monitoring | ✅ Completed | `feat: implement simulated real-time wearable monitoring` |
-| 14 — Personalized fatigue assessment | ⏳ Planned | — |
-| 15 — Personalized recommendation integration | ⏳ Planned | — |
+| 14 — Interactive 3D dashboard | ✅ Completed | `feat: implement interactive 3D GenkiX dashboard` |
+| 15 — Personalized recommendation integration | ⏳ Planned | Requires personalized assessment |
 | 16 — Replay integration and model comparison | ⏳ Planned | — |
-| 17 — Interactive Streamlit dashboard | ⏳ Planned | — |
+| 17 — Interactive Streamlit dashboard | ⏳ Planned | Scope review pending |
 | 18 — Model serialization | ⏳ Planned | — |
 | 19 — Testing & documentation | ⏳ Planned | — |
 | 20 — Optional edge deployment | ⏳ Planned | — |
@@ -559,6 +560,21 @@ serializable dashboard event plus an optional private feature frame. Keep
 participant events and frames private. Assessment logs stay in gitignored
 `data/interim/phase13_replay.jsonl`. The recommendation engine receives only
 observed context. The explanation field carries the aggregate Phase 11 caveat.
+
+**Phase 14.** The [local dashboard](../app/README.md) uses a
+[CC0 mesh](../app/ASSETS.md), a 30 FPS rendering cap and an SVG fallback.
+The WebSocket serves a trailing window of at most 60 synthetic minute readings.
+Only layout geometry persists locally. Development metrics, explanations
+and replay quality come from aggregate reports. No participant logs or
+holdout records are served. The final synthetic marker abstains. The wellness
+view runs separate fictional check-ins with attributed suggestions.
+
+**Scope decision pending.** The original Phase 14 personalized fatigue
+assessment remains outstanding. Phase 15 originally covered recommendation
+integration only. The proposal to add assessment as a separate first step in
+Phase 15 requires approval before implementation. Replacing Phase 17's
+Streamlit app with a React integration review also requires explicit approval.
+See the [visual checks and measurements](../app/README.md#visual-review).
 
 ## 12. Expansion strategy after v1.0
 

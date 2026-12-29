@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+import {afterEach,expect,it,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen} from '@testing-library/react'
+import {defaults,readLayout,Transport} from './App'
+import {AssessmentPanel} from './Overview'
+import {clock,validFrames,type Frame,type ReplayState} from './data'
+
+afterEach(()=>{cleanup();localStorage.clear()})
+it('restores geometry only and rejects invalid persisted coordinates',()=>{
+ localStorage.setItem('genkix.layout.v2', JSON.stringify(defaults.map(v=>({...v,secret:3}))))
+ expect(readLayout()).toEqual(defaults)
+ localStorage.setItem('genkix.layout.v2', JSON.stringify(defaults.map(v=>({...v,x:-1}))))
+ expect(readLayout()).toEqual(defaults)
+})
+it('rejects fabricated predictions, future or malformed frames',()=>{
+ const row:Frame={minute:0,time:clock(0),HR:83,HRV:50,Steps:1,RESP:14,SkinTemperature:33,prediction:null,status:'observed'}
+ expect(validFrames([row],0)).toBe(true)
+ expect(validFrames([{...row,minute:1}],0)).toBe(false)
+ expect(validFrames([{...row,HR:NaN}],0)).toBe(false)
+ expect(validFrames([{...row,prediction:5} as unknown as Frame],0)).toBe(false)
+ expect(validFrames(Array(61).fill(row),60)).toBe(false)
+})
+it('restarts from the final frame and disables playback offline',()=>{
+ const state:ReplayState={frames:[],minute:239,playing:false,speed:1,connection:'ready',setSpeed:vi.fn(),
+  setPlaying:vi.fn(),seek:vi.fn(),reconnect:vi.fn()}
+ const {rerender}=render(<Transport replay={state}/>)
+ fireEvent.click(screen.getByLabelText('Play'))
+ expect(state.seek).toHaveBeenCalledWith(0)
+ expect(state.setPlaying).toHaveBeenCalledWith(true)
+ fireEvent.change(screen.getByLabelText('Playback speed'),{target:{value:'4'}})
+ expect(state.setSpeed).toHaveBeenCalledWith(4)
+ rerender(<Transport replay={{...state,connection:'offline'}}/>)
+ expect((screen.getByLabelText('Play') as HTMLButtonElement).disabled).toBe(true)
+})
+it('preserves abstention without a score',()=>{
+ const open=vi.fn()
+ render(<AssessmentPanel go={open}/>)
+ fireEvent.click(screen.getByText('Inference abstained'))
+ expect(open).toHaveBeenCalledOnce()
+ expect(screen.getByText(/No approved model/)).toBeTruthy()
+})
